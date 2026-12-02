@@ -60,3 +60,5 @@ Details: Docs/Revision-Oki-Audit-2026-12-01.md, section 20.
 - Leaving a subtitled video in the middle of a subtitle fade no longer logs a DOTween warning about a destroyed Text.
 
 - itch.io page: "Última actualización: 2 de diciembre de 2026." / "Last update: December 2, 2026." under the release line (#OKI-ITCH3). Details: Docs/Revision-Oki-Audit-2026-12-01.md, section 21.
+
+- itch.io: the four v2.0 builds (Windows, Mac, Linux, Web) uploaded with Leo's file names; all 7 old uploads deleted; $5 suggested, autostart and Last update kept (#OKI-ITCH4). Details: Docs/Revision-Oki-Audit-2026-12-01.md, section 22.
