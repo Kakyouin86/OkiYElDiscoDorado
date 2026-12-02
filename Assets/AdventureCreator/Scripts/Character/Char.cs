@@ -2805,7 +2805,11 @@ namespace AC
 				className += "_" + animationEngine.ToString ();
 			}
 			
-			if (animEngine == null || animEngine.ToString () != className)
+			// (Rev-2026-12-02 #OKI-PERF1, Oki Docs/Revision-Oki-Audit-2026-12-01.md section 19) ToString () of a
+			// ScriptableObject is " (AC.AnimEngine_...)", never the class name, so in the Editor a new AnimEngine was
+			// created on every call (~16 per frame), piling up until the next scene change froze for seconds.
+			// Original: if (animEngine == null || animEngine.ToString () != className)
+			if (animEngine == null || (animEngine.GetType ().Name != className && animEngine.GetType ().FullName != className))
 			{
 				try
 				{

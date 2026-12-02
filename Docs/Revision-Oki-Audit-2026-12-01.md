@@ -120,3 +120,170 @@ Leo, after the itch upload: "oki arranca con un video... no aparece...". On itch
 - **To do (Leo):** rebuild **only WebGL** and hand it over; it gets the itch `index.html`, the files renamed without "&", and goes to the `web` channel. The Windows, Mac and Linux uploads stay as they are.
 - **Done the same night:** Leo rebuilt WebGL as "Oki Y El Disco Dorado v2.0 (Web)" (no "&" in the file names), itch `index.html` applied, pushed to `web` (build #2568307). **Checked live on itch:** Unity now hands the video element `StreamingAssets/Historia Del Disco.mp4`, it fires "playing", and the movie is on screen (NASA control room with its captions). Científica and Video use the same code path; not watched to the end.
 - **To undo:** restore the original `if (!string.IsNullOrEmpty (movieURL))` line.
+
+## 12. Tooltips on the game's own scripts (#OKI-TIPS1, 2026-12-02)
+Leo: "si hay custom scripts, poner infotips". Every Inspector field of the game's own scripts now has a `[Tooltip]` (hover the field name), tagged `Rev-2026-12-02 #OKI-TIPS1`:
+- `ChangebtwScenes`: Scene Name.
+- `FadeScreenController`: Fade Screen, Fade Speed (alpha per second: 0.5 = 2 s; 0 = stays black).
+- `MainMenu`: Start Scene, Load Scene, Credits Scene.
+- `OkiLocalizedText`: English.
+- `SubtitleDisplayer`: Subtitle, Subtitle English, Text, Text 2, Fade Time.
+Already had them: `StreamingAssetsVideo`, `GameDiagnosticsSettings`. No fields, so nothing to show: `HideWalkCursor`, `ShowWalkCursor`, `StartSubtitles`, `SRTParser`, `GameDiagnostics`, `OkiDiagnostics`. Attributes only: no behaviour or serialized data changes.
+
+## 13. The shared editor tools (#OKI-TOOLS1, 2026-12-02)
+Leo: "me gustaria traerme las tools que usamos en [los otros juegos]" → groups A + B ("Sí, A + B"). Tag in code: `Rev-2026-12-02 #OKI-TOOLS1`. All in `Assets/Oki & El Disco Dorado/Scripts/Editor/` unless noted.
+
+**13.1 Shared files, unchanged copies** (the same file in every game that has them; never edit them here only: a change goes to every copy):
+- Checkers: `AnimationCheckerTools`, `AnimationEventCheckerTools`, `MissingReferenceCheckerTools`, `MissingScriptCheckerTools`, `SceneDefaultsCheckerTools` (Scene + Prefab Defaults), `SceneIntegrityCheckerTools`, `SpritePivotCheckerTools`, `SpriteSettingsCheckerTools`, `PlayModeRunSettings` (which checkers run when Play starts; Oki has no "Checkers Settings" window: in the other games it is part of each game's own settings window, not shared).
+- Windows: `AssetRenamerWindow`, `AnimatedEffectCreatorWindow`, `AssetUsageFinderWindow` (Find Asset References), `MissingScriptsCleanerWindow`, `SortingLayerCheckerWindow`, `SpriteSheetSlicerWindow`, `GameTrailerTools` + `GameTrailerToolsSettings`, `UnusedAssetAnalyzerWindow` (lists candidates, never deletes).
+- Hierarchy colours: `HierarchyColorDrawer`, `HierarchyColorData`, `HierarchyColorPickerWindow` (right-click a GameObject ▸ Hierarchy Color), with the runtime `Scripts/HierarchyColorMarker.cs` and `Scripts/HierarchyColorStyle.cs`.
+- Support: `SettingsResetDefaultsHeader` ("Restore Defaults" button on settings assets: here Diagnostics Settings), `SharedToolsStyles`, `EditorDestroyedSelectionGuard`, `InspectorLiveRepaint`, runtime `Scripts/DefaultsCheckerIgnoreAttribute.cs`.
+
+**13.2 Oki's own versions:**
+- `SharedToolsProject.cs`: the per-game part. EditorPrefs prefix `Oki.`; Slicer 133 and Trailer 134 in the menu; Trailer drift speed 0.05-10 (cameras are ~10 units tall); Trailer Tools asset and the Hierarchy colour data in this Editor folder (never in a build); the HUD-hide for Trailer Tools switches Adventure Creator's menu and cursor systems off (and back on around every save, so a save made while hidden keeps its menus); skip list: AdventureCreator, DOTween, TextMesh Pro, anything "(Not Used)", Plugins, packages; no content ScriptableObjects (GameDiagnosticsSettings gets the reset button).
+- `Scripts/SceneDefaultsCheckerRuntime.cs`: the shared file with the script folder set to `Oki & El Disco Dorado/Scripts` (plain "Scripts" would also match Adventure Creator's).
+- `Scripts/DestroyThisGameObject.cs`: what Create Animated Effect Object puts on every effect (destroyed when its clip ends, or after a delay); plain checkboxes.
+
+**13.3 Tools menu** (alphabetical block, the same numbers as the other games): Diagnostics · Diagnostics Settings | Checkers ▸ · Demigiant ▸ (13.6) | Asset Renamer 125 · Create Animated Effect Object 128 · Find Asset References 129 · Missing Scripts Cleaner 131 · Sorting Layer Checker 132 · Sprite Sheet Slicer 133 · Trailer Tools 134 · Unused Asset Analyzer 135.
+
+**13.4 Not brought (group C):** bitmap font bakers (Oki uses Chunkfive OTF), LZ4HC build compression (Oki ships WebGL Gzip), foldout inspectors (the scripts are tiny), the tools tied to other games' own code. Cheat panel (F10): not asked.
+
+**13.5 Checked:** Unity was open, so compiled outside it with Unity 2020.3.49's Roslyn and the project's references: 0 errors as Editor (all 583 scripts) and as a player build (no UNITY_EDITOR, no editor DLLs, no Editor folders). Not yet run inside Unity: Leo's list below. Also: `StreamingAssetsVideo.cs` no longer names another repo in its comment.
+
+**13.6 Demigiant under Checkers (#OKI-TOOLS2).** Leo: "demigiant mandalo debajo de checkers. Luego la barra separadora." DOTween's Tools ▸ Demigiant ▸ DOTween Utility Panel comes from its DLL with no priority, so it sat at the very bottom, after the tool windows. `Scripts/Editor/DOTweenMenuPlacement.cs` takes the item out and adds it back (same name, same window) at priority 21, after every script reload: Checkers ▸ (12) and Demigiant ▸ (21) together, then the separator, then the windows (125+). It uses Unity's internal Menu.RemoveMenuItem / AddMenuItem (present in 2020.3); if they are missing it changes nothing and logs one warning. Compiled outside Unity: 0 errors.
+
+**13.6.1 Demigiant still at the bottom (#OKI-TOOLS3, 2026-12-02).** Leo's test (screenshot): Tools ▸ Demigiant was still last, behind its own separator. No warning in the log, so the item was taken out and added at priority 21, but only in Unity's list of items: the menu bar is drawn from that list and was not redrawn. `DOTweenMenuPlacement.cs` now also calls the internal `EditorUtility.Internal_UpdateAllMenus` (what Unity's own Mode Service calls after the same remove/add); if a Unity version lacks it, one warning is logged. Compiled for the Editor: 0 errors.
+
+**13.6.2 Still at the bottom after the redraw (#OKI-TOOLS4, 2026-12-02).** Leo's next test (screenshot): unchanged, still no warning, so remove, add and redraw all ran. Removing the item leaves the empty "Demigiant" submenu where it was (a submenu keeps the place of the item that first made it), and the item was added back into it there. `DOTweenMenuPlacement.cs` now also removes `Tools/Demigiant` before adding the item, so the submenu is made again at priority 21. It also writes the real order of Tools to the Console once per Editor session (`[Tools] Tools menu order: ...`, read with the public `Unsupported.GetSubmenusIncludingSeparators`), so the result can be read in the Editor.log. Compiled for the Editor: 0 errors.
+
+**To undo:** delete the files listed in 13.1-13.2 and 13.6 (and their `.meta`); nothing else in the project was changed.
+
+## 14. Textures compressed (#OKI-TEX1, 2026-12-02) — REVERTED the same day (#OKI-TEX1-UNDO)
+
+**Reverted (#OKI-TEX1-UNDO, 2026-12-02).** Leo compared a character in the build with the original (screenshots) and the compressed art looked clearly worse: "Por favor devolvé lo original de TODO lo que es gráfico". With Unity closed, all 73 textures and their `.meta` files were put back from git (HEAD, the last commit, byte-identical to the saved originals except line endings), `Background Campito v2.png` removed and its original `.jpg` + `.meta` restored. Checked afterwards: no image, `.meta` or other graphic file under Assets differs from the last commit. Nothing below is in the game anymore; it stays here only as a record. The backup folder `Not Used (Outside Unity)/Texture Originals (Before OKI-TEX1)/` mentioned below was deleted after the revert (Leo: "Sí, borrala"); the originals are the ones in git. Rule from now on: no change to the compression, size or padding of game art without a side-by-side in the game and Leo's OK.
+
+Leo: "hay algo optimizable en Oki?" → "Sí, texturas". 86 of the 110 textures the game uses were uncompressed (RGBA32): about 200 MB of texture data in the build and in the browser's memory. Unity 2020.3 only compresses (DXT) a texture whose width and height are multiples of 4, and a texture **with mipmaps** only when both sides are powers of two (tested: a mipmapped 288×224 stayed RGBA32, 1024×1024 became DXT5).
+
+**What changed (73 textures, all Oki's own sprites of 128 px or more):**
+- Import settings: Compression None → **Normal Quality** (no Crunch), in every platform block. Result: 70 DXT5 + 3 DXT1 (the opaque ones: Background Campito, Background Campito v2, Voyager Golden Disc - 02). **These 73 textures: 192.8 MB → 54.7 MB (−72%)**, counting mipmaps.
+- Sizes: 59 PNGs got 1-3 px added at the **top and right** (Unity measures sprite rects and pivots from the bottom-left, so sheet slices don't move): transparent on art with alpha, the edge repeated on the opaque backgrounds (they stay without alpha: DXT1, half the size). The 17 mipmapped props (V5 of section 2: Agujero, Agujeritos, AVGN, Árbol, Bebederos, Cables v2, Chicle, Discos, Morrón Carnoso, Planta Morrones, Ramitas, Semillas, Tik Tak, Tutorial) were padded with transparency to the next power of two (e.g. Árbol 927×963 → 1024×1024). **Capó (Open & Close)** (4935×2088, imported at max 4096) → 4992×2106, which Unity scales to exactly 4096×1728 (about 1% less detail than before; it was already being shrunk).
+- Single sprites: pivot switched to Custom with the value that keeps the drawing exactly where it was (55 + 17 sprites). Sheets (Oki's walks, TakeGround, Capó) need nothing.
+- `Background Campito v2.jpg` → `Background Campito v2.png` (same name, same `.meta`, same GUID: nothing loses its reference; saving a JPG again would lose quality).
+- Not touched: Adventure Creator's textures, the 3 small 9-slice UI frames, textures under 128 px, anything already compressed.
+
+**Checked** (Unity closed, batch 2020.3.49): every original pixel is identical inside the new PNGs (73/73); a snapshot of all 106 sprites before and after: same sprites, the drawing's position moved by at most 0.01 source pixel (rounding), sheets identical; all 73 import as DXT5/DXT1; console without errors. **Not checked:** how DXT looks on the hand-drawn gradients (Leo's list below). Sprite outlines in the Scene view are bigger on the padded props (transparent area; the Tight mesh doesn't draw it).
+
+**To undo:** originals + `.meta` in `Not Used (Outside Unity)/Texture Originals (Before OKI-TEX1)/` (README there), or git. To undo only the compression of one texture: Inspector ▸ Compression ▸ None.
+
+## 15. Credits wording and the Reset scene's PlayerStart (#OKI-CREDITS1, #OKI-PS1, 2026-12-02)
+
+**Credits** (Leo: "Itch.Io en todos (mayus) y mejor poner los nombres y luego apellido. Es solo wording. Todos los idiomas."). `Scenes/Credits.unity`, both languages (the Spanish `Text` and its `OkiLocalizedText` English):
+- Names first, then the surname: Jaime Galindo, Iván Jesús Mastrandea, Leonardo Jorge Monge, Marti Vercelli. Still in the same order (alphabetical by surname, as the line above them says).
+- Every link written like `OsakaStudios.Itch.Io`: `Monsterdroid.Itch.Io`, `Diskeletton-Studios.Itch.Io`, `Martiver.Itch.Io` (the first word capitalised too, so the four match).
+- Nothing else changed (roles, line breaks, font, layout).
+
+**PlayerStart warning** (Leo pasted AC's "No default PlayerStart was found ..." from `SceneSettings.AssignPlayerStart`). Every AC scene has a default PlayerStart except `Reset.unity` (Default PlayerStart: None). Reset only runs "Engine: End game" and goes to the Main Menu, but Oki (AC's persistent player) is there for that frame, so AC warns. Reset got a `PlayerStart2D` at x -20 (off screen, like Video's), set as its Default PlayerStart. Ending 01-03 have no AC scene settings, so they cannot raise it.
+
+## 16. F10 cheat panel (#OKI-CHEATS1, 2026-12-02)
+
+Leo: "Me gustaria agregar los cheats con f10 como Noir! para acelerar el asunto, incluido acelerar el gameplay, walk. Igualito bah, con lo que se pueda poner."
+
+`Scripts/OkiCheatPanel.cs`: same panel, look and rules as the other games' F10 panels (top-left, dark box, yellow titles, ON switches green, no scroll bar, every action logged `[Cheats] ...` and `[Diag] EVENT [Cheats]`). F10 opens / closes it in the Editor and in builds (web too); `OkiCheatPanel.CheatPanelEnabled = false` removes it from a build. Nothing to add to a scene: it creates itself.
+
+| Section | What it does |
+|---|---|
+| QA | **Give all items**: every item of the Inventory Manager that Oki does not carry yet, one of each (AC's own Add). |
+| Speed | x0.25 · x0.5 · x1 · x2 · x3 · x4 · x5 · x6, game speed through AC's `SetTimeScale` (AC's pause keeps working); put back after a scene change. |
+| Walk | x1 · x1.5 · x2 · x3, Oki's walk and run speed only (his own values × the factor). |
+| Cutscenes / Screen | **Auto-skip cutscenes** (a skippable cutscene ends the frame it starts, like AC's skip; dialogue choices stay) · **UI: hidden** (AC menus + cursor + every overlay canvas, for clean shots; put back while a save is written). This Play only. |
+| Go to scene | The list of build scenes in a second box on the right; a jump goes through AC's scene change, turns every AC system on first and closes the panel. Items and variables stay as they are (a QA jump, not the route). |
+
+Not ported (Oki has none of it): per-player items, versions (2019/2022/2026), mirrors, rain, avatars, CRT.
+
+While the panel is open AC's Input, Interaction and Movement systems and the UI input module are off (a click on the panel does not walk Oki), and the pointer is shown; closing it puts back only what it switched off.
+
+**Checked:** compiles with 0 errors for the Editor and for the player (WebGL defines), outside Unity with 2020.3.49's compiler. **Not checked:** in Play (Leo's list).
+
+## 17. Console warnings after 15-16, and a read of every line of the game (#OKI-WARN1, #OKI-DIAG2, #OKI-TEXT1, 2026-12-02)
+
+**Warnings Leo pasted, fixed:**
+- *"PlayerStart 'PlayerStart2D' has no Camera On Start"* (Reset, from 15): Reset got a `GameCamera2D (Static)` (the same as Video's, with its own Constant ID), set as the PlayerStart's Camera On Start.
+- *"Cannot play animation talk_U on Tobby"*: Tobby's Animator has no talk animation at all; his Talking animation name was `talk`, so AC looked for `talk_U` every time he spoke and nothing changed on screen. The name is now empty: AC plays his idle while he talks, which is what was already seen. No art added.
+- *"Cannot play animation PajaritoWalk_U / PajaritoWalk_D"*: the bird has only `PajaritoWalk_R`, and both of its paths go to the right, diagonally (up-right and down-right), so AC picked Up or Down on the steep parts and the bird slid in its idle pose. `Pajarito.controller` got two states, `PajaritoWalk_U` and `PajaritoWalk_D`, that play the same `PajaritoWalk_R` clip: it flies to the right the whole way. No new art; if Leo draws up/down flights, they replace the clip in those states.
+- *"Data for the ActionList 'On Start' was not saved because it has no Constant ID"*: Interior De La Nave's `On Start` got a Constant ID (439563) so AC can store it when the scene is left.
+- *NullReferenceException in OkiDiagnostics.ProbeClicks* (#OKI-DIAG2): AC's `gameState` reads `KickStarter.playerInteraction` without checking it, and during a scene change it can be missing for a frame. The diagnostics read the state through `SafeGameState()` ("?" when AC cannot say).
+
+**Every line of the game read** (Spanish and English, both scenes' hotspots, conversations in the order they play, the inventory's Examine lists). Fixed (translation, ours):
+- "Caramelo Mentol" (the Tik Tak hotspot in the Interior) had no English: it showed in Spanish in English. Now **Mint Candy** (Speech Manager line 585).
+- Morley's "Buen día será para ti o el perro." was "Good for you, or for the dog, maybe." Now "Maybe it's a good morning for you, or for the dog."
+
+Found, not changed (the game's own writing; waiting for Leo):
+
+| # | Where | What |
+|---|---|---|
+| 1 | Chatarrería, give Morley the **dirty** disc | He says "Por más que lo hayas limpiado sigue siendo un disco roto" (no matter how much you cleaned it). With the **clean** disc he only says the short line. The two look swapped. |
+| 2 | Interior, the **Capó** (hood) | Its lines call it "tablero" ("Es un tablero...", "No puedo hablar con un tablero. Menos abierto."), in English "control panel", while the real Tablero (Control Panel, the computer) is another hotspot in the same room. |
+| 3 | Inventory, **Cables** ▸ Examine | "No tengo idea de dónde los saqué ... No los puedo usar en mi nave", but Oki picks them up inside his ship saying "Estos cables me van a venir bien para reparar la nave". |
+| 4 | Chatarrería, Tobby ▸ Tu edad | Two lines in a row say the same thing: "la cosa más emocionante ... fue contar pulgas en este contenedor" and "...y no hay nada que ... me haga emocionar más que ver si supero mi récord de pulgas en este contenedor". |
+| 5 | Chatarrería, Bebedero ▸ Usar (dog there) | Tobby calls his own bowl "**ese** bebedero"; in his conversation it is "**este** contenedor". |
+| 6 | Exterior, carrying the **Cables Tirantes** | Going into the ship takes them out of the inventory ("no puedo moverme mucho con ella encima"), but walking to the Chatarrería keeps them. |
+| 7 | Interior: Cables, Capó (open) and Tik Tak hotspots | Each has a "use Cables on it" slot with no ActionList: using the cables there does nothing, not even a line. |
+| 8 | Exterior, Mástil with cables ▸ Usar | Same lines as the Antena version, but Oki's animation is missing there (the Antena one has it). |
+| 9 | Conversations | Some option labels end with a period ("Disco de reemplazo.", "Se te ve cansado.") and others don't ("Problemas con la nave", "Adiós"). |
+| 10 | Interior, Tablero ▸ Usar | "tengo unos **supuestos** cables pelados" (supposedly) reads odd. |
+
+Checked and fine: no line without English, no line missing from the Speech Manager, no Action that can never run, every NPC line spoken by the right character, the intro and the conversations in a sensible order.
+
+## 18. Leo's answers to the 10 findings of 17, applied (#OKI-TEXT2, 2026-12-02)
+
+Every text change is in both places AC reads it: the scene/asset (Spanish) and the Speech Manager (Spanish + English).
+
+1. **Morley and the disc** (Chatarrería): the two Morley lines are swapped. Clean disc (line 386): "Sí, pero gratis no es. Necesito morrones. Por más que lo hayas limpiado sigue siendo un disco roto." Dirty disc (392): "Sí, pero gratis no es. Necesito morrones."
+2. **Capó** (Interior): "tablero" → "capó", English "control panel" → "hood" in lines 119, 127, 156 ("No puedo hablar con un capó (. Menos abierto.)"), 142 ("Es un capó. Ahora que está abierto, creo que veo algo...") and 160 ("Es un capó. Probablemente tapa una parte importante de la nave..."). The real Tablero (148, 110, 237) keeps "tablero".
+3. **Cables ▸ Examine** (Cables_Examine.asset, 527-528): "Son unos bonitos cables coloridos. Los saqué de mi nave y creo que me serán útiles." / "Pensé que me iban a servir para arreglar la nave, pero son suaves y resbalosos. Tal vez les pueda dar otro uso." (Oki picks them up in his ship saying they will help with the repair; now the examine follows that.)
+4. **Tobby ▸ Tu edad** (352, 354): no repeated line any more: "Mira, lo más emocionante que me pasó en estos últimos milenios fue contar las pulgas en este bebedero." / "...y ahora nada me emociona más que intentar superar mi récord."
+5. **Bebedero**: Tobby always says "este bebedero" (352, 356, 369; English "this water bowl"). "Contenedor" is gone from the game.
+6. **Cables Tirantes** leave on any scene change: Exterior's `Chatarrería: Exit Right` now removes them before loading the scene (same InvSet as `Puerta: Exit Left`). These are the only two exits of the Exterior, the only scene where the item exists.
+7. **Using the Cables** on three Interior hotspots that had an empty slot now answers (new lists, lines 586-588):
+   - Cables (unreachable in normal play, the hotspot is gone once picked up): "No hace falta, ya los tengo."
+   - Capó abierto: "Estos cables no sirven para los cables pelados. Necesito algo que los aísle." (points to the gum)
+   - Tik Tak: "No tiene sentido atar un caramelo con cables."
+8. **Mástil with cables ▸ Usar**: Oki's `OkiTakeGround` animation added between "Es corta..." and receiving the item, the same node and place as the Antena version (the node sits to the right in the ActionList editor). Its first line called the mast "una buena antena receptora" (copied from the Antena): now "Parece ser un mástil firme. Con cables. Y una ramita. Pero no se me ocurre qué hacer con él." (line 229).
+9. **Conversation options all end with a period** (Spanish and English, lines 467-490): "Hola.", "Adiós.", "Tu edad.", "Volver al menú anterior.", "Problemas con la nave.", "Buen día.", "Bonitas vestimentas.", "Morley.", "Bebedero." ("Water bowl."). Questions and "..." stay as they are ("¿Aburrido?", "¿Morrones?", "Acerca de los repuestos...").
+10. **Tablero ▸ Usar** (112): "cables pelados" stays (correct in Argentina); only "supuestos" is gone, the word that read odd: "Primero, tengo unos cables pelados que fueron masticados por las termitas-octo-roedoras." English: "First, I have some bare wires...".
+
+Also fixed: the Speech Manager's `maxID` was still 584 after line 585 (Mint Candy, section 17) was added by hand, so AC's next "Gather text" could have reused 585. It is now 588.
+
+Checked after the change: no duplicate or dangling fileIDs in the three scenes, Cables_Examine and the Speech Manager; every file loads as YAML; the Speech Manager has 515 lines with no repeated ID; a fresh dump of every dialogue shows only the changes above.
+
+## 19. Slow scene changes: objects piling up every frame (#OKI-DIAG3, #OKI-PERF1, 2026-12-02)
+
+Leo: "tarda una bocha en cargar la siguiente escena", everywhere. What the Editor.log shows (Oki and Noir run at the same time and write the same Editor.log; the Oki lines are the [OkiDiag] ones):
+- Loading a scene itself is quick, but Unity frees every unused object at each scene change, and that pile grows with the time spent in the scene: about **8-18 objects per frame**, in every scene (Main Menu too). After 97 s in the Chatarrería, going back to the Exterior had to free **577,532 objects**: UnloadTime 733 ms, Integration 3,015 ms, then a **4,382 ms** frozen frame and another of 422 ms (about 5 s). After 14 s in a scene the same change takes about 0.3 s.
+- Not the F10 panel (the pile is there in the log before the panel existed) and not the two diagnostics scripts (they create no objects per frame).
+- To find the cause, `OkiDiagnostics` now writes two reports (the first version, every 10 s, said nothing in Leo's 32 s test because a scene change in between freed the pile): **OBJECTS**: 2 s after each scene loads every loaded object is counted by type, and when leaving the scene the types that grew are logged with the names of the newest ones; **SLOW FRAME**: every frame over 200 ms is broken down by Unity's own timers (loading, scripts, rendering, audio, garbage collection). `WatchObjects` / `WatchSlowFrames = false` turn them off once fixed. Compiled for player and Editor: 0 errors.
+- Leo's 32 s test (2026-12-02 12:20, normal speed) also showed that **entering the Exterior always freezes 1.3-1.5 s** after its 0.4-0.6 s load, even with almost nothing to free; the Chatarrería freezes 0.14 s and the Interior 0.28 s. Not the audio (no Decompress-On-Load clip is used in any scene) and not the walkable area (76 + 14 points).
+
+Web build, separately: Player ▸ WebGL memory size is 32 MB, the live itch build still has uncompressed textures (compression came after it, section 14), and the browser decodes whole audio clips on each scene load (AMB - Viento 1:47, SFX - Creaks Y Pájaros 2:15, SFX - Spaceship 1 1:18). To do with the next web build.
+
+**Found and fixed (#OKI-PERF1).** Leo's second test (12:25) named it: `OBJECTS in 'Exterior De La Nave' ... AnimEngine_SpritesUnity +9396` in under 2 s, the same in every scene (~16 per frame). Adventure Creator's `Char.GetAnimEngine ()` calls `ResetAnimationEngine ()` on every call **in the Editor only** (`#if !UNITY_EDITOR` guard), and that compared `animEngine.ToString ()` with `"AnimEngine_SpritesUnity"`. A ScriptableObject's ToString () is `" (AC.AnimEngine_SpritesUnity)"`, so it never matched: a new engine was created (and declared again) on every call, and Unity freed the whole pile at the next scene change. Builds were not affected (there the engine is only made when missing).
+- Fix, in `Char.ResetAnimationEngine`, `ActionAnim` and `ActionCharAnim` (same comparison): compare the engine's type name (`GetType ().Name` or `FullName`) with the class name. Each has the original line in a comment. Compiled for player and Editor: 0 errors.
+- **To undo:** put back the three `// Original:` lines.
+
+**The Exterior's own freeze (1.2-1.4 s on every entry):** Leo's third test (13:00) confirmed the leak fix (every OBJECTS line: "nothing piled up"; each scene change now frees about 300-430 objects). The freeze is **inside the game**, not the Editor: `PlayerLoop` 1,214-1,365 ms of a 1,226-1,372 ms frame (Interior: 238 ms). Unity's named timers cover only ~0.27 s of it (`EarlyUpdate.UpdatePreloading` / `Loading.AwakeFromLoad`); none of the script, rendering, audio or physics timers in the list passed 15 ms. So SLOW FRAME now times **every timer Unity has** (each script's Update/Start/Awake, coroutines, loading, rendering), picked up again at each scene load, and reports the 30 biggest: the second visit to the Exterior names the part that takes the ~1 s. Compiled for player and Editor: 0 errors.
+
+**Found and fixed (#OKI-PERF2).** Leo's fourth test (2026-12-02, "para mí está igual") named the freeze: `EarlyUpdate.ScriptRunDelayedStartupFrame 1,098-1,760 ms | Physics2D.OverlapCircleAll 855-1,305 ms` on the Exterior (Interior: 335 / 214 ms). Adventure Creator's 2D pathfinding (`NavigationEngine_PolygonCollider`) builds a table of which NavMesh points can see each other, testing every pair with a row of Physics2D circle checks every 0.04 units (Accuracy 1); the Exterior's walkable area is 30 units wide with 76 points plus a 14-point hole. On the first frame AC built that table about **six times** (engine reset, NavMesh TurnOn, the saved NavMesh turned on twice, RememberNavMesh2D clearing and re-adding its hole) and only the last one was ever used; meshes with Character evasion (Interior, Chatarrería) never read it at all.
+- Fix, in `NavigationEngine_PolygonCollider`: `ResetHoles` now only marks the table as pending; it is built once, the first time a path needs it, from the same points and colliders (same paths as before). Meshes with Character evasion no longer build it. A built table is kept for the session by its exact points, so coming back to a scene costs nothing. Compiled for player and Editor: 0 errors.
+- **To undo:** put back the three `// Original: CreateCache (p);` lines and remove the `EnsureCache` line in `GetPointsArray`.
+- Left as is: with Character evasion on, AC still tests all pairs on every click to walk (Interior / Chatarrería, about 50 ms per click).
+- **Confirmed** by Leo's fifth test (2026-12-02, "Ahora sí anda"): 6 entries into the Exterior and several into the Interior and Chatarrería, none with a frame over 200 ms (before: 1.2-2.2 s on every Exterior entry). The one slow frame left (2.2 s in the Interior at 57 s) shows only `Idle 33 ms`: the Editor waiting outside the game, not the game. `WatchObjects` and `WatchSlowFrames` are now off (the slow-frame report times about 2,560 Unity timers on every frame); set them back to true to measure again.
+
+## 20. DOTween warning when a subtitled video is left mid-fade (#OKI-DOTW1, #OKI-TOOLS4, 2026-12-02)
+
+Leo's Console: `DOTWEEN ► Target or field is missing/null () ► The object of type 'Text' has been destroyed but you are still trying to access it`, from `SubtitleDisplayer.Fade` (line 112). The subtitle fade is a plain `DOTween.To` on the Text's colour with no target, so when the scene changes in the middle of a fade (the video skipped or ended) the Text is destroyed and the tween keeps setting its colour. Fix: the tween gets `.SetTarget(text).SetLink(text.gameObject)`, so DOTween kills it together with the Text's GameObject (the coroutine waiting on it ends as well). Original line kept in a comment. It was the only DOTween tween in the game's scripts. Compiled for player and Editor: 0 errors.
+
+Also in this round: Leo confirmed Tools ▸ Demigiant now sits right under Tools ▸ Checkers (13.6.2, "Si, ahora sí").
+
+## 21. itch.io: "Last update" line (#OKI-ITCH3, 2026-12-02)
+Leo: "poné Last update ... cuándo subí por última vez la build de Windows" and "Oki va a ser HOY la nueva, poné 2 de dic". Under the release line of the itch description, in both languages: **Última actualización:** 2 de diciembre de 2026. / **Last update:** December 2, 2026. (The v2.0 Windows upload was 2026-12-02 01:54 UTC; the date is the new build Leo uploads today.) Nothing else on the page changed. **To do (Leo):** after a new upload, change the date; to undo, delete the two lines.
+

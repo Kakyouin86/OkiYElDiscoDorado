@@ -159,6 +159,7 @@ namespace AC
 			pointsList = AddEndsToList (pointsList, originPos, targetPos);
 
 			bool useCache = (KickStarter.sceneSettings.navMesh.characterEvasion == CharacterEvasion.None);
+			if (useCache) EnsureCache (nearestOriginIndex); // Rev-2026-12-02 #OKI-PERF2
 			float[,] weight = pointsToWeight (pointsList, useCache, nearestOriginIndex);
 			int[] precede = buildSpanningTree (0, 1, weight);
 			if (precede == null)
@@ -219,7 +220,9 @@ namespace AC
 					if (rebuild)
 					{
 						RebuildVertexArray (navMesh.transform, polys[p], p);
-						CreateCache (p);
+						// Rev-2026-12-02 #OKI-PERF2: build the cache when a path first needs it, see MarkCachePending.
+						// Original: CreateCache (p);
+						MarkCachePending (p);
 					}
 					continue;
 				}
@@ -247,7 +250,9 @@ namespace AC
 				if (rebuild)
 				{
 					RebuildVertexArray (navMesh.transform, polys[p], p);
-					CreateCache (p);
+					// Rev-2026-12-02 #OKI-PERF2: build the cache when a path first needs it, see MarkCachePending.
+					// Original: CreateCache (p);
+					MarkCachePending (p);
 				}
 			}
 		}
@@ -733,6 +738,67 @@ namespace AC
 			searchStep = 100f * searchRadius * searchRadius;
 		}
 		
+
+		/*
+		 * Rev-2026-12-02 #OKI-PERF2 (Oki Docs/Revision-Oki-Audit-2026-12-01.md section 19): entering a scene froze
+		 * 1.2-1.4 s (Exterior De La Nave) because the cache below was built about six times on the first frame
+		 * (OnReset, NavMesh TurnOn, the saved NavMesh being turned on twice, RememberNavMesh2D clearing and adding
+		 * its hole) and each build tests every pair of NavMesh points with thousands of Physics2D.OverlapCircle calls.
+		 * Only the last build was ever used. Now ResetHoles only marks the cache as pending and it is built once, the
+		 * first time a path needs it, from the same points and colliders, so paths are the same. Meshes with
+		 * Character evasion never read this cache, so they no longer build it. A built cache is also kept for the
+		 * session by its exact points, so coming back to a scene does not build it again.
+		 * To undo: put back the three "Original: CreateCache (p);" lines and remove the EnsureCache line in GetPointsArray.
+		 */
+		protected List<bool> cachePending = new List<bool>();
+		private static readonly Dictionary<string, float[,]> builtCaches = new Dictionary<string, float[,]>();
+		private const int MaxBuiltCaches = 64;
+
+		protected void MarkCachePending (int i)
+		{
+			if (!Application.isPlaying) return;
+			while (cachePending.Count <= i) cachePending.Add (false);
+			cachePending[i] = true;
+		}
+
+		protected void EnsureCache (int i)
+		{
+			if (i < 0 || i >= cachePending.Count || !cachePending[i]) return;
+			cachePending[i] = false;
+
+			string key = CacheKey (i);
+			float[,] graph;
+			if (key != null && builtCaches.TryGetValue (key, out graph))
+			{
+				while (allCachedGraphs.Count <= i) allCachedGraphs.Add (new float[0,0]);
+				allCachedGraphs[i] = (float[,]) graph.Clone ();
+				return;
+			}
+
+			CreateCache (i);
+			if (key != null && i < allCachedGraphs.Count)
+			{
+				if (builtCaches.Count >= MaxBuiltCaches) builtCaches.Clear ();
+				builtCaches[key] = (float[,]) allCachedGraphs[i].Clone ();
+			}
+		}
+
+		private string CacheKey (int i)
+		{
+			if (allVertexData == null || i >= allVertexData.Count || KickStarter.sceneSettings == null || KickStarter.sceneSettings.navMesh == null) return null;
+			System.Text.StringBuilder sb = new System.Text.StringBuilder ();
+			sb.Append (UnityEngine.SceneManagement.SceneManager.GetActiveScene ().name).Append ('|');
+			sb.Append (KickStarter.sceneSettings.navMesh.gameObject.name).Append ('|');
+			sb.Append (KickStarter.sceneSettings.navMesh.gameObject.layer).Append ('|');
+			sb.Append (System.BitConverter.ToInt32 (System.BitConverter.GetBytes (searchRadius), 0)).Append ('|');
+			foreach (Vector2 v in allVertexData[i])
+			{
+				sb.Append (System.BitConverter.ToInt32 (System.BitConverter.GetBytes (v.x), 0)).Append (',');
+				sb.Append (System.BitConverter.ToInt32 (System.BitConverter.GetBytes (v.y), 0)).Append (';');
+			}
+			return sb.ToString ();
+		}
+
 
 		protected void CreateCache (int i)
 		{

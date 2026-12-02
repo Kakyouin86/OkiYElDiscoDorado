@@ -174,12 +174,11 @@ MonoBehaviour:
     lineID: 112
     scene: Interior De La Nave
     owner: Oki
-    text: Primero, tengo unos supuestos cables pelados que fueron masticados por
-      las termitas-octo-roedoras.
+    text: "Primero, tengo unos cables pelados que fueron masticados por las termitas-octo-roedoras."
     description: 'From: Tablero: Usar/Agarrar'
     textType: 0
     translationText:
-    - First, I have some supposedly bare wires that got chewed up by termite-octo-rodents.
+    - "First, I have some bare wires that got chewed up by termite-octo-rodents."
     customAudioClip: {fileID: 0}
     customLipsyncFile: {fileID: 0}
     customTranslationAudioClips: []
@@ -309,11 +308,11 @@ MonoBehaviour:
     lineID: 119
     scene: Interior De La Nave
     owner: Oki
-    text: No puedo hablar con un tablero.
+    text: "No puedo hablar con un cap\xF3."
     description: "From: Cap\xF3 Cerrado: Hablar"
     textType: 0
     translationText:
-    - I can't talk to a control panel.
+    - "I can't talk to a hood."
     customAudioClip: {fileID: 0}
     customLipsyncFile: {fileID: 0}
     customTranslationAudioClips: []
@@ -470,11 +469,11 @@ MonoBehaviour:
     lineID: 127
     scene: Interior De La Nave
     owner: Oki
-    text: No puedo hablar con un tablero. Menos abierto.
+    text: "No puedo hablar con un cap\xF3. Menos abierto."
     description: "From: Cap\xF3 Abierto Post Disco: Hablar"
     textType: 0
     translationText:
-    - I can't talk to a control panel. Especially an open one.
+    - "I can't talk to a hood. Especially an open one."
     customAudioClip: {fileID: 0}
     customLipsyncFile: {fileID: 0}
     customTranslationAudioClips: []
@@ -766,11 +765,11 @@ MonoBehaviour:
     lineID: 142
     scene: Interior De La Nave
     owner: Oki
-    text: "Es un tablero. Ahora que est\xE1 abierto, creo que veo algo..."
+    text: "Es un cap\xF3. Ahora que est\xE1 abierto, creo que veo algo..."
     description: "From: Cap\xF3 Abierto: Mirar"
     textType: 0
     translationText:
-    - It's a control panel. Now that it's open, I think I see something...
+    - "It's a hood. Now that it's open, I think I see something..."
     customAudioClip: {fileID: 0}
     customLipsyncFile: {fileID: 0}
     customTranslationAudioClips: []
@@ -1048,11 +1047,11 @@ MonoBehaviour:
     lineID: 156
     scene: Interior De La Nave
     owner: Oki
-    text: No puedo hablar con un tablero. Menos abierto.
+    text: "No puedo hablar con un cap\xF3. Menos abierto."
     description: "From: Cap\xF3 Abierto: Hablar"
     textType: 0
     translationText:
-    - I can't talk to a control panel. Especially an open one.
+    - "I can't talk to a hood. Especially an open one."
     customAudioClip: {fileID: 0}
     customLipsyncFile: {fileID: 0}
     customTranslationAudioClips: []
@@ -1124,11 +1123,11 @@ MonoBehaviour:
     lineID: 160
     scene: Interior De La Nave
     owner: Oki
-    text: Es un tablero. Probablemente una parte importante de la nave...
+    text: "Es un cap\xF3. Probablemente tapa una parte importante de la nave..."
     description: "From: Cap\xF3 Cerrado: Mirar"
     textType: 0
     translationText:
-    - It's a control panel. Probably an important part of the ship...
+    - "It's a hood. Probably covering an important part of the ship..."
     customAudioClip: {fileID: 0}
     customLipsyncFile: {fileID: 0}
     customTranslationAudioClips: []
@@ -2476,13 +2475,11 @@ MonoBehaviour:
     lineID: 229
     scene: Exterior De La Nave
     owner: Oki
-    text: "Parece ser una buena antena receptora. Con cables. Y una ramita. Pero
-      no se me ocurre qu\xE9 hacer con ella."
+    text: "Parece ser un m\xE1stil firme. Con cables. Y una ramita. Pero no se me ocurre qu\xE9 hacer con \xE9l."
     description: "From: M\xE1stil CCC Hotspot2D: Usar/Agarrar"
     textType: 0
     translationText:
-    - Looks like a good receiver antenna. With cables. And a twig. But I can't think
-      of what to do with it.
+    - "Looks like a sturdy mast. With cables. And a twig. But I can't think of what to do with it."
     customAudioClip: {fileID: 0}
     customLipsyncFile: {fileID: 0}
     customTranslationAudioClips: []
@@ -4884,13 +4881,11 @@ MonoBehaviour:
     lineID: 352
     scene: "Chatarrer\xEDa"
     owner: Tobby
-    text: "Mira, la cosa m\xE1s emocionante que ha pasado en estos \xFAltimos milenios
-      fue contar pulgas en este contenedor."
+    text: "Mira, lo m\xE1s emocionante que me pas\xF3 en estos \xFAltimos milenios fue contar las pulgas en este bebedero."
     description: 'From: Tobby: Hablar'
     textType: 0
     translationText:
-    - Look, the most exciting thing that's happened in the last few millennia was
-      counting fleas in this container.
+    - "Look, the most exciting thing that's happened to me in the last few millennia was counting the fleas in this water bowl."
     customAudioClip: {fileID: 0}
     customLipsyncFile: {fileID: 0}
     customTranslationAudioClips: []
@@ -4926,13 +4921,11 @@ MonoBehaviour:
     lineID: 354
     scene: "Chatarrer\xEDa"
     owner: Tobby
-    text: "...y no hay nada que \xFAltimamente me haga emocionar m\xE1s que ver si
-      supero mi r\xE9cord de pulgas en este contenedor."
+    text: "...y ahora nada me emociona m\xE1s que intentar superar mi r\xE9cord."
     description: 'From: Tobby: Hablar'
     textType: 0
     translationText:
-    - ...and nothing gets me more excited lately than seeing if I can beat my flea
-      record in this container.
+    - "...and now nothing excites me more than trying to beat my record."
     customAudioClip: {fileID: 0}
     customLipsyncFile: {fileID: 0}
     customTranslationAudioClips: []
@@ -4966,8 +4959,7 @@ MonoBehaviour:
     lineID: 356
     scene: "Chatarrer\xEDa"
     owner: Tobby
-    text: "Este contenedor de agua que tengo es muy preciado. Me lo regal\xF3 Morley
-      cuando nos conocimos..."
+    text: "Este bebedero que tengo es muy preciado. Me lo regal\xF3 Morley cuando nos conocimos..."
     description: 'From: Tobby: Hablar'
     textType: 0
     translationText:
@@ -5218,12 +5210,11 @@ MonoBehaviour:
     lineID: 369
     scene: "Chatarrer\xEDa"
     owner: Tobby
-    text: "No... ese bebedero es la cosa m\xE1s emocionante que me ha pasado en los
-      \xFAltimos a\xF1os."
+    text: "No... este bebedero es la cosa m\xE1s emocionante que me ha pasado en los \xFAltimos a\xF1os."
     description: 'From: Bebedero: Usar/Agarrar'
     textType: 0
     translationText:
-    - No... that water bowl is the most exciting thing that's happened to me in years.
+    - "No... this water bowl is the most exciting thing that's happened to me in years."
     customAudioClip: {fileID: 0}
     customLipsyncFile: {fileID: 0}
     customTranslationAudioClips: []
@@ -5545,11 +5536,11 @@ MonoBehaviour:
     lineID: 386
     scene: "Chatarrer\xEDa"
     owner: Morley
-    text: "S\xED, pero gratis no es. Necesito morrones."
+    text: "S\xED, pero gratis no es. Necesito morrones. Por m\xE1s que lo hayas limpiado sigue siendo un disco roto."
     description: 'From: Morley: Disco Limpio'
     textType: 0
     translationText:
-    - Yeah, but it ain't free. I need bell peppers.
+    - "Yeah, but it ain't free. I need bell peppers. No matter how much you cleaned it, it's still a broken disc."
     customAudioClip: {fileID: 0}
     customLipsyncFile: {fileID: 0}
     customTranslationAudioClips: []
@@ -5661,13 +5652,11 @@ MonoBehaviour:
     lineID: 392
     scene: "Chatarrer\xEDa"
     owner: Morley
-    text: "S\xED, pero gratis no es. Necesito morrones. Por m\xE1s que lo hayas limpiado
-      sigue siendo un disco roto."
+    text: "S\xED, pero gratis no es. Necesito morrones."
     description: 'From: Morley: Disco Roto Y Sucio'
     textType: 0
     translationText:
-    - Yeah, but it ain't free. I need bell peppers. No matter how much you cleaned
-      it, it's still a broken disc.
+    - "Yeah, but it ain't free. I need bell peppers."
     customAudioClip: {fileID: 0}
     customLipsyncFile: {fileID: 0}
     customTranslationAudioClips: []
@@ -6035,7 +6024,7 @@ MonoBehaviour:
     description: 'From: Morley: Hablar'
     textType: 0
     translationText:
-    - Good for you, or for the dog, maybe.
+    - Maybe it's a good morning for you, or for the dog.
     customAudioClip: {fileID: 0}
     customLipsyncFile: {fileID: 0}
     customTranslationAudioClips: []
@@ -7121,11 +7110,11 @@ MonoBehaviour:
     lineID: 467
     scene: "Chatarrer\xEDa"
     owner: 
-    text: "Volver al men\xFA anterior"
+    text: "Volver al men\xFA anterior."
     description: 'From: Morley Conversation 03'
     textType: 2
     translationText:
-    - Back to previous menu
+    - "Back to previous menu."
     customAudioClip: {fileID: 0}
     customLipsyncFile: {fileID: 0}
     customTranslationAudioClips: []
@@ -7197,11 +7186,11 @@ MonoBehaviour:
     lineID: 471
     scene: "Chatarrer\xEDa"
     owner: 
-    text: Problemas con la nave
+    text: "Problemas con la nave."
     description: 'From: Morley Conversation 02'
     textType: 2
     translationText:
-    - Ship problems
+    - "Ship problems."
     customAudioClip: {fileID: 0}
     customLipsyncFile: {fileID: 0}
     customTranslationAudioClips: []
@@ -7216,11 +7205,11 @@ MonoBehaviour:
     lineID: 472
     scene: "Chatarrer\xEDa"
     owner: 
-    text: "Adi\xF3s"
+    text: "Adi\xF3s."
     description: 'From: Morley Conversation 02'
     textType: 2
     translationText:
-    - Goodbye
+    - "Goodbye."
     customAudioClip: {fileID: 0}
     customLipsyncFile: {fileID: 0}
     customTranslationAudioClips: []
@@ -7235,11 +7224,11 @@ MonoBehaviour:
     lineID: 473
     scene: "Chatarrer\xEDa"
     owner: 
-    text: "Volver al men\xFA anterior"
+    text: "Volver al men\xFA anterior."
     description: 'From: Morley Conversation 02'
     textType: 2
     translationText:
-    - Back to previous menu
+    - "Back to previous menu."
     customAudioClip: {fileID: 0}
     customLipsyncFile: {fileID: 0}
     customTranslationAudioClips: []
@@ -7330,11 +7319,11 @@ MonoBehaviour:
     lineID: 478
     scene: "Chatarrer\xEDa"
     owner: 
-    text: Hola
+    text: "Hola."
     description: 'From: Tobby Conversation 01'
     textType: 2
     translationText:
-    - Hello
+    - "Hello."
     customAudioClip: {fileID: 0}
     customLipsyncFile: {fileID: 0}
     customTranslationAudioClips: []
@@ -7368,11 +7357,11 @@ MonoBehaviour:
     lineID: 480
     scene: "Chatarrer\xEDa"
     owner: 
-    text: Morley
+    text: "Morley."
     description: 'From: Tobby Conversation 01'
     textType: 2
     translationText:
-    - Morley
+    - "Morley."
     customAudioClip: {fileID: 0}
     customLipsyncFile: {fileID: 0}
     customTranslationAudioClips: []
@@ -7387,11 +7376,11 @@ MonoBehaviour:
     lineID: 481
     scene: "Chatarrer\xEDa"
     owner: 
-    text: Bebedero
+    text: "Bebedero."
     description: 'From: Tobby Conversation 01'
     textType: 2
     translationText:
-    - Water Bowl
+    - "Water bowl."
     customAudioClip: {fileID: 0}
     customLipsyncFile: {fileID: 0}
     customTranslationAudioClips: []
@@ -7406,11 +7395,11 @@ MonoBehaviour:
     lineID: 482
     scene: "Chatarrer\xEDa"
     owner: 
-    text: "Adi\xF3s"
+    text: "Adi\xF3s."
     description: 'From: Tobby Conversation 01'
     textType: 2
     translationText:
-    - Goodbye
+    - "Goodbye."
     customAudioClip: {fileID: 0}
     customLipsyncFile: {fileID: 0}
     customTranslationAudioClips: []
@@ -7444,11 +7433,11 @@ MonoBehaviour:
     lineID: 484
     scene: "Chatarrer\xEDa"
     owner: 
-    text: Tu edad
+    text: "Tu edad."
     description: 'From: Tobby Conversation 02'
     textType: 2
     translationText:
-    - Your age
+    - "Your age."
     customAudioClip: {fileID: 0}
     customLipsyncFile: {fileID: 0}
     customTranslationAudioClips: []
@@ -7463,11 +7452,11 @@ MonoBehaviour:
     lineID: 485
     scene: "Chatarrer\xEDa"
     owner: 
-    text: "Volver al men\xFA anterior"
+    text: "Volver al men\xFA anterior."
     description: 'From: Tobby Conversation 02'
     textType: 2
     translationText:
-    - Back to previous menu
+    - "Back to previous menu."
     customAudioClip: {fileID: 0}
     customLipsyncFile: {fileID: 0}
     customTranslationAudioClips: []
@@ -7482,11 +7471,11 @@ MonoBehaviour:
     lineID: 486
     scene: "Chatarrer\xEDa"
     owner: 
-    text: "Buen d\xEDa"
+    text: "Buen d\xEDa."
     description: 'From: Morley Conversation 01'
     textType: 2
     translationText:
-    - Good morning
+    - "Good morning."
     customAudioClip: {fileID: 0}
     customLipsyncFile: {fileID: 0}
     customTranslationAudioClips: []
@@ -7501,11 +7490,11 @@ MonoBehaviour:
     lineID: 487
     scene: "Chatarrer\xEDa"
     owner: 
-    text: Bonitas vestimentas
+    text: "Bonitas vestimentas."
     description: 'From: Morley Conversation 01'
     textType: 2
     translationText:
-    - Nice outfit
+    - "Nice outfit."
     customAudioClip: {fileID: 0}
     customLipsyncFile: {fileID: 0}
     customTranslationAudioClips: []
@@ -7539,11 +7528,11 @@ MonoBehaviour:
     lineID: 489
     scene: "Chatarrer\xEDa"
     owner: 
-    text: Problemas con la nave
+    text: "Problemas con la nave."
     description: 'From: Morley Conversation 01'
     textType: 2
     translationText:
-    - Ship problems
+    - "Ship problems."
     customAudioClip: {fileID: 0}
     customLipsyncFile: {fileID: 0}
     customTranslationAudioClips: []
@@ -7558,11 +7547,11 @@ MonoBehaviour:
     lineID: 490
     scene: "Chatarrer\xEDa"
     owner: 
-    text: "Adi\xF3s"
+    text: "Adi\xF3s."
     description: 'From: Morley Conversation 01'
     textType: 2
     translationText:
-    - Goodbye
+    - "Goodbye."
     customAudioClip: {fileID: 0}
     customLipsyncFile: {fileID: 0}
     customTranslationAudioClips: []
@@ -8869,13 +8858,11 @@ MonoBehaviour:
     lineID: 527
     scene: 
     owner: Oki
-    text: "Son unos bonitos cables coloridos. No tengo idea de d\xF3nde los saqu\xE9
-      pero creo que me ser\xE1n \xFAtiles."
+    text: "Son unos bonitos cables coloridos. Los saqu\xE9 de mi nave y creo que me ser\xE1n \xFAtiles."
     description: 'From: Cables_Examine'
     textType: 0
     translationText:
-    - They're some pretty, colorful cables. No idea where I got them, but I think
-      they'll come in handy.
+    - "They're some pretty, colorful cables. I took them from my ship, and I think they'll come in handy."
     customAudioClip: {fileID: 0}
     customLipsyncFile: {fileID: 0}
     customTranslationAudioClips: []
@@ -8890,13 +8877,11 @@ MonoBehaviour:
     lineID: 528
     scene: 
     owner: Oki
-    text: Son suaves y resbalosos. No los puedo usar en mi nave, pero tal vez le
-      pueda dar otro uso.
+    text: "Pens\xE9 que me iban a servir para arreglar la nave, pero son suaves y resbalosos. Tal vez les pueda dar otro uso."
     description: 'From: Cables_Examine'
     textType: 0
     translationText:
-    - They're soft and slippery. I can't use them in my ship, but maybe I can find
-      another use for them.
+    - "I thought they'd help me fix the ship, but they're soft and slippery. Maybe I can find another use for them."
     customAudioClip: {fileID: 0}
     customLipsyncFile: {fileID: 0}
     customTranslationAudioClips: []
@@ -10001,6 +9986,82 @@ MonoBehaviour:
     customFilename: 
     orderID: 0
     orderPrefix: Talkto_Unhandled_Interaction_19142_
+  - isPlayer: 0
+    lineID: 585
+    scene: Interior De La Nave
+    owner: 
+    text: Caramelo Mentol
+    description: 'From: Tik Tak Hotspot2D'
+    textType: 1
+    translationText:
+    - Mint Candy
+    customAudioClip: {fileID: 0}
+    customLipsyncFile: {fileID: 0}
+    customTranslationAudioClips: []
+    customTranslationLipsyncFiles: []
+    tagID: -1
+    onlyPlaySpeechOnce: 0
+    alwaysRetainInSpeechManager: 0
+    customFilename: 
+    orderID: -1
+    orderPrefix: 
+  - isPlayer: 1
+    lineID: 586
+    scene: Interior De La Nave
+    owner: Oki
+    text: "No hace falta, ya los tengo."
+    description: "From: Cables: Cables"
+    textType: 0
+    translationText:
+    - "No need, I already have them."
+    customAudioClip: {fileID: 0}
+    customLipsyncFile: {fileID: 0}
+    customTranslationAudioClips: []
+    customTranslationLipsyncFiles: []
+    tagID: 0
+    onlyPlaySpeechOnce: 0
+    alwaysRetainInSpeechManager: 0
+    customFilename: 
+    orderID: 0
+    orderPrefix: "Cables: Cables_586_"
+  - isPlayer: 1
+    lineID: 587
+    scene: Interior De La Nave
+    owner: Oki
+    text: "Estos cables no sirven para los cables pelados. Necesito algo que los a\xEDsle."
+    description: "From: Cap\xF3 Abierto: Cables"
+    textType: 0
+    translationText:
+    - "These cables won't help with the bare wires. I need something to insulate them."
+    customAudioClip: {fileID: 0}
+    customLipsyncFile: {fileID: 0}
+    customTranslationAudioClips: []
+    customTranslationLipsyncFiles: []
+    tagID: 0
+    onlyPlaySpeechOnce: 0
+    alwaysRetainInSpeechManager: 0
+    customFilename: 
+    orderID: 0
+    orderPrefix: "Cap\xF3 Abierto: Cables_587_"
+  - isPlayer: 1
+    lineID: 588
+    scene: Interior De La Nave
+    owner: Oki
+    text: "No tiene sentido atar un caramelo con cables."
+    description: "From: Tik Tak: Cables"
+    textType: 0
+    translationText:
+    - "There's no point tying up a candy with cables."
+    customAudioClip: {fileID: 0}
+    customLipsyncFile: {fileID: 0}
+    customTranslationAudioClips: []
+    customTranslationLipsyncFiles: []
+    tagID: 0
+    onlyPlaySpeechOnce: 0
+    alwaysRetainInSpeechManager: 0
+    customFilename: 
+    orderID: 0
+    orderPrefix: "Tik Tak: Cables_588_"
   languages:
   - "Espa\xF1ol"
   - English
@@ -10019,7 +10080,7 @@ MonoBehaviour:
   phonemes: []
   lipSyncSpeed: 1
   translatableTextTypes: -1
-  maxID: 584
+  maxID: 588
   speechIDRecycling: 0
   activeLineID: -1
   mergeMatchingSpeechIDs: 0

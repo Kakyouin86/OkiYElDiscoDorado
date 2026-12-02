@@ -8,6 +8,7 @@ using UnityEngine.UI;
 [RequireComponent(typeof(Text))]
 public class OkiLocalizedText : MonoBehaviour
 {
+    [Tooltip("English text shown when the game language (Options ▸ Language) is not Spanish. Empty = keeps the Spanish text written in this Text.")] // Rev-2026-12-02 #OKI-TIPS1
     [TextArea(2, 12)]
     public string english;
 

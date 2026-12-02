@@ -211,7 +211,7 @@ public class OkiDiagnostics : MonoBehaviour
 
     private static string StateSummary()
     {
-        string state = KickStarter.stateHandler != null ? KickStarter.stateHandler.gameState.ToString() : "?";
+        string state = SafeGameState(); // Rev-2026-12-02 #OKI-DIAG2
         return "state=" + state + " inputOff=" + IsInputOff() + " timeScale=" + Time.timeScale + " systemsOff=" + SystemsOff();
     }
 
@@ -288,11 +288,14 @@ public class OkiDiagnostics : MonoBehaviour
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         Log("Scene loaded: " + scene.name + " (" + mode + ") | " + PlayersReport());
+        objectSnapshotAt = Time.unscaledTime + SnapshotDelayAfterLoad;
+        AddAllUnityTimers();
     }
 
     private void OnBeforeChangeScene(string nextSceneName)
     {
         Log("Changing scene to '" + nextSceneName + "' | " + StateSummary());
+        ReportObjectGrowth("leaving for '" + nextSceneName + "'");
     }
 
     private void OnAfterChangeScene(LoadingGame loadingGame)
@@ -446,9 +449,20 @@ public class OkiDiagnostics : MonoBehaviour
 
     // ------------------------------------------------------------------ per frame: clicks and input off
 
+    // Rev-2026-12-02 #OKI-DIAG2: AC's gameState getter reads KickStarter.playerInteraction / actionListManager without
+    // checking them; during a scene change one of them can be missing for a frame, and a click then threw a
+    // NullReferenceException here (Leo's console). The state is read safely: "?" when AC cannot say.
+    private static string SafeGameState()
+    {
+        if (KickStarter.stateHandler == null || KickStarter.playerInteraction == null || KickStarter.actionListManager == null)
+            return "?";
+        try { return KickStarter.stateHandler.gameState.ToString(); }
+        catch (System.NullReferenceException) { return "?"; }
+    }
+
     private void ProbeClicks()
     {
-        if (Input.GetMouseButtonDown(0) && KickStarter.stateHandler.gameState == GameState.Normal)
+        if (Input.GetMouseButtonDown(0) && SafeGameState() == "Normal") // Rev-2026-12-02 #OKI-DIAG2
         {
             Hotspot active = KickStarter.playerInteraction != null ? KickStarter.playerInteraction.GetActiveHotspot() : null;
             bool overMenu = KickStarter.playerMenus != null && KickStarter.playerMenus.IsMouseOverMenu();
@@ -465,9 +479,192 @@ public class OkiDiagnostics : MonoBehaviour
         }
     }
 
+    // ------------------------------------------------------------------ objects and hitches (#OKI-DIAG3)
+    // (Rev-2026-12-02 #OKI-DIAG3, Docs/Revision-Oki-Audit-2026-12-01.md section 19) Scene changes froze for seconds:
+    // Unity objects pile up while a scene is played (577,532 freed at one scene change) and the Exterior always froze
+    // 1.3-1.5 s on its first frame. Two reports find the cause:
+    // - OBJECTS: 2 s after a scene loads, every loaded object is counted by type; when leaving the scene they are counted
+    //   again and the types that grew are logged, with the names of the newest ones (the script that makes them).
+    // - SLOW FRAME: every frame over 200 ms is broken down by Unity's own timers (loading, scripts, rendering, audio,
+    //   garbage collection...), so the part that takes the time shows up.
+    // Set WatchObjects / WatchSlowFrames to false once the cause is fixed.
+    private static readonly bool WatchObjects = false; // readonly, not const: a const makes CS0162 warnings. Off since #OKI-PERF2 was confirmed (2026-12-02).
+    private static readonly bool WatchSlowFrames = false;
+    private const float SnapshotDelayAfterLoad = 2f;
+    private const int ObjectGrowthToReport = 50;
+    private const float SlowFrameSeconds = 0.2f;
+    private const double MarkerMsToReport = 15.0;
+
+    private float objectSnapshotAt = -1f;
+    private string objectSnapshotScene;
+    private Dictionary<string, int> objectSnapshot;
+
+    private static readonly string[] FrameMarkers =
+    {
+        "PlayerLoop", "EditorLoop", "EarlyUpdate.UpdatePreloading", "Loading.AwakeFromLoad", "Loading.ReadObject", "Loading.LoadFileHeaders",
+        "Application.Integrate Assets in Background", "Application.WaitForAsyncOperations",
+        "UnloadScene", "UnloadUnusedAssetsImmediate", "GarbageCollectAssetsProfile", "GC.Collect", "Destroy",
+        "Initialization.PlayerUpdateTime", "EarlyUpdate.UpdateStreamingManager", "EarlyUpdate.UpdateTextureStreamingManager",
+        "FixedUpdate.ScriptRunBehaviourFixedUpdate", "FixedUpdate.Physics2DFixedUpdate", "Physics2D.Simulate",
+        "PreUpdate.SendMouseEvents", "Update.ScriptRunBehaviourUpdate", "Update.ScriptRunDelayedStartupFrame",
+        "Update.ScriptRunDelayedDynamicFrameRate", "Update.DirectorUpdate", "PreLateUpdate.DirectorUpdateAnimationBegin",
+        "PreLateUpdate.DirectorUpdateAnimationEnd", "PreLateUpdate.ScriptRunBehaviourLateUpdate",
+        "PostLateUpdate.UpdateAudio", "PostLateUpdate.UpdateAllRenderers", "PostLateUpdate.UpdateAllSkinnedMeshes",
+        "PostLateUpdate.FinishFrameRendering", "PostLateUpdate.PlayerUpdateCanvases", "PostLateUpdate.PlayerEmitCanvasGeometry",
+        "Camera.Render", "Shader.CreateGPUProgram", "Shader.Parse", "Texture.AwakeFromLoad", "Gfx.UploadTexture",
+        "Gfx.WaitForPresentOnGfxThread", "AudioClip.LoadData", "AudioManager.Update",
+    };
+    private bool frameRecordersReady;
+
+    private static Dictionary<string, int> CountObjects(out Object[] all)
+    {
+        all = Resources.FindObjectsOfTypeAll<Object>();
+        Dictionary<string, int> counts = new Dictionary<string, int>();
+        foreach (Object o in all)
+        {
+            if (o == null) continue;
+            string key = o.GetType().Name;
+            int c;
+            counts.TryGetValue(key, out c);
+            counts[key] = c + 1;
+        }
+        return counts;
+    }
+
+    private void TakeObjectSnapshotWhenDue()
+    {
+        if (!WatchObjects || objectSnapshotAt < 0f || Time.unscaledTime < objectSnapshotAt) return;
+        objectSnapshotAt = -1f;
+        Object[] all;
+        objectSnapshot = CountObjects(out all);
+        objectSnapshotScene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+        Log("OBJECTS counted in '" + objectSnapshotScene + "': " + all.Length + " loaded");
+    }
+
+    private void ReportObjectGrowth(string when)
+    {
+        if (!WatchObjects || objectSnapshot == null) return;
+        Object[] all;
+        Dictionary<string, int> counts = CountObjects(out all);
+        List<KeyValuePair<string, int>> growth = new List<KeyValuePair<string, int>>();
+        foreach (KeyValuePair<string, int> kv in counts)
+        {
+            int prev;
+            objectSnapshot.TryGetValue(kv.Key, out prev);
+            if (kv.Value - prev >= ObjectGrowthToReport) growth.Add(new KeyValuePair<string, int>(kv.Key, kv.Value - prev));
+        }
+        StringBuilder sb = new StringBuilder("OBJECTS in '" + objectSnapshotScene + "', " + when + ": " + all.Length + " loaded");
+        if (growth.Count == 0)
+        {
+            sb.Append(", nothing piled up");
+        }
+        else
+        {
+            growth.Sort((a, b) => b.Value.CompareTo(a.Value));
+            sb.Append(", piled up since 2 s after the scene loaded:");
+            for (int i = 0; i < growth.Count && i < 6; i++)
+                sb.Append(' ').Append(growth[i].Key).Append(" +").Append(growth[i].Value).Append(" (now ").Append(counts[growth[i].Key]).Append(')');
+            // Objects made at runtime get ever lower (negative) instance IDs: the lowest are the newest.
+            string top = growth[0].Key;
+            List<Object> ofTop = new List<Object>();
+            foreach (Object o in all) if (o != null && o.GetType().Name == top) ofTop.Add(o);
+            ofTop.Sort((a, b) => a.GetInstanceID().CompareTo(b.GetInstanceID()));
+            sb.Append("\n   newest ").Append(top).Append(':');
+            for (int i = 0; i < ofTop.Count && i < 8; i++) sb.Append("\n   - ").Append(Describe(ofTop[i]));
+        }
+        Log(sb.ToString());
+        objectSnapshot = null;
+    }
+
+    // The named FrameMarkers left ~950 ms of the Exterior's first frame without a name, so every timer Unity has (each
+    // script's Update/Start/Awake, coroutines, loading, rendering...) is timed too. Timers Unity makes when a scene's
+    // scripts first run are picked up at the next scene load or slow frame, so the second visit to a scene names them.
+    private const int SlowFramePartsToReport = 30;
+    private readonly List<string> recorderNames = new List<string>();
+    private readonly HashSet<string> recorderNameSet = new HashSet<string>();
+    private int knownMarkerCount = -1;
+
+    private void AddFrameRecorder(string name)
+    {
+        if (string.IsNullOrEmpty(name) || !recorderNameSet.Add(name)) return;
+        UnityEngine.Profiling.Recorder r = UnityEngine.Profiling.Recorder.Get(name);
+        if (r == null || !r.isValid) return;
+        r.enabled = true;
+        recorderNames.Add(name);
+        frameRecorderList.Add(r);
+    }
+
+    private readonly List<UnityEngine.Profiling.Recorder> frameRecorderList = new List<UnityEngine.Profiling.Recorder>();
+
+    private void AddAllUnityTimers()
+    {
+        if (!WatchSlowFrames) return;
+        List<Unity.Profiling.LowLevel.Unsafe.ProfilerRecorderHandle> handles = new List<Unity.Profiling.LowLevel.Unsafe.ProfilerRecorderHandle>();
+        Unity.Profiling.LowLevel.Unsafe.ProfilerRecorderHandle.GetAvailable(handles);
+        if (handles.Count == knownMarkerCount) return;
+        knownMarkerCount = handles.Count;
+        foreach (Unity.Profiling.LowLevel.Unsafe.ProfilerRecorderHandle h in handles)
+        {
+            Unity.Profiling.LowLevel.Unsafe.ProfilerRecorderDescription d = Unity.Profiling.LowLevel.Unsafe.ProfilerRecorderHandle.GetDescription(h);
+            if (d.UnitType != Unity.Profiling.ProfilerMarkerDataUnit.TimeNanoseconds) continue;
+            AddFrameRecorder(d.Name);
+        }
+    }
+
+    private void WatchSlowFrame()
+    {
+        if (!WatchSlowFrames) return;
+        if (!frameRecordersReady)
+        {
+            frameRecordersReady = true;
+            foreach (string name in FrameMarkers) AddFrameRecorder(name);
+            AddAllUnityTimers();
+            return;
+        }
+        // The recorders hold the previous frame, the one unscaledDeltaTime measures.
+        if (Time.unscaledDeltaTime < SlowFrameSeconds) return;
+        List<KeyValuePair<string, double>> parts = new List<KeyValuePair<string, double>>();
+        for (int i = 0; i < frameRecorderList.Count; i++)
+        {
+            UnityEngine.Profiling.Recorder r = frameRecorderList[i];
+            if (!r.isValid) continue;
+            double ms = r.elapsedNanoseconds / 1000000.0;
+            if (ms >= MarkerMsToReport) parts.Add(new KeyValuePair<string, double>(recorderNames[i], ms));
+        }
+        parts.Sort((a, b) => b.Value.CompareTo(a.Value));
+        StringBuilder sb = new StringBuilder("SLOW FRAME " + (Time.unscaledDeltaTime * 1000f).ToString("0") + " ms in '"
+            + UnityEngine.SceneManagement.SceneManager.GetActiveScene().name + "' (" + frameRecorderList.Count + " timers):");
+        if (parts.Count == 0) sb.Append(" no Unity timer over " + MarkerMsToReport + " ms (Editor or outside the game)");
+        for (int i = 0; i < parts.Count && i < SlowFramePartsToReport; i++)
+            sb.Append(' ').Append(parts[i].Key).Append(' ').Append(parts[i].Value.ToString("0")).Append(" ms |");
+        Log(sb.ToString());
+        AddAllUnityTimers();
+    }
+
+    private static string Describe(Object o)
+    {
+        string s = "'" + o.name + "' id " + o.GetInstanceID() + " flags " + o.hideFlags;
+        Sprite sp = o as Sprite;
+        if (sp != null) s += " | texture '" + (sp.texture != null ? sp.texture.name : "none") + "' rect " + sp.rect;
+        Texture tx = o as Texture;
+        if (tx != null) s += " | " + tx.width + "x" + tx.height;
+        Material m = o as Material;
+        if (m != null) s += " | shader '" + (m.shader != null ? m.shader.name : "none") + "' texture '" + (m.mainTexture != null ? m.mainTexture.name : "none") + "'";
+        Mesh me = o as Mesh;
+        if (me != null) s += " | " + me.vertexCount + " vertices";
+        Component c = o as Component;
+        if (c != null) s += " | on '" + c.gameObject.name + "' (" + c.gameObject.scene.name + ")";
+        GameObject g = o as GameObject;
+        if (g != null) s += " | scene '" + g.scene.name + "' parent '" + (g.transform.parent != null ? g.transform.parent.name : "-") + "'";
+        return s;
+    }
+
     private void Update()
     {
-        if (!On || KickStarter.stateHandler == null) return;
+        if (!On) return;
+        WatchSlowFrame();
+        TakeObjectSnapshotWhenDue();
+        if (KickStarter.stateHandler == null) return;
 
         ProbeClicks();
 

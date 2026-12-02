@@ -5,7 +5,7 @@ using UnityEngine.Video;
 // Plays this VideoPlayer's movie from Assets/StreamingAssets by URL instead of an imported VideoClip.
 // WebGL cannot play imported VideoClips (only URLs), and the StreamingAssets path is only known at run time,
 // so it is set here, before Adventure Creator's "Engine: Play movie" action calls Play(). Works on Windows too.
-// (Rev-2026-12-01 #OKI-WEB1, see Noir Storm repo: Marketing/Itch.io Pages/Oki & El Disco Dorado/Web Build Notes.md)
+// (Rev-2026-12-01 #OKI-WEB1; the web build notes are kept with the itch.io page material, "Web Build Notes.md")
 [RequireComponent(typeof(VideoPlayer))]
 public class StreamingAssetsVideo : MonoBehaviour
 {

@@ -5,12 +5,17 @@ using UnityEngine.UI;
 
 public class SubtitleDisplayer : MonoBehaviour
 {
+  [Tooltip("Spanish subtitles of this video: an .srt file (times + lines).")] // Rev-2026-12-02 #OKI-TIPS1
   public TextAsset Subtitle;
   // English subtitles, used when the game language (AC Options) is not the original Spanish. (Rev-2026-12-01 #OKI-EN1)
+  [Tooltip("English .srt, used when the game language is not Spanish. Empty = the Spanish one is used.")] // Rev-2026-12-02 #OKI-TIPS1
   public TextAsset SubtitleEnglish;
+  [Tooltip("First of the two UI Texts the subtitles cross-fade between (the new line fades in while the old one fades out).")] // Rev-2026-12-02 #OKI-TIPS1
   public Text Text;
+  [Tooltip("Second UI Text of the cross-fade. Same position and style as Text.")] // Rev-2026-12-02 #OKI-TIPS1
   public Text Text2;
 
+  [Tooltip("Seconds each line takes to fade in or out (rounded down to 0.1).")] // Rev-2026-12-02 #OKI-TIPS1
   [Range(0, 1)]
   public float FadeTime;
 
@@ -104,6 +109,11 @@ public class SubtitleDisplayer : MonoBehaviour
 
   IEnumerator Fade(Text text, Color toColor, Ease ease)
   {
-    yield return DOTween.To(() => text.color, color => text.color = color, toColor, FadeTime).SetEase(ease).WaitForCompletion();
+    // Rev-2026-12-02 #OKI-DOTW1: leaving the scene mid-fade (skipping the video) destroyed the Text while the tween
+    // still set its colour ("DOTWEEN ► Target or field is missing/null ... 'Text' has been destroyed"). SetLink kills
+    // the tween together with the Text's GameObject.
+    // Original: yield return DOTween.To(() => text.color, color => text.color = color, toColor, FadeTime).SetEase(ease).WaitForCompletion();
+    yield return DOTween.To(() => text.color, color => text.color = color, toColor, FadeTime).SetEase(ease)
+      .SetTarget(text).SetLink(text.gameObject).WaitForCompletion();
   }
 }
