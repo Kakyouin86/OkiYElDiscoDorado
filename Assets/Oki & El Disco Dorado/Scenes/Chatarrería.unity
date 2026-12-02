@@ -306,8 +306,7 @@ MonoBehaviour:
   isPlayer: 0
   playerID: -1
   speaker: {fileID: 606722479}
-  messageText: "...y no hay nada que \xFAltimamente me haga emocionar m\xE1s que
-    ver si supero mi r\xE9cord de pulgas en este contenedor."
+  messageText: "...y ahora nada me emociona m\xE1s que intentar superar mi r\xE9cord."
   lineID: 354
   multiLineIDs: 
   isBackground: 0
@@ -5984,8 +5983,7 @@ MonoBehaviour:
   isPlayer: 0
   playerID: -1
   speaker: {fileID: 606722479}
-  messageText: "Este contenedor de agua que tengo es muy preciado. Me lo regal\xF3
-    Morley cuando nos conocimos..."
+  messageText: "Este bebedero que tengo es muy preciado. Me lo regal\xF3 Morley cuando nos conocimos..."
   lineID: 356
   multiLineIDs: 
   isBackground: 0
@@ -6447,7 +6445,7 @@ MonoBehaviour:
   idleAnimSprite: TobbyIdle
   walkAnimSprite: walk
   runAnimSprite: run
-  talkAnimSprite: talk
+  talkAnimSprite: 
   lockScale: 0
   spriteScale: 1
   lockDirection: 0
@@ -7040,8 +7038,7 @@ MonoBehaviour:
   isPlayer: 0
   playerID: -1
   speaker: {fileID: 606722479}
-  messageText: "Mira, la cosa m\xE1s emocionante que ha pasado en estos \xFAltimos
-    milenios fue contar pulgas en este contenedor."
+  messageText: "Mira, lo m\xE1s emocionante que me pas\xF3 en estos \xFAltimos milenios fue contar las pulgas en este bebedero."
   lineID: 352
   multiLineIDs: 
   isBackground: 0
@@ -10953,8 +10950,7 @@ MonoBehaviour:
   isPlayer: 0
   playerID: -1
   speaker: {fileID: 661708621}
-  messageText: "S\xED, pero gratis no es. Necesito morrones. Por m\xE1s que lo hayas
-    limpiado sigue siendo un disco roto."
+  messageText: "S\xED, pero gratis no es. Necesito morrones."
   lineID: 392
   multiLineIDs: 
   isBackground: 0
@@ -12136,7 +12132,7 @@ MonoBehaviour:
     assetFile: {fileID: 0}
     customScriptObject: {fileID: 0}
     customScriptFunction: 
-  - label: "Volver al men\xFA anterior"
+  - label: "Volver al men\xFA anterior."
     lineID: 467
     icon: {fileID: 0}
     cursorIcon:
@@ -15926,7 +15922,7 @@ MonoBehaviour:
     assetFile: {fileID: 0}
     customScriptObject: {fileID: 0}
     customScriptFunction: 
-  - label: Problemas con la nave
+  - label: "Problemas con la nave."
     lineID: 471
     icon: {fileID: 0}
     cursorIcon:
@@ -15955,7 +15951,7 @@ MonoBehaviour:
     assetFile: {fileID: 0}
     customScriptObject: {fileID: 0}
     customScriptFunction: 
-  - label: "Adi\xF3s"
+  - label: "Adi\xF3s."
     lineID: 472
     icon: {fileID: 0}
     cursorIcon:
@@ -15984,7 +15980,7 @@ MonoBehaviour:
     assetFile: {fileID: 0}
     customScriptObject: {fileID: 0}
     customScriptFunction: 
-  - label: "Volver al men\xFA anterior"
+  - label: "Volver al men\xFA anterior."
     lineID: 473
     icon: {fileID: 0}
     cursorIcon:
@@ -20891,7 +20887,7 @@ MonoBehaviour:
   isPlayer: 0
   playerID: -1
   speaker: {fileID: 661708621}
-  messageText: "S\xED, pero gratis no es. Necesito morrones."
+  messageText: "S\xED, pero gratis no es. Necesito morrones. Por m\xE1s que lo hayas limpiado sigue siendo un disco roto."
   lineID: 386
   multiLineIDs: 
   isBackground: 0
@@ -20951,8 +20947,7 @@ MonoBehaviour:
   isPlayer: 0
   playerID: -1
   speaker: {fileID: 606722479}
-  messageText: "No... ese bebedero es la cosa m\xE1s emocionante que me ha pasado
-    en los \xFAltimos a\xF1os."
+  messageText: "No... este bebedero es la cosa m\xE1s emocionante que me ha pasado en los \xFAltimos a\xF1os."
   lineID: 369
   multiLineIDs: 
   isBackground: 0
@@ -21989,7 +21984,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   interactionSource: 0
   options:
-  - label: Hola
+  - label: "Hola."
     lineID: 478
     icon: {fileID: 0}
     cursorIcon:
@@ -22047,7 +22042,7 @@ MonoBehaviour:
     assetFile: {fileID: 0}
     customScriptObject: {fileID: 0}
     customScriptFunction: 
-  - label: Morley
+  - label: "Morley."
     lineID: 480
     icon: {fileID: 0}
     cursorIcon:
@@ -22076,7 +22071,7 @@ MonoBehaviour:
     assetFile: {fileID: 0}
     customScriptObject: {fileID: 0}
     customScriptFunction: 
-  - label: Bebedero
+  - label: "Bebedero."
     lineID: 481
     icon: {fileID: 0}
     cursorIcon:
@@ -22105,7 +22100,7 @@ MonoBehaviour:
     assetFile: {fileID: 0}
     customScriptObject: {fileID: 0}
     customScriptFunction: 
-  - label: "Adi\xF3s"
+  - label: "Adi\xF3s."
     lineID: 482
     icon: {fileID: 0}
     cursorIcon:
@@ -22212,7 +22207,7 @@ MonoBehaviour:
     assetFile: {fileID: 0}
     customScriptObject: {fileID: 0}
     customScriptFunction: 
-  - label: Tu edad
+  - label: "Tu edad."
     lineID: 484
     icon: {fileID: 0}
     cursorIcon:
@@ -22241,7 +22236,7 @@ MonoBehaviour:
     assetFile: {fileID: 0}
     customScriptObject: {fileID: 0}
     customScriptFunction: 
-  - label: "Volver al men\xFA anterior"
+  - label: "Volver al men\xFA anterior."
     lineID: 485
     icon: {fileID: 0}
     cursorIcon:
@@ -23619,7 +23614,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   interactionSource: 0
   options:
-  - label: "Buen d\xEDa"
+  - label: "Buen d\xEDa."
     lineID: 486
     icon: {fileID: 0}
     cursorIcon:
@@ -23648,7 +23643,7 @@ MonoBehaviour:
     assetFile: {fileID: 0}
     customScriptObject: {fileID: 0}
     customScriptFunction: 
-  - label: Bonitas vestimentas
+  - label: "Bonitas vestimentas."
     lineID: 487
     icon: {fileID: 0}
     cursorIcon:
@@ -23706,7 +23701,7 @@ MonoBehaviour:
     assetFile: {fileID: 0}
     customScriptObject: {fileID: 0}
     customScriptFunction: 
-  - label: Problemas con la nave
+  - label: "Problemas con la nave."
     lineID: 489
     icon: {fileID: 0}
     cursorIcon:
@@ -23735,7 +23730,7 @@ MonoBehaviour:
     assetFile: {fileID: 0}
     customScriptObject: {fileID: 0}
     customScriptFunction: 
-  - label: "Adi\xF3s"
+  - label: "Adi\xF3s."
     lineID: 490
     icon: {fileID: 0}
     cursorIcon:

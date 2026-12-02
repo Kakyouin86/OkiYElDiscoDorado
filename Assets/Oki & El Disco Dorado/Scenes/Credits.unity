@@ -719,12 +719,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 616309c71b154a3dbcb97b1412140a72, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  english: "Produced, directed, conceived, programmed and tested by:\r\n\"Los Manny
-    Calavera\"\r\nIn alphabetical order by last name.\r\n\r\nGalindo, Jaime\nDisc
-    cinematic & art\r | monsterdroid.itch.io\r\n\nMastrandea, Iv\xE1n Jes\xFAs\nMusic
-    & SFX\r | diskeletton-studios.itch.io\n\r\nMonge, Leonardo Jorge\nProgramming,
-    logic & script\r | OsakaStudios.Itch.Io\u200B\r\n\r\nVercelli, Marti\nCharacters,
-    cinematics, backgrounds, animations & script\r | martiver.itch.io\u200B"
+  english: "Produced, directed, conceived, programmed and tested by:\r\n\"Los Manny Calavera\"\r\nIn alphabetical order by last name.\r\n\r\nJaime Galindo\nDisc cinematic & art\r | Monsterdroid.Itch.Io\r\n\nIv\xE1n Jes\xFAs Mastrandea\nMusic & SFX\r | Diskeletton-Studios.Itch.Io\n\r\nLeonardo Jorge Monge\nProgramming, logic & script\r | OsakaStudios.Itch.Io\u200B\r\n\r\nMarti Vercelli\nCharacters, cinematics, backgrounds, animations & script\r | Martiver.Itch.Io\u200B"
 --- !u!114 &1371947500
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1017,12 +1012,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "Producido, dirigido, ideado, programado y testeado por:\r\n\"Los Manny
-    Calavera\"\r\nPor orden alfab\xE9tico del apellido.\r\n\r\nGalindo, Jaime\nCinem\xE1tica
-    del disco & arte\r | monsterdroid.itch.io\r\n\nMastrandea, Iv\xE1n Jes\xFAs\nM\xFAsica
-    & SFX\r | diskeletton-studios.itch.io\n\r\nMonge, Leonardo Jorge\nProgramaci\xF3n,
-    l\xF3gicas & gui\xF3n\r | OsakaStudios.Itch.Io\u200B\r\n\r\nVercelli, Marti\nPersonajes,
-    cinem\xE1ticas, backgrounds, animaciones & gui\xF3n\r | martiver.itch.io\u200B"
+  m_Text: "Producido, dirigido, ideado, programado y testeado por:\r\n\"Los Manny Calavera\"\r\nPor orden alfab\xE9tico del apellido.\r\n\r\nJaime Galindo\nCinem\xE1tica del disco & arte\r | Monsterdroid.Itch.Io\r\n\nIv\xE1n Jes\xFAs Mastrandea\nM\xFAsica & SFX\r | Diskeletton-Studios.Itch.Io\n\r\nLeonardo Jorge Monge\nProgramaci\xF3n, l\xF3gicas & gui\xF3n\r | OsakaStudios.Itch.Io\u200B\r\n\r\nMarti Vercelli\nPersonajes, cinem\xE1ticas, backgrounds, animaciones & gui\xF3n\r | Martiver.Itch.Io\u200B"
 --- !u!222 &1587484656
 CanvasRenderer:
   m_ObjectHideFlags: 0

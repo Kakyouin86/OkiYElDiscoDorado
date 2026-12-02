@@ -5,7 +5,9 @@ using UnityEngine.UI;
 
 public class FadeScreenController : MonoBehaviour
 {
+    [Tooltip("Full-screen black UI Image. Its alpha goes 1 to 0 at start (fade from black) and 0 to 1 on FadeToBlack.")] // Rev-2026-12-02 #OKI-TIPS1
     public Image fadeScreen;
+    [Tooltip("Alpha change per second. 0.5 = a 2-second fade, 1 = 1 second. 0 = stays black and never fades.")] // Rev-2026-12-02 #OKI-TIPS1
     public float fadeSpeed;
     private bool shouldFadeToBlack, shouldFadeFromBlack;
 

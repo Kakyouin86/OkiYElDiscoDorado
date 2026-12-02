@@ -5,8 +5,11 @@ using UnityEngine.SceneManagement;
 
 public class MainMenu : MonoBehaviour
 {
+    [Tooltip("Scene the New Game button (StartGame) loads. Exact name as in Build Settings.")] // Rev-2026-12-02 #OKI-TIPS1
     public string startScene;
+    [Tooltip("Scene the Load Game button (LoadGame) loads. Exact name as in Build Settings.")] // Rev-2026-12-02 #OKI-TIPS1
     public string loadScene;
+    [Tooltip("Scene the Credits button (Credits) loads. Exact name as in Build Settings.")] // Rev-2026-12-02 #OKI-TIPS1
     public string creditsScene;
 
     void Start()

@@ -46,8 +46,7 @@ MonoBehaviour:
   isPlayer: 1
   playerID: -1
   speaker: {fileID: 0}
-  messageText: Son suaves y resbalosos. No los puedo usar en mi nave, pero tal vez
-    le pueda dar otro uso.
+  messageText: "Pens\xE9 que me iban a servir para arreglar la nave, pero son suaves y resbalosos. Tal vez les pueda dar otro uso."
   lineID: 528
   multiLineIDs: 
   isBackground: 0
@@ -107,8 +106,7 @@ MonoBehaviour:
   isPlayer: 1
   playerID: -1
   speaker: {fileID: 0}
-  messageText: "Son unos bonitos cables coloridos. No tengo idea de d\xF3nde los
-    saqu\xE9 pero creo que me ser\xE1n \xFAtiles."
+  messageText: "Son unos bonitos cables coloridos. Los saqu\xE9 de mi nave y creo que me ser\xE1n \xFAtiles."
   lineID: 527
   multiLineIDs: 
   isBackground: 0
