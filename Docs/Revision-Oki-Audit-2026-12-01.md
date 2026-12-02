@@ -287,3 +287,11 @@ Also in this round: Leo confirmed Tools ▸ Demigiant now sits right under Tools
 ## 21. itch.io: "Last update" line (#OKI-ITCH3, 2026-12-02)
 Leo: "poné Last update ... cuándo subí por última vez la build de Windows" and "Oki va a ser HOY la nueva, poné 2 de dic". Under the release line of the itch description, in both languages: **Última actualización:** 2 de diciembre de 2026. / **Last update:** December 2, 2026. (The v2.0 Windows upload was 2026-12-02 01:54 UTC; the date is the new build Leo uploads today.) Nothing else on the page changed. **To do (Leo):** after a new upload, change the date; to undo, delete the two lines.
 
+
+## 22. itch.io: the v2.0 builds replace every old upload (#OKI-ITCH4, 2026-12-02)
+Leo: "oki chau todo a la basura por los nuevos" / "Tenes tambien todos los zips de oki para reemplazar. Todos. Acordate, 5 USD, que siempre empiecen los juegos a cargar, Last update".
+- **Uploaded with itch's web uploader (Edit project > Upload files), so the downloads keep Leo's file names:** `Oki & El Disco Dorado v2.0 (Windows).zip` (Windows), `Oki & El Disco Dorado v2.0 (Mac).zip` (macOS), `Oki & El Disco Dorado v2.0 (Linux).zip` (Linux), `Oki Y El Disco Dorado v2.0 (Web).zip` (played in the browser). The web zip has `index.html` at its root (the itch index that fills the 960x600 frame) and "Y" instead of "&", because "&" breaks the web build's file names.
+- **Deleted (7):** the hidden v1.0 Windows / Mac / Linux zips, and the four v2.0 zips sent earlier today with butler, which downloaded as `okiyeldiscodorado-windows.zip` and so on (itch can only change a display name, never the file name).
+- Same page settings as before: $0 or donate with **$5.00 suggested**, the web build **starts loading by itself** (autostart), "Last update: December 2, 2026" (section 21).
+- Checked live: the page starts the game by itself and reaches the main menu (New Game / Load Game / Credits).
+- **To undo:** not possible for the deleted files; upload them again from a backup.
