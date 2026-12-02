@@ -99,7 +99,10 @@ namespace AC
 						if (movieMaterialMethod == MovieMaterialMethod.PlayMovie)
 						{
 							#if UNITY_WEBGL
-							if (!string.IsNullOrEmpty (movieURL))
+							// OKI (Rev-2026-12-01 #OKI-WEB2, Docs/Revision-Oki-Audit-2026-12-01.md): "http://" is this field's default; the
+							// field only exists in WebGL builds, so it is never saved with a real value and used to overwrite the URL that
+							// StreamingAssetsVideo sets on the VideoPlayer (the video got "http://" and was skipped). Only a real URL replaces it.
+							if (!string.IsNullOrEmpty (movieURL) && movieURL.Trim () != "http://" && movieURL.Trim () != "https://")
 							{
 								runtimeVideoPlayer.url = movieURL;
 							}

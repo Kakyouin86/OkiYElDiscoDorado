@@ -109,3 +109,14 @@ Leo: "se pueden agregar las herramientas de diagnostico ... Para loguear TODO". 
 - Compiled with Unity 2020.3's Roslyn against the project (runtime, editor, and runtime without UNITY_EDITOR as in a build), together with the #OKI-AUDIT4 MainCamera patch: 0 errors, 0 warnings in these files.
 - **To test (Leo):** Play from Main Menu, start a new game, click around, use an item, save and load: the Console shows `[Diag]` and `[OkiDiag]` lines. Tools ▸ Diagnostics off → silence.
 - **To undo:** delete `Scripts/Diagnostics/`, `Scripts/Editor/GameDiagnosticsMenu.cs` and `Assets/Resources/GameDiagnosticsSettings.asset` (with their .meta). Nothing else references them.
+
+## 10. Published on itch.io (2026-12-01, v2.0)
+Windows, Mac, Linux and web builds pushed with butler (channels `windows`, `osx`, `linux`, `web`); the page is now played in the browser (960×600, fullscreen button) and the v1.0 zips are hidden. Web build trap: no "&" in the web build's file names (itch could not extract it: "Failed to find index.html"). Full notes in the marketing repo: `Marketing/Itch.io Pages/Oki & El Disco Dorado/Web Build Notes.md`. Player settings still say version 1.0 (only the itch upload says 2.0): set Project Settings ▸ Player ▸ Version to 2.0 before the next build.
+
+## 11. Web: the cinematics were skipped (#OKI-WEB2)
+Leo, after the itch upload: "oki arranca con un video... no aparece...". On itch the web build skipped all three movies (console: "Video failed, skipping it: Historia Del Disco.mp4 (VideoPlayer cannot play url : http://)"). The files were served fine (206, video/mp4) and the browser played them; Unity handed the `<video>` element the URL **"http://"**.
+- **Cause:** Adventure Creator's "Engine: Play movie clip" action has, **only in WebGL builds** (`#if UNITY_WEBGL`), a `movieURL` field whose default is "http://", and on Run it does `runtimeVideoPlayer.url = movieURL` when it is not empty. The project was always edited with the Standalone target, so the field was never saved with a real value; in the WebGL build it is "http://" and it overwrote the URL that `StreamingAssetsVideo` had set. Windows, Mac and Linux never compile that code: not affected.
+- **Fix:** `AdventureCreator/Scripts/Actions/ActionMovie.cs`: the URL is replaced only when `movieURL` is a real URL (not empty, not just "http://" or "https://"). Tagged #OKI-WEB2. Compiled with Unity 2020.3's Roslyn as WebGL (`UNITY_WEBGL`) and for the Editor: 0 errors.
+- **To do (Leo):** rebuild **only WebGL** and hand it over; it gets the itch `index.html`, the files renamed without "&", and goes to the `web` channel. The Windows, Mac and Linux uploads stay as they are.
+- **To test:** on itch, New Game → the Historia Del Disco movie plays (and Científica / Video later).
+- **To undo:** restore the original `if (!string.IsNullOrEmpty (movieURL))` line.
