@@ -1,0 +1,44 @@
+using UnityEngine;
+using UnityEngine.UI;
+
+// English version of a Unity UI Text that Adventure Creator does not manage (intro, ending and credits screens,
+// main menu buttons). Shows `english` when the game language (AC Options) is not the original one (0 = Spanish),
+// and the text written in the scene otherwise. Follows language changes made in the Options menu.
+// (Rev-2026-12-01 #OKI-EN1, see Docs/Revision-Oki-Audit-2026-12-01.md)
+[RequireComponent(typeof(Text))]
+public class OkiLocalizedText : MonoBehaviour
+{
+    [TextArea(2, 12)]
+    public string english;
+
+    Text text;
+    string original;
+
+    void Awake()
+    {
+        text = GetComponent<Text>();
+        original = text.text;
+    }
+
+    void OnEnable()
+    {
+        AC.EventManager.OnChangeLanguage += OnChangeLanguage;
+        Apply(AC.Options.GetLanguage());
+    }
+
+    void OnDisable()
+    {
+        AC.EventManager.OnChangeLanguage -= OnChangeLanguage;
+    }
+
+    void OnChangeLanguage(int language)
+    {
+        Apply(language);
+    }
+
+    void Apply(int language)
+    {
+        if (text == null) return;
+        text.text = (language > 0 && !string.IsNullOrEmpty(english)) ? english : original;
+    }
+}

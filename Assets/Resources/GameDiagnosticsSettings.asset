@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ddfc3d5066d84d4a91d4a6be68ad8534, type: 3}
+  m_Name: GameDiagnosticsSettings
+  m_EditorClassIdentifier: 
+  diagnosticsEnabled: 1
+  logStartup: 1
+  logScenes: 1
+  logTimeScale: 1
+  logErrorContext: 1
+  logFocusAndPause: 1
+  logScreenChanges: 1
+  logHitches: 1
+  hitchMilliseconds: 100
+  logGameEvents: 1
+  logSessionSummary: 1
