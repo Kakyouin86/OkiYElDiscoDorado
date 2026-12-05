@@ -13,4 +13,13 @@ Details: Docs/Revision-Oki-Audit-2026-12-01.md, section 24.
 - Oki Y El Disco Dorado v2.0 (Web).zip (195,167,341 bytes, SHA-256 e5984924...a18f5) built with the template: its index.html already fills itch's frame, no hand edit.
 - Same zip name, itch web uploader: web upload 21029655 replaced by 21122698; Windows / Mac / Linux untouched. "Played in the browser" ticked again; embed 960x600, autostart.
 - Checked live (and by Leo): starts by itself, fills the frame, no Unity footer. "Last update" on the itch page moved to December 5, 2026 (was December 2).
-- Open question (nothing changed): the menu now starts in English. Most likely the first-launch rule (#OKI-EN1: English unless the browser is in Spanish) ran again, because a new itch upload has a new URL and so empty PlayerPrefs.
+- Language: the menu now starts in English in a browser that is not in Spanish. The first-launch rule (#OKI-EN1: English unless the browser is in Spanish) ran again, because a new itch upload has a new URL and so empty PlayerPrefs. Left as it is (Leo: "dejalo como venga").
+
+Company Name = "Osaka Studios" (#OKI-COMPANY1)
+
+Details: Docs/Revision-Oki-Audit-2026-12-01.md, section 25.
+
+- Player ▸ Company Name: the list of the four authors → "Osaka Studios" (ProjectSettings companyName, one line). Product Name and Version untouched.
+- No script reads it; the credits have their own text and still show the four names. The "Itch Embed" template passes it to Unity's loader, so the next web build says "Osaka Studios".
+- Warning, not fixed: on Windows / Mac / Linux, saves (LocalLow / Application Support / .config) and PlayerPrefs (registry / plist / prefs: language, Options, window size) are kept under Company + Product. The next desktop build will not see the v2.0 saves or settings (they stay under the old name; the first-launch language rule runs again). The Editor's Play starts fresh too.
+- The builds on itch today keep the old name until the next build. Web saves are per page URL, not per company, so the web loses nothing extra.
