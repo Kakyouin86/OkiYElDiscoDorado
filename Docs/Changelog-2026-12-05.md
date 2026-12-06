@@ -45,3 +45,11 @@ Company Name = "Los Manny Calavera" (#OKI-COMPANY2)
 Details: Docs/Revision-Oki-Audit-2026-12-01.md, section 28.
 
 - Set by Leo in Unity (was "Osaka Studios"). As with #OKI-COMPANY1: the next desktop build will not see older saves / settings (kept under the old company name); web unaffected.
+
+itch.io: final builds, "Los Manny Calavera" cover and byline, marketing in the repo (#OKI-ITCH6, #OKI-MKT1, 2026-12-06)
+
+Details: Docs/Revision-Oki-Audit-2026-12-01.md, section 29.
+
+- itch: all four zips replaced (Web, Windows, Mac, Linux; same names, web uploader), browser box ticked again on the web zip, $5 suggested and autostart kept. New cover with the Los Manny Calavera badge. Description: "Un juego de / A game by Los Manny Calavera" (credits keep "Leonardo Jorge Monge (Osaka Studios)"), Last update 6 December 2026.
+- Cover badge made smaller the same night (64 px on the cover, near the old studio logo's size; Leo: "ES ENORME EL LOGO"). Credits: Leo's script line merged into his own ("Game design, programación y guion" / "Game design, programming & script"), the separate Guion / Script line removed (Marti keeps "... y guion").
+- New Marketing/ folder: itch page material, covers (old one " (Not Used)"), the 7 itch screenshots, Tools/make_itch_cover.py.
