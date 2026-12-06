@@ -6,6 +6,12 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Oki & El Disco Dorado/Scenes/Opening 01.unity
+    guid: 48cae44769e424a41990f9ffb8c9a626
+  - enabled: 1
+    path: Assets/Oki & El Disco Dorado/Scenes/Opening 02.unity
+    guid: 3a527c6c22ce80c43900279b63c3373c
+  - enabled: 1
     path: Assets/Oki & El Disco Dorado/Scenes/Main Menu.unity
     guid: b7ce6df9231096642afaf4318e50b679
   - enabled: 1
