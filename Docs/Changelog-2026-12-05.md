@@ -23,3 +23,25 @@ Details: Docs/Revision-Oki-Audit-2026-12-01.md, section 25.
 - No script reads it; the credits have their own text and still show the four names. The "Itch Embed" template passes it to Unity's loader, so the next web build says "Osaka Studios".
 - Warning, not fixed: on Windows / Mac / Linux, saves (LocalLow / Application Support / .config) and PlayerPrefs (registry / plist / prefs: language, Options, window size) are kept under Company + Product. The next desktop build will not see the v2.0 saves or settings (they stay under the old name; the first-launch language rule runs again). The Editor's Play starts fresh too.
 - The builds on itch today keep the old name until the next build. Web saves are per page URL, not per company, so the web loses nothing extra.
+
+Studio opening "Los Manny Calavera": two versions to choose from, Opening 01 starts the game (#OKI-OPEN1)
+
+Details: Docs/Revision-Oki-Audit-2026-12-01.md, section 26.
+
+- New scenes Opening 01 (dark logo: skull rises, hat drops, jaw chatters, hat tipped, letters fall) and Opening 02 (round badge: ring spins in, medallion stamped, letters pop, little skulls pop), 7.4 s each, fade in / out, any key / click / button skips (not F10), then Main Menu.
+- Build Settings: Opening 01 = scene 0, Opening 02 = scene 1, Main Menu = scene 2 (every scene switch of the game goes by name, checked).
+- New: Leo's two logo pictures (untouched), two layer sheets cut from them (pixel-exact, uncompressed), two original synthesised stings (OST Los Manny Calavera Opening - 01 / 02), OkiOpening.cs (sting volume = the player's Music volume), Editor/OkiOpeningBuilder.cs (batch mode).
+- Leo kept both (next entry).
+
+Both openings stay: each launch shows one at random (#OKI-OPEN2)
+
+Details: Docs/Revision-Oki-Audit-2026-12-01.md, section 27.
+
+- OkiOpening.cs: new Random Openings list (Opening 01, Opening 02); scene 0 draws one per launch, 50/50, and loads Opening 02 at once when it comes up (one black frame). Play on Opening 02 always shows Opening 02.
+- style marked [DefaultsCheckerIgnore] (Opening 02 = Sello on purpose). Scenes and Build Settings unchanged.
+
+Company Name = "Los Manny Calavera" (#OKI-COMPANY2)
+
+Details: Docs/Revision-Oki-Audit-2026-12-01.md, section 28.
+
+- Set by Leo in Unity (was "Osaka Studios"). As with #OKI-COMPANY1: the next desktop build will not see older saves / settings (kept under the old company name); web unaffected.

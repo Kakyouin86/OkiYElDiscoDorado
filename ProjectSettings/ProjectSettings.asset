@@ -12,7 +12,7 @@ PlayerSettings:
   targetDevice: 2
   useOnDemandResources: 0
   accelerometerFrequency: 60
-  companyName: Osaka Studios
+  companyName: Los Manny Calavera
   productName: Oki & El Disco Dorado
   defaultCursor: {fileID: 0}
   cursorHotspot: {x: 0, y: 0}
