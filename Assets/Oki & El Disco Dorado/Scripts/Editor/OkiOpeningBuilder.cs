@@ -23,8 +23,8 @@ public static class OkiOpeningBuilder
 {
     const string Root = "Assets/Oki & El Disco Dorado/";
     const string UiFolder = Root + "UI/Opening/";
-    const string Opening01Path = Root + "Scenes/Opening 01.unity";
-    const string Opening02Path = Root + "Scenes/Opening 02.unity";
+    const string Opening01Path = Root + "Scenes/00 - Opening 01.unity";
+    const string Opening02Path = Root + "Scenes/01 - Opening 02.unity";
     const string Sheet01 = UiFolder + "Los Manny Calavera Logo Layers - 01.png";
     const string Sheet02 = UiFolder + "Los Manny Calavera Logo Layers - 02.png";
     const string Logo01 = UiFolder + "Los Manny Calavera Logo - 01.jpg";
@@ -189,7 +189,7 @@ public static class OkiOpeningBuilder
         Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
         OkiOpening op = MakeShell(Bg01, Sting01, out RectTransform logo, out Image fade);
         op.style = OkiOpening.OpeningStyle.Calavera;
-        op.randomOpenings = new[] { "Opening 01", "Opening 02" };   // scene 0 draws which opening this launch shows (#OKI-OPEN2)
+        op.randomOpenings = new[] { "00 - Opening 01", "01 - Opening 02" };   // scene 0 draws which opening this launch shows (#OKI-OPEN2)
         logo.localScale = new Vector3(Scale01, Scale01, 1f);
 
         RectTransform head = Frame("Head", logo);

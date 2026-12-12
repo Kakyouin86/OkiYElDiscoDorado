@@ -16,8 +16,9 @@ using UnityEditor;
 /// in the scene; the context menu / Tools menu call <see cref="RunCheckNow"/>. Adding this
 /// component to a scene only lets you tune the filter fields below.
 /// (Rev-2026-09-23 #SEPT-AUD23) Summary fixed; the redundant DontDestroyOnLoad auto-spawn removed.
-/// <para>Oki copy (Rev-2026-12-02 #OKI-TOOLS1, Docs/Revision-Oki-Audit-2026-12-01.md section 13): the shared file, with the script folder set to
-/// "Oki & El Disco Dorado/Scripts". The UI / Car / Track order below came with it; in Oki everything falls in the first group.</para>
+/// (Rev-2026-12-04 #AK-XFER1 / #RX-XFER1) SHARED RUNTIME FILE: the same file in every project (twin check).
+/// Everything that differs per game (skip lists, scene-tuned field types, variant hooks, log groups,
+/// the Unity-base stop) lives in <see cref="SharedToolsProjectRuntime"/>, one file per repo.
 /// </summary>
 public class SceneDefaultsCheckerRuntime : MonoBehaviour
 {
@@ -42,19 +43,41 @@ public class SceneDefaultsCheckerRuntime : MonoBehaviour
     [Tooltip("Only check scripts located inside the specified folder (and optionally subfolders). Uses the script's .cs file path.")]
     public bool scriptsFolderOnly = true;
 
-    [Tooltip("Folder name to filter scripts by (e.g. 'Scripts'). Matched as '/FolderName/' in the asset path.")]
-    // Oki (#OKI-TOOLS1): "Oki & El Disco Dorado/Scripts", the game's own scripts only. Plain "Scripts" also matched
-    // Assets/AdventureCreator/Scripts/, and every AC component in a scene differs from its defaults by design.
-    public string scriptsFolderName = "Oki & El Disco Dorado/Scripts";
+    // (Rev-2026-12-11 #TOOLS-SYNC2) the project's own scripts folder (SharedToolsProjectRuntime): "Scripts", or the
+    // game folder's "<Game>/Scripts" where plain "Scripts" would also match third-party code.
+    [Tooltip("Folder to filter scripts by, matched as '/Folder/' in the script's path. The default is this project's (SharedToolsProjectRuntime): 'Scripts', or '<Game folder>/Scripts' where a plain 'Scripts' would also take in third-party code.")]
+    public string scriptsFolderName = SharedToolsProjectRuntime.DefaultsCheckerScriptsFolder;
 
-    [Tooltip("When scriptsFolderOnly is true, also include scripts in subfolders of the specified folder.")]
+    [Tooltip("When Scripts Folder Only is on, also include scripts in subfolders of that folder.")]
     public bool includeSubfolders = true;
 
+    // (Rev-2026-12-04 #AK-XFER1 / #RX-XFER1) the default lists are the project's (SharedToolsProjectRuntime); a copy, so
+    // a scene instance edited in the Inspector never writes into the shared array.
     [Tooltip("Skip fields with these names globally.")]
-    public string[] globalFieldSkipList = new string[] { "m_Script", "currentHealth", "invulnerable", "movingRight", "facingRight", "isPaused", "startEnemy", "canMove", "isGrounded", "currentMana", "currentAmmo" };
+    public string[] globalFieldSkipList = (string[])SharedToolsProjectRuntime.DefaultsCheckerFieldSkipList.Clone();
 
     [Tooltip("Skip MonoBehaviour components by type name (e.g. 'InputManager').")]
-    public string[] globalComponentSkipList = new string[] { "InputManager", "PlayerCombatController", "DamageFeedback", "HierarchyColorMarker" };
+    public string[] globalComponentSkipList = (string[])SharedToolsProjectRuntime.DefaultsCheckerComponentSkipList.Clone();
+
+    /// <summary>
+    /// (Rev-2026-12-04 #AK-XFER1 / #RX-XFER1) One "variant" rule of a project: when a component has an enum field named
+    /// <see cref="EnumField"/>, its value is copied onto the default instance and <see cref="ApplyMethod"/> is invoked
+    /// (parameterless, or with the enum when <see cref="PassesEnum"/>), so the defaults reflect the selected variant.
+    /// The rules of the project are <see cref="SharedToolsProjectRuntime.DefaultsCheckerVariantHooks"/>.
+    /// </summary>
+    public readonly struct VariantHook
+    {
+        public readonly string EnumField;
+        public readonly string ApplyMethod;
+        public readonly bool PassesEnum;
+
+        public VariantHook(string enumField, string applyMethod, bool passesEnum)
+        {
+            EnumField = enumField;
+            ApplyMethod = applyMethod;
+            PassesEnum = passesEnum;
+        }
+    }
 
     // (Rev-2026-09-23 #SEPT-AUD23) EnsureExistsOnPlay (AfterSceneLoad, spawned a DontDestroyOnLoad
     // "Scene Defaults Checker" in the Editor) was removed: nothing ran it — Awake is empty since
@@ -64,7 +87,7 @@ public class SceneDefaultsCheckerRuntime : MonoBehaviour
     void Awake()
     {
         // Play Mode auto-run is owned by PlayModeRunSettings (after Missing*/Integrity),
-        // so car/track noise does not bury the other checkers. (#CHECKER-ORDER1)
+        // so scene noise does not bury the other checkers. (#CHECKER-ORDER1)
         // Context menu / Tools ▸ Run Scene Defaults Check Now still call RunCheckNow.
     }
 
@@ -86,7 +109,7 @@ public class SceneDefaultsCheckerRuntime : MonoBehaviour
         if (a == null) return 1;
         if (b == null) return -1;
 
-        // (#CHECKER-ORDER1) UI/Systems first, Car, then Track (walls / surfaces last).
+        // (#CHECKER-ORDER1) the project's log groups first (e.g. UI/Systems, Car, Track: walls / surfaces last).
         int byGroup = LogGroup(a, pathFn).CompareTo(LogGroup(b, pathFn));
         if (byGroup != 0) return byGroup;
 
@@ -96,49 +119,17 @@ public class SceneDefaultsCheckerRuntime : MonoBehaviour
     }
 
     /// <summary>
-    /// 0 = UI / Systems / everything else · 1 = Car · 2 = Track.
-    /// Track walls and surface zones bury the console — keep them at the end.
+    /// The project's log group of a component, from its hierarchy path (0 = everything, or the first group).
+    /// A project with one group returns 0 and an empty title: then no group headers are logged.
     /// </summary>
     static int LogGroup(MonoBehaviour mb, Func<MonoBehaviour, string> pathFn)
     {
-        string path = pathFn(mb) ?? "";
-        if (IsTrackPath(path))
-            return 2;
-        if (IsCarPath(path))
-            return 1;
-        return 0;
-    }
-
-    static bool IsTrackPath(string path)
-    {
-        if (string.IsNullOrEmpty(path))
-            return false;
-        return path == "Track"
-            || path.StartsWith("Track/", StringComparison.Ordinal)
-            || path.IndexOf("/Track/", StringComparison.Ordinal) >= 0;
-    }
-
-    static bool IsCarPath(string path)
-    {
-        if (string.IsNullOrEmpty(path))
-            return false;
-        // Prefab instances: "Car v2", "Car v2/View…", nested under Cars/.
-        if (path.StartsWith("Car ", StringComparison.Ordinal)
-            || path.StartsWith("Cars/", StringComparison.Ordinal)
-            || path.IndexOf("/Car ", StringComparison.Ordinal) >= 0
-            || path.IndexOf("/Cars/", StringComparison.Ordinal) >= 0)
-            return true;
-        return false;
+        return SharedToolsProjectRuntime.DefaultsCheckerLogGroup(pathFn(mb) ?? "");
     }
 
     static string LogGroupTitle(int group)
     {
-        switch (group)
-        {
-            case 1: return "Car";
-            case 2: return "Track";
-            default: return "UI / Systems";
-        }
+        return SharedToolsProjectRuntime.DefaultsCheckerLogGroupTitle(group) ?? "";
     }
 
     /// <summary>
@@ -177,9 +168,9 @@ public class SceneDefaultsCheckerRuntime : MonoBehaviour
 
         int lastLoggedGroup = -1;
 
-        // (Rev-2026-11-05 #NC-FIX-NC7-8) one default instance per (type, view-variant enums) instead of a
+        // (Rev-2026-11-05 #NC-FIX-NC7-8) one default instance per (type, variant enums) instead of a
         // temp GameObject + AddComponent + DestroyImmediate per component; all freed at the end.
-        var defaultCache = new Dictionary<(Type, object, object, object), MonoBehaviour>();
+        var defaultCache = new Dictionary<string, MonoBehaviour>();
         var tempObjects = new List<GameObject>();
         try
         {
@@ -193,7 +184,7 @@ public class SceneDefaultsCheckerRuntime : MonoBehaviour
             if (skipComponentSet.Contains(type.Name))
                 continue;
 
-            // Whole type intentionally scene-tuned (e.g. a baked UI scale).
+            // Whole type intentionally scene-tuned (e.g. a menu UI-scale bake).
             if (type.GetCustomAttribute<DefaultsCheckerIgnoreAttribute>() != null)
                 continue;
 
@@ -213,8 +204,7 @@ public class SceneDefaultsCheckerRuntime : MonoBehaviour
 
             // (Rev-2026-11-05 #NC-FIX-NC7-8) the variant enums are part of the key because
             // ApplyVariantDefaultsIfSupported shapes the default instance from them.
-            var cacheKey = (type, VariantEnumValue(type, mb, "viewType"), VariantEnumValue(type, mb, "variant"),
-                VariantEnumValue(type, mb, "viewPreset"));
+            string cacheKey = DefaultInstanceKey(type, mb);
             if (!defaultCache.TryGetValue(cacheKey, out MonoBehaviour defaultInstance))
             {
                 GameObject tempGO = null;
@@ -257,9 +247,11 @@ public class SceneDefaultsCheckerRuntime : MonoBehaviour
             {
                 // Stop before Unity UI / engine bases — Selectable m_Navigation / m_Transition /
                 // m_AnimationTriggers are always scene-baked on menus and are not script defaults. (#CHECKER-BAKE1)
+                // (Rev-2026-12-04 #AK-XFER1 / #RX-XFER1) per project: SharedToolsProjectRuntime.DefaultsCheckerStopAtEngineBases.
                 string typeNs = currentType.Namespace ?? "";
-                if (typeNs.StartsWith("UnityEngine") || typeNs.StartsWith("UnityEditor")
-                    || typeNs.StartsWith("TMPro") || typeNs.StartsWith("Cinemachine"))
+                if (SharedToolsProjectRuntime.DefaultsCheckerStopAtEngineBases
+                    && (typeNs.StartsWith("UnityEngine") || typeNs.StartsWith("UnityEditor")
+                        || typeNs.StartsWith("TMPro") || typeNs.StartsWith("Cinemachine")))
                     break;
 
                 FieldInfo[] fields = currentType.GetFields(
@@ -272,6 +264,8 @@ public class SceneDefaultsCheckerRuntime : MonoBehaviour
                     if (skipSet.Contains(field.Name)) continue;
                     if (IsIgnoredByDefaultsChecker(field)) continue;
                     if (IsLiveReadoutOrHidden(field)) continue; // (Rev-2026-11-14 #DEFAULTS-DEEP2)
+                    // Per-entity tuning types of the project (e.g. a feedback profile), never script defaults.
+                    if (SharedToolsProjectRuntime.DefaultsCheckerIsSceneTunedFieldType(field.FieldType)) continue;
 
                     if (skipObjectReferences && IsObjectReferenceField(field.FieldType))
                         continue;
@@ -299,13 +293,14 @@ public class SceneDefaultsCheckerRuntime : MonoBehaviour
                             {
                                 diffs.Add($"  <color=#FFA500>■</color> <b>{field.Name}</b> ({field.FieldType.Name}):\n{subDiffs}");
                             }
-                            else
+                            else if (!IsComplexCustomType(field.FieldType))
                             {
                                 string sceneStr = ValueToString(sceneValue);
                                 string defaultStr = ValueToString(defaultValue);
                                 diffs.Add($"  <color=#FFA500>■</color> <b>{field.Name}</b> ({field.FieldType.Name}): " +
                                           $"<color=cyan>Scene={sceneStr}</color> | <color=grey>Default={defaultStr}</color>");
                             }
+                            // else: complex class/struct with all sub-fields equal — reference inequality only, skip
                         }
                         else if (logMatchingFields)
                         {
@@ -331,17 +326,19 @@ public class SceneDefaultsCheckerRuntime : MonoBehaviour
         // (Rev-2026-11-14 #DEFAULTS-DEEP2) one entry per (group, type, exact differences).
         foreach (DiffEntry e in entries)
         {
-            if (e.group != lastLoggedGroup)
+            string groupTitle = LogGroupTitle(e.group);
+            if (groupTitle.Length > 0 && e.group != lastLoggedGroup)
             {
                 lastLoggedGroup = e.group;
                 Debug.Log(
                     $"<color=yellow><b>[DefaultsChecker]</b></color> "
-                    + $"<color=#FFD84D><b>—— {LogGroupTitle(e.group)} ——</b></color>");
+                    + $"<color=#FFD84D><b>—— {groupTitle} ——</b></color>");
             }
 
             string componentLabel = EntryLabel(e, pathFn);
             string count = e.owners.Count == 1 ? e.diffs.Count.ToString() : $"{e.diffs.Count} each";
-            summaryLines.Add($"  • [{LogGroupTitle(e.group)}] {componentLabel} — <color=orange>{count}</color>");
+            string groupTag = groupTitle.Length > 0 ? $"[{groupTitle}] " : "";
+            summaryLines.Add($"  • {groupTag}{componentLabel} — <color=orange>{count}</color>");
             Debug.Log(EntryBody(e, componentLabel), e.owners[0].gameObject);
         }
         }
@@ -374,9 +371,9 @@ public class SceneDefaultsCheckerRuntime : MonoBehaviour
         return totalDifferences;
     }
 
-    // If the component exposes viewType (enum) + ApplyViewTypeDefaults(), sync defaults to that mode
-    // (e.g. a camera with Isometric vs Aerial modes). Also supports legacy "variant" field name.
-    // viewPreset + ApplyViewPreset() covers per-view tuning (e.g. one shadow setting per view).
+    // The project's variant rules (SharedToolsProjectRuntime.DefaultsCheckerVariantHooks): when a component exposes
+    // the rule's enum field, the default instance is shaped for that value by the rule's apply method (e.g. a camera's
+    // viewType + ApplyViewTypeDefaults(), a skeleton's variant + ApplyVariantDefaults()).
     /// <summary>(Rev-2026-11-05 #NC-FIX-NC7-8) The enum value TryApplyEnumViewDefaults would copy for this
     /// field name, or null when the type has no such enum field (part of the default-instance cache key).</summary>
     static object VariantEnumValue(Type type, MonoBehaviour source, string enumFieldName)
@@ -385,13 +382,29 @@ public class SceneDefaultsCheckerRuntime : MonoBehaviour
         return f != null && f.FieldType.IsEnum ? f.GetValue(source) : null;
     }
 
+    /// <summary>Cache key of a default instance: the type plus the value of every variant enum the project's rules name.</summary>
+    static string DefaultInstanceKey(Type type, MonoBehaviour source)
+    {
+        VariantHook[] hooks = SharedToolsProjectRuntime.DefaultsCheckerVariantHooks;
+        if (hooks == null || hooks.Length == 0)
+            return type.FullName;
+        StringBuilder sb = new StringBuilder(type.FullName);
+        for (int i = 0; i < hooks.Length; i++)
+        {
+            object v = VariantEnumValue(type, source, hooks[i].EnumField);
+            sb.Append('|').Append(v == null ? "" : v.ToString());
+        }
+        return sb.ToString();
+    }
+
     public static void ApplyVariantDefaultsIfSupported(Type type, MonoBehaviour source, MonoBehaviour defaultInstance)
     {
-        if (TryApplyEnumViewDefaults(type, source, defaultInstance, "viewType", "ApplyViewTypeDefaults", parameterlessApply: true))
+        VariantHook[] hooks = SharedToolsProjectRuntime.DefaultsCheckerVariantHooks;
+        if (hooks == null)
             return;
-        if (TryApplyEnumViewDefaults(type, source, defaultInstance, "variant", "ApplyViewTypeDefaults", parameterlessApply: true))
-            return;
-        TryApplyEnumViewDefaults(type, source, defaultInstance, "viewPreset", "ApplyViewPreset", parameterlessApply: false);
+        for (int i = 0; i < hooks.Length; i++)
+            if (TryApplyEnumViewDefaults(type, source, defaultInstance, hooks[i].EnumField, hooks[i].ApplyMethod, parameterlessApply: !hooks[i].PassesEnum))
+                return;
     }
 
     static bool TryApplyEnumViewDefaults(
@@ -439,6 +452,8 @@ public class SceneDefaultsCheckerRuntime : MonoBehaviour
         }
     }
 
+    // A *ReadOnly attribute (Unity's, the project's) marks runtime state, not design defaults: IsLiveReadoutOrHidden
+    // skips those wherever this is checked.
     public static bool IsIgnoredByDefaultsChecker(FieldInfo field) =>
         field.GetCustomAttribute<DefaultsCheckerIgnoreAttribute>() != null;
 
@@ -484,7 +499,7 @@ public class SceneDefaultsCheckerRuntime : MonoBehaviour
 
     // (Rev-2026-11-14 #DEFAULTS-DEEP1) Values are compared BY CONTENT, not by reference.
     // Before, three things were always "different" and buried the real differences
-    // (one scene listed 335): every [Serializable] class / AnimationCurve / array (two separate
+    // (one track listed 335): every [Serializable] class / AnimationCurve / array (two separate
     // objects with the same content), an unassigned object field read from a scene (Unity's editor
     // "fake null" never matched a real null: "clip: Scene=null | Default=null"), and a nested class
     // Unity created empty in the scene while the script left it null.
@@ -495,7 +510,7 @@ public class SceneDefaultsCheckerRuntime : MonoBehaviour
     // (Rev-2026-11-14 #DEFAULTS-DEEP2) Not design values, so never listed: live read-outs the game
     // writes while it runs (fields named _dbg..., fields drawn read-only by a *ReadOnly attribute)
     // and fields hidden from the Inspector (migration flags, legacy values, tool bookkeeping).
-    // Nobody tunes those by hand; they only buried the real tuning (one scene: ~70 lines).
+    // Nobody tunes those by hand; they only buried the real tuning (~70 lines on one track).
     static bool IsLiveReadoutOrHidden(FieldInfo field)
     {
         if (field.Name.StartsWith("_dbg", StringComparison.Ordinal)) return true;
@@ -828,6 +843,15 @@ public class SceneDefaultsCheckerRuntime : MonoBehaviour
         }
 
         return "Collection";
+    }
+
+    bool IsComplexCustomType(Type type)
+    {
+        if (type.IsPrimitive || type == typeof(string) || type.IsEnum) return false;
+        if (type == typeof(Vector2) || type == typeof(Vector3) || type == typeof(Vector4)
+            || type == typeof(Color) || type == typeof(Quaternion)) return false;
+        if (typeof(UnityEngine.Object).IsAssignableFrom(type)) return false;
+        return type.IsClass || type.IsValueType;
     }
 
     string DeepDiffFields(object sceneValue, object defaultValue, Type fieldType) =>

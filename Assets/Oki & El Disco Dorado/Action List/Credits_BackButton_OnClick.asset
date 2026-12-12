@@ -43,7 +43,7 @@ MonoBehaviour:
   chooseSceneBy: 1
   sceneNumber: 0
   sceneNumberParameterID: -1
-  sceneName: Main Menu
+  sceneName: 02 - Main Menu
   sceneNameParameterID: -1
   assignScreenOverlay: 1
   onlyPreload: 0

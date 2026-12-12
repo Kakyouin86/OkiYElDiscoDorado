@@ -67,7 +67,7 @@ MonoBehaviour:
   chooseSceneBy: 1
   sceneNumber: 0
   sceneNumberParameterID: -1
-  sceneName: Load Game
+  sceneName: 12 - Load Game
   sceneNameParameterID: -1
   assignScreenOverlay: 1
   onlyPreload: 0
