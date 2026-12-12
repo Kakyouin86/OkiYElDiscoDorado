@@ -54,7 +54,7 @@ MonoBehaviour:
   lines:
   - isPlayer: 1
     lineID: 106
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "Este \xE1rbol me da las semillas para los morrones. Mejor ya me las voy
       guardando."
@@ -75,7 +75,7 @@ MonoBehaviour:
     orderPrefix: "\xC1rbol: Usar/Agarrar_68838_"
   - isPlayer: 1
     lineID: 107
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: No puedo hablar con la silla.
     description: 'From: Silla: Hablar'
@@ -94,7 +94,7 @@ MonoBehaviour:
     orderPrefix: 'Silla: Hablar_68844_'
   - isPlayer: 1
     lineID: 108
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "Si me funcionara la nave, con esta palanca la arrancar\xEDa. Pero no anda."
     description: 'From: Palanca: Mirar'
@@ -113,7 +113,7 @@ MonoBehaviour:
     orderPrefix: 'Palanca: Mirar_68902_'
   - isPlayer: 1
     lineID: 109
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: La nave ahora anda. Esa palanca le da el arranque.
     description: 'From: Palanca: Mirar'
@@ -132,7 +132,7 @@ MonoBehaviour:
     orderPrefix: 'Palanca: Mirar_68902_'
   - isPlayer: 1
     lineID: 110
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "Es una computadora con un tablero inteligente que me permite analizar
       y planear mis d\xEDas de manera r\xE1pida y eficaz."
@@ -153,7 +153,7 @@ MonoBehaviour:
     orderPrefix: 'Tablero: Mirar_68956_'
   - isPlayer: 1
     lineID: 111
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "De acuerdo al an\xE1lisis que hizo esta computadora, tengo dos fallas..."
     description: 'From: Tablero: Usar/Agarrar'
@@ -172,7 +172,7 @@ MonoBehaviour:
     orderPrefix: 'Tablero: Usar/Agarrar_68992_'
   - isPlayer: 1
     lineID: 112
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "Primero, tengo unos cables pelados que fueron masticados por las termitas-octo-roedoras."
     description: 'From: Tablero: Usar/Agarrar'
@@ -191,7 +191,7 @@ MonoBehaviour:
     orderPrefix: 'Tablero: Usar/Agarrar_68992_'
   - isPlayer: 1
     lineID: 113
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: En segundo lugar, hay una falla en el encendido.
     description: 'From: Tablero: Usar/Agarrar'
@@ -210,7 +210,7 @@ MonoBehaviour:
     orderPrefix: 'Tablero: Usar/Agarrar_68992_'
   - isPlayer: 1
     lineID: 114
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "No me ha dado mucha informaci\xF3n. Debo ponerme a investigar por mi cuenta."
     description: 'From: Tablero: Usar/Agarrar'
@@ -229,7 +229,7 @@ MonoBehaviour:
     orderPrefix: 'Tablero: Usar/Agarrar_68992_'
   - isPlayer: 1
     lineID: 115
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "Ahora s\xED tengo info para empezar a arreglarla."
     description: 'From: Tablero: Usar/Agarrar'
@@ -248,7 +248,7 @@ MonoBehaviour:
     orderPrefix: 'Tablero: Usar/Agarrar_68992_'
   - isPlayer: 1
     lineID: 116
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "\xA1Peligro de provocar un corto si eso no est\xE1 bien aislado!"
     description: 'From: Tablero: Usar/Agarrar'
@@ -267,7 +267,7 @@ MonoBehaviour:
     orderPrefix: 'Tablero: Usar/Agarrar_68992_'
   - isPlayer: 1
     lineID: 117
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "Tengo que revisar bien y observar detenidamente la nave para ver qu\xE9
       falla."
@@ -287,7 +287,7 @@ MonoBehaviour:
     orderPrefix: 'Tablero: Usar/Agarrar_68992_'
   - isPlayer: 1
     lineID: 118
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: Debo arreglar ambas cosas para poder despegar.
     description: 'From: Tablero: Usar/Agarrar'
@@ -306,7 +306,7 @@ MonoBehaviour:
     orderPrefix: 'Tablero: Usar/Agarrar_68992_'
   - isPlayer: 1
     lineID: 119
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "No puedo hablar con un cap\xF3."
     description: "From: Cap\xF3 Cerrado: Hablar"
@@ -325,7 +325,7 @@ MonoBehaviour:
     orderPrefix: "Cap\xF3 Cerrado: Hablar_68998_"
   - isPlayer: 1
     lineID: 120
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: No debo desperdiciar la comida. Me lo llevo.
     description: 'From: Tik Tak: Usar/Agarrar'
@@ -344,7 +344,7 @@ MonoBehaviour:
     orderPrefix: 'Tik Tak: Usar/Agarrar_69008_'
   - isPlayer: 1
     lineID: 121
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "Estoy a un paso de arreglar la nave. A esta altura no necesito el fertilizante
       pero ya me embarqu\xE9 en arreglar mi veh\xEDculo."
@@ -365,7 +365,7 @@ MonoBehaviour:
     orderPrefix: "Cap\xF3: Chicle_69056_"
   - isPlayer: 1
     lineID: 122
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "Deber\xEDa poder terminar de arreglar la nave si encuentro un reemplazo
       para este disco, y aislar los cables pelados. \xA1A ver si me quedo pegado!"
@@ -387,7 +387,7 @@ MonoBehaviour:
     orderPrefix: "Cap\xF3: Chicle_69056_"
   - isPlayer: 1
     lineID: 123
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: Necesito aislar esos cables pelados de alguna manera para que no hagan
       corto con el resto de la nave.
@@ -408,7 +408,7 @@ MonoBehaviour:
     orderPrefix: "Cap\xF3: Chicle_69056_"
   - isPlayer: 1
     lineID: 124
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "Oki, excelente trabajo. Ahora puedo iniciar la nave y ver qu\xE9 tan buen
       trabajo hice."
@@ -428,7 +428,7 @@ MonoBehaviour:
     orderPrefix: "Cap\xF3: Chicle_69056_"
   - isPlayer: 1
     lineID: 125
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "Los cables pelados ya no ser\xE1n un problema. Todav\xEDa me falta el
       disco..."
@@ -448,7 +448,7 @@ MonoBehaviour:
     orderPrefix: "Cap\xF3: Chicle_69056_"
   - isPlayer: 1
     lineID: 126
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "\xA1Estos caramelos con menos de dos calor\xEDas me encantan!"
     description: 'From: Tik Tak: Mirar'
@@ -467,7 +467,7 @@ MonoBehaviour:
     orderPrefix: 'Tik Tak: Mirar_69072_'
   - isPlayer: 1
     lineID: 127
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "No puedo hablar con un cap\xF3. Menos abierto."
     description: "From: Cap\xF3 Abierto Post Disco: Hablar"
@@ -486,7 +486,7 @@ MonoBehaviour:
     orderPrefix: "Cap\xF3 Abierto Post Disco: Hablar_69122_"
   - isPlayer: 1
     lineID: 128
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "Estoy a un paso de arreglar la nave. A esta altura no necesito el fertilizante
       pero ya que me embarqu\xE9 en arreglar mi veh\xEDculo, voy a terminar mi misi\xF3n."
@@ -507,7 +507,7 @@ MonoBehaviour:
     orderPrefix: "Cap\xF3 Abierto Post Disco: Usar/Agarrar_69190_"
   - isPlayer: 1
     lineID: 129
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "Deber\xEDa poder terminar de arreglar la nave si encuentro un reemplazo
       para este disco, y aislar los cables pelados."
@@ -528,7 +528,7 @@ MonoBehaviour:
     orderPrefix: "Cap\xF3 Abierto Post Disco: Usar/Agarrar_69190_"
   - isPlayer: 1
     lineID: 130
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: Necesito aislar esos cables pelados de alguna manera para que no hagan
       corto con el resto de la nave.
@@ -549,7 +549,7 @@ MonoBehaviour:
     orderPrefix: "Cap\xF3 Abierto Post Disco: Usar/Agarrar_69190_"
   - isPlayer: 1
     lineID: 131
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "Oki, excelente trabajo. Ahora puedo iniciar la nave y ver qu\xE9 tan buen
       trabajo hice."
@@ -569,7 +569,7 @@ MonoBehaviour:
     orderPrefix: "Cap\xF3 Abierto Post Disco: Usar/Agarrar_69190_"
   - isPlayer: 1
     lineID: 132
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "Los cables pelados ya no ser\xE1n un problema. Todav\xEDa me falta el
       disco..."
@@ -589,7 +589,7 @@ MonoBehaviour:
     orderPrefix: "Cap\xF3 Abierto Post Disco: Usar/Agarrar_69190_"
   - isPlayer: 1
     lineID: 133
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: No quisiera quedarme pegado.
     description: "From: Cap\xF3 Abierto Post Disco: Usar/Agarrar"
@@ -608,7 +608,7 @@ MonoBehaviour:
     orderPrefix: "Cap\xF3 Abierto Post Disco: Usar/Agarrar_69190_"
   - isPlayer: 1
     lineID: 134
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "Deber\xEDa poder usarla cuando arregle la nave. Por ahora la dejo donde
       est\xE1."
@@ -629,7 +629,7 @@ MonoBehaviour:
     orderPrefix: 'Silla: Usar/Agarrar_69196_'
   - isPlayer: 1
     lineID: 135
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: Hmm...
     description: "From: \xBFLibro?: Mirar"
@@ -648,7 +648,7 @@ MonoBehaviour:
     orderPrefix: "\xBFLibro?: Mirar_69206_"
   - isPlayer: 1
     lineID: 136
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "Estos cables me van a venir bien para reparar la nave. \xA1Venga!"
     description: 'From: Cables: Usar/Agarrar'
@@ -667,7 +667,7 @@ MonoBehaviour:
     orderPrefix: 'Cables: Usar/Agarrar_69304_'
   - isPlayer: 1
     lineID: 137
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "Es una hermosa silla c\xF3moda para viajar y relajarme. Si esa silla hablara..."
     description: 'From: Silla: Mirar'
@@ -687,7 +687,7 @@ MonoBehaviour:
     orderPrefix: 'Silla: Mirar_69382_'
   - isPlayer: 1
     lineID: 138
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "No puedo hablar con el mu\xF1eco."
     description: 'From: AVGN: Hablar'
@@ -706,7 +706,7 @@ MonoBehaviour:
     orderPrefix: 'AVGN: Hablar_69388_'
   - isPlayer: 1
     lineID: 139
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "Hasta donde s\xE9, las palancas no hablan."
     description: 'From: Palanca: Hablar'
@@ -725,7 +725,7 @@ MonoBehaviour:
     orderPrefix: 'Palanca: Hablar_69396_'
   - isPlayer: 1
     lineID: 140
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: No puedo hablar con un caramelo.
     description: 'From: Tik Tak: Hablar'
@@ -744,7 +744,7 @@ MonoBehaviour:
     orderPrefix: 'Tik Tak: Hablar_69466_'
   - isPlayer: 1
     lineID: 141
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: No puedo hablar con los cables.
     description: 'From: Cables: Hablar'
@@ -763,7 +763,7 @@ MonoBehaviour:
     orderPrefix: 'Cables: Hablar_69550_'
   - isPlayer: 1
     lineID: 142
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "Es un cap\xF3. Ahora que est\xE1 abierto, creo que veo algo..."
     description: "From: Cap\xF3 Abierto: Mirar"
@@ -782,7 +782,7 @@ MonoBehaviour:
     orderPrefix: "Cap\xF3 Abierto: Mirar_69556_"
   - isPlayer: 1
     lineID: 143
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "Un lindo \xE1rbol en miniatura. Le gusta estar ah\xED."
     description: "From: \xC1rbol: Mirar"
@@ -801,7 +801,7 @@ MonoBehaviour:
     orderPrefix: "\xC1rbol: Mirar_69582_"
   - isPlayer: 1
     lineID: 144
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "Este \xE1rbol no habla."
     description: "From: \xC1rbol: Hablar"
@@ -820,7 +820,7 @@ MonoBehaviour:
     orderPrefix: "\xC1rbol: Hablar_69630_"
   - isPlayer: 1
     lineID: 145
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: Hmm...
     description: "From: \xBFLibro?: Hablar"
@@ -839,7 +839,7 @@ MonoBehaviour:
     orderPrefix: "\xBFLibro?: Hablar_69702_"
   - isPlayer: 1
     lineID: 146
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: A ver a ver...
     description: "From: Cap\xF3 Cerrado: Usar/Agarrar"
@@ -858,7 +858,7 @@ MonoBehaviour:
     orderPrefix: "Cap\xF3 Cerrado: Usar/Agarrar_69712_"
   - isPlayer: 1
     lineID: 147
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "Primero deber\xEDa consultar con la nave qu\xE9 problemas tiene para luego
       saber si es ac\xE1 el problema."
@@ -879,7 +879,7 @@ MonoBehaviour:
     orderPrefix: "Cap\xF3 Cerrado: Usar/Agarrar_69712_"
   - isPlayer: 1
     lineID: 148
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: Si bien "puedo hablar" con el tablero, no tengo un motivo en este momento
       para hacerlo.
@@ -900,7 +900,7 @@ MonoBehaviour:
     orderPrefix: 'Tablero: Hablar_69718_'
   - isPlayer: 1
     lineID: 149
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "Este mu\xF1eco con pistola de agua me hace re\xEDr mucho. Es mi mascota
       pero sin necesidad de darle de comer."
@@ -920,7 +920,7 @@ MonoBehaviour:
     orderPrefix: 'AVGN: Usar/Agarrar_69788_'
   - isPlayer: 1
     lineID: 150
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: De cualquier modo, ahora no es momento de jugar. Debo arreglar la nave
       para buscar el fertilizante.
@@ -941,7 +941,7 @@ MonoBehaviour:
     orderPrefix: 'AVGN: Usar/Agarrar_69788_'
   - isPlayer: 1
     lineID: 151
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "Estoy a un paso de arreglar la nave. A esta altura no necesito el fertilizante
       pero ya me embarqu\xE9 en arreglar mi veh\xEDculo."
@@ -962,7 +962,7 @@ MonoBehaviour:
     orderPrefix: "Cap\xF3 Abierto Post Disco: Mirar_69818_"
   - isPlayer: 1
     lineID: 152
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "Deber\xEDa poder terminar de arreglar la nave si encuentro un reemplazo
       para este disco, y aislar los cables pelados. \xA1A ver si me quedo pegado!"
@@ -984,7 +984,7 @@ MonoBehaviour:
     orderPrefix: "Cap\xF3 Abierto Post Disco: Mirar_69818_"
   - isPlayer: 1
     lineID: 153
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: Necesito aislar esos cables pelados de alguna manera para que no hagan
       corto con el resto de la nave.
@@ -1005,7 +1005,7 @@ MonoBehaviour:
     orderPrefix: "Cap\xF3 Abierto Post Disco: Mirar_69818_"
   - isPlayer: 1
     lineID: 154
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "Oki, excelente trabajo. Ahora puedo iniciar la nave y ver qu\xE9 tan buen
       trabajo hice."
@@ -1025,7 +1025,7 @@ MonoBehaviour:
     orderPrefix: "Cap\xF3 Abierto Post Disco: Mirar_69818_"
   - isPlayer: 1
     lineID: 155
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "Los cables pelados ya no ser\xE1n un problema. Todav\xEDa me falta el
       disco..."
@@ -1045,7 +1045,7 @@ MonoBehaviour:
     orderPrefix: "Cap\xF3 Abierto Post Disco: Mirar_69818_"
   - isPlayer: 1
     lineID: 156
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "No puedo hablar con un cap\xF3. Menos abierto."
     description: "From: Cap\xF3 Abierto: Hablar"
@@ -1064,7 +1064,7 @@ MonoBehaviour:
     orderPrefix: "Cap\xF3 Abierto: Hablar_69868_"
   - isPlayer: 1
     lineID: 157
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "\xA1Aj\xE1! Un disco sucio y pesado debe ser uno de los problemas."
     description: "From: Cap\xF3 Abierto: Usar/Agarrar"
@@ -1083,7 +1083,7 @@ MonoBehaviour:
     orderPrefix: "Cap\xF3 Abierto: Usar/Agarrar_69906_"
   - isPlayer: 1
     lineID: 158
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "Soluci\xF3n al problema n\xFAmero dos, \xA1ac\xE1 vamos!"
     description: "From: Cap\xF3 Abierto: Usar/Agarrar"
@@ -1102,7 +1102,7 @@ MonoBehaviour:
     orderPrefix: "Cap\xF3 Abierto: Usar/Agarrar_69906_"
   - isPlayer: 1
     lineID: 159
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: Son unos bonitos y coloridos cables.
     description: 'From: Cables: Mirar'
@@ -1121,7 +1121,7 @@ MonoBehaviour:
     orderPrefix: 'Cables: Mirar_69936_'
   - isPlayer: 1
     lineID: 160
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "Es un cap\xF3. Probablemente tapa una parte importante de la nave..."
     description: "From: Cap\xF3 Cerrado: Mirar"
@@ -1140,7 +1140,7 @@ MonoBehaviour:
     orderPrefix: "Cap\xF3 Cerrado: Mirar_69970_"
   - isPlayer: 1
     lineID: 161
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "Es un mu\xF1eco de una serie que me gusta mucho. Se r\xEDe de los juegos
       viejos."
@@ -1160,7 +1160,7 @@ MonoBehaviour:
     orderPrefix: 'AVGN: Mirar_70028_'
   - isPlayer: 1
     lineID: 162
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "Es la idea, pero la nave no anda porque colgu\xE9 en arreglarla. Tengo
       que escuchar un poco m\xE1s a mi madre."
@@ -1181,7 +1181,7 @@ MonoBehaviour:
     orderPrefix: 'Palanca: Usar/Agarrar_70036_'
   - isPlayer: 1
     lineID: 163
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: Debo arreglarla al 100% para poder usarla.
     description: 'From: Palanca: Usar/Agarrar'
@@ -1200,7 +1200,7 @@ MonoBehaviour:
     orderPrefix: 'Palanca: Usar/Agarrar_70036_'
   - isPlayer: 1
     lineID: 164
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "\xA1La nave funciona!"
     description: 'From: Palanca: Usar/Agarrar'
@@ -1219,7 +1219,7 @@ MonoBehaviour:
     orderPrefix: 'Palanca: Usar/Agarrar_70036_'
   - isPlayer: 1
     lineID: 165
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "Ya est\xE1 encendida."
     description: 'From: Palanca: Usar/Agarrar'
@@ -1238,7 +1238,7 @@ MonoBehaviour:
     orderPrefix: 'Palanca: Usar/Agarrar_70036_'
   - isPlayer: 0
     lineID: 166
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Narrator
     text: "\"...est\xE1n al aire, eh.\""
     description: 'From: Palanca: Usar/Agarrar'
@@ -1257,7 +1257,7 @@ MonoBehaviour:
     orderPrefix: 'Palanca: Usar/Agarrar_70036_'
   - isPlayer: 0
     lineID: 167
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Narrator
     text: '"123, 123, probando, probando."'
     description: 'From: Palanca: Usar/Agarrar'
@@ -1276,7 +1276,7 @@ MonoBehaviour:
     orderPrefix: 'Palanca: Usar/Agarrar_70036_'
   - isPlayer: 0
     lineID: 168
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Narrator
     text: "\"Ese cable no... \xA1el otro! Ese. Ese que est\xE1 ah\xED...\""
     description: 'From: Palanca: Usar/Agarrar'
@@ -1295,7 +1295,7 @@ MonoBehaviour:
     orderPrefix: 'Palanca: Usar/Agarrar_70036_'
   - isPlayer: 0
     lineID: 169
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Narrator
     text: "\"Ah\xED est\xE1, ah\xED prendi\xF3. Arranc\xE1 dale que tengo al taxi
       en la puerta y me cobra la espera.\""
@@ -1316,7 +1316,7 @@ MonoBehaviour:
     orderPrefix: 'Palanca: Usar/Agarrar_70036_'
   - isPlayer: 0
     lineID: 170
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Narrator
     text: "\"Coff... Coff... ah\xED arranco.\""
     description: 'From: Palanca: Usar/Agarrar'
@@ -1335,7 +1335,7 @@ MonoBehaviour:
     orderPrefix: 'Palanca: Usar/Agarrar_70036_'
   - isPlayer: 0
     lineID: 171
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Narrator
     text: "\"Amigos del espacio, \xBFc\xF3mo est\xE1n ustedes? \xBFHan comido ya?
       Vengan a visitarnos, si tienen tiempo.\""
@@ -1356,7 +1356,7 @@ MonoBehaviour:
     orderPrefix: 'Palanca: Usar/Agarrar_70036_'
   - isPlayer: 1
     lineID: 172
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "\xBFQu\xE9?"
     description: 'From: Palanca: Usar/Agarrar'
@@ -1375,7 +1375,7 @@ MonoBehaviour:
     orderPrefix: 'Palanca: Usar/Agarrar_70036_'
   - isPlayer: 0
     lineID: 173
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Narrator
     text: "\"Les enviamos PAZ desde la V\xEDa L\xE1ctea.\""
     description: 'From: Palanca: Usar/Agarrar'
@@ -1394,7 +1394,7 @@ MonoBehaviour:
     orderPrefix: 'Palanca: Usar/Agarrar_70036_'
   - isPlayer: 1
     lineID: 174
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "\xBFQui\xE9n es PAZ?"
     description: 'From: Palanca: Usar/Agarrar'
@@ -1413,7 +1413,7 @@ MonoBehaviour:
     orderPrefix: 'Palanca: Usar/Agarrar_70036_'
   - isPlayer: 0
     lineID: 175
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Narrator
     text: '"Saludos de paz a los habitantes del universo desde el tercer planeta,
       la Tierra, de nuestra estrella el Sol."'
@@ -1434,7 +1434,7 @@ MonoBehaviour:
     orderPrefix: 'Palanca: Usar/Agarrar_70036_'
   - isPlayer: 1
     lineID: 176
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: No puedo hablar con una puerta.
     description: 'From: Puerta: Hablar'
@@ -1453,7 +1453,7 @@ MonoBehaviour:
     orderPrefix: 'Puerta: Hablar_70054_'
   - isPlayer: 1
     lineID: 177
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "Estoy a un paso de arreglar la nave. A esta altura no necesito el fertilizante
       pero ya me embarqu\xE9 en arreglar mi veh\xEDculo."
@@ -1474,7 +1474,7 @@ MonoBehaviour:
     orderPrefix: "Cap\xF3: Disco Dorado_70070_"
   - isPlayer: 1
     lineID: 178
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "Deber\xEDa poder terminar de arreglar la nave si encuentro un reemplazo
       para este disco, y aislar los cables pelados. \xA1A ver si me quedo pegado!"
@@ -1496,7 +1496,7 @@ MonoBehaviour:
     orderPrefix: "Cap\xF3: Disco Dorado_70070_"
   - isPlayer: 1
     lineID: 179
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: Necesito aislar esos cables pelados de alguna manera para que no hagan
       corto con el resto de la nave.
@@ -1517,7 +1517,7 @@ MonoBehaviour:
     orderPrefix: "Cap\xF3: Disco Dorado_70070_"
   - isPlayer: 1
     lineID: 180
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "Oki, excelente trabajo. Ahora puedo iniciar la nave y ver qu\xE9 tan buen
       trabajo hice."
@@ -1537,7 +1537,7 @@ MonoBehaviour:
     orderPrefix: "Cap\xF3: Disco Dorado_70070_"
   - isPlayer: 1
     lineID: 181
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "Los cables pelados ya no ser\xE1n un problema. Todav\xEDa me falta el
       disco..."
@@ -1557,7 +1557,7 @@ MonoBehaviour:
     orderPrefix: "Cap\xF3: Disco Dorado_70070_"
   - isPlayer: 1
     lineID: 182
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "Yo tambi\xE9n quiero salir, pero tengo que chequear qu\xE9 pasa con la
       nave."
@@ -1577,7 +1577,7 @@ MonoBehaviour:
     orderPrefix: 'Puerta: Usar/Agarrar_70080_'
   - isPlayer: 1
     lineID: 183
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: Momento...
     description: 'From: Puerta: Usar/Agarrar'
@@ -1596,7 +1596,7 @@ MonoBehaviour:
     orderPrefix: 'Puerta: Usar/Agarrar_70080_'
   - isPlayer: 1
     lineID: 184
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: '"Ir a buscar fertilizante". Bien, necesito eso para seguir cosechando
       ricas frutas y verduras.'
@@ -1617,7 +1617,7 @@ MonoBehaviour:
     orderPrefix: On Start_70082_
   - isPlayer: 1
     lineID: 185
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "Qu\xE9 linda ma\xF1ana nos toc\xF3 hoy. Veamos qu\xE9 tenemos para hacer..."
     description: 'From: On Start'
@@ -1636,7 +1636,7 @@ MonoBehaviour:
     orderPrefix: On Start_70082_
   - isPlayer: 1
     lineID: 186
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "Pero... antes debo reparar la nave. Tendr\xEDa que haber escuchado a mi
       madre cuando me dec\xEDa que no deje las cosas para el final."
@@ -1657,7 +1657,7 @@ MonoBehaviour:
     orderPrefix: On Start_70082_
   - isPlayer: 1
     lineID: 187
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "El problema es que ya no recuerdo CU\xC1L era el problema. Ser\xE1 cuesti\xF3n
       de empezar a ver todo y sacar conclusiones."
@@ -1678,7 +1678,7 @@ MonoBehaviour:
     orderPrefix: On Start_70082_
   - isPlayer: 1
     lineID: 188
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "\xBFQu\xE9 pasa?"
     description: 'From: On Start'
@@ -1697,7 +1697,7 @@ MonoBehaviour:
     orderPrefix: On Start_70082_
   - isPlayer: 1
     lineID: 189
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "\xBFQu\xE9 son todos esos sonidos?"
     description: 'From: On Start'
@@ -1716,7 +1716,7 @@ MonoBehaviour:
     orderPrefix: On Start_70082_
   - isPlayer: 1
     lineID: 190
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "\xBFPaz? \xBFTierra? \xBFQu\xE9 clase de seres son esos?"
     description: 'From: On Start'
@@ -1735,7 +1735,7 @@ MonoBehaviour:
     orderPrefix: On Start_70082_
   - isPlayer: 1
     lineID: 191
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "\xA1Qu\xE9 bella m\xFAsica!"
     description: 'From: On Start'
@@ -1754,7 +1754,7 @@ MonoBehaviour:
     orderPrefix: On Start_70082_
   - isPlayer: 1
     lineID: 192
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: Necesito verlo con mis propios ojos.
     description: 'From: On Start'
@@ -1773,7 +1773,7 @@ MonoBehaviour:
     orderPrefix: On Start_70082_
   - isPlayer: 1
     lineID: 193
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "\xA1Hacia all\xE1 vamos!"
     description: 'From: On Start'
@@ -1792,7 +1792,7 @@ MonoBehaviour:
     orderPrefix: On Start_70082_
   - isPlayer: 1
     lineID: 194
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "\xA1NAVE, marca las coordenadas de la Tierra!"
     description: 'From: On Start'
@@ -1811,7 +1811,7 @@ MonoBehaviour:
     orderPrefix: On Start_70082_
   - isPlayer: 1
     lineID: 195
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: Hmm...
     description: "From: \xBFLibro?: Usar/Agarrar"
@@ -1830,7 +1830,7 @@ MonoBehaviour:
     orderPrefix: "\xBFLibro?: Usar/Agarrar_70098_"
   - isPlayer: 1
     lineID: 196
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "\xBFQu\xE9 hace esto ac\xE1?"
     description: 'From: Tutorial Trigger'
@@ -1849,7 +1849,7 @@ MonoBehaviour:
     orderPrefix: Tutorial Trigger_70166_
   - isPlayer: 1
     lineID: 197
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "La tapa dice \"TUTORIAL\". Subt\xEDtulo: \"El Arte De La Observaci\xF3n\"."
     description: 'From: Tutorial Trigger'
@@ -1868,7 +1868,7 @@ MonoBehaviour:
     orderPrefix: Tutorial Trigger_70166_
   - isPlayer: 1
     lineID: 198
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "A continuaci\xF3n, el pr\xF3logo."
     description: 'From: Tutorial Trigger'
@@ -1887,7 +1887,7 @@ MonoBehaviour:
     orderPrefix: Tutorial Trigger_70166_
   - isPlayer: 1
     lineID: 199
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: Para caminar, utilizar "click izquierdo". Para correr, "doble click izquierdo".
     description: 'From: Tutorial Trigger'
@@ -1906,7 +1906,7 @@ MonoBehaviour:
     orderPrefix: Tutorial Trigger_70166_
   - isPlayer: 1
     lineID: 200
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: Para cambiar entre acciones, "click derecho".
     description: 'From: Tutorial Trigger'
@@ -1925,7 +1925,7 @@ MonoBehaviour:
     orderPrefix: Tutorial Trigger_70166_
   - isPlayer: 1
     lineID: 201
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "Si quiero adelantar di\xE1logos, \"click izquierdo\". Si quiero pasar
       de escena r\xE1pido, \"doble click izquierdo\"."
@@ -1946,7 +1946,7 @@ MonoBehaviour:
     orderPrefix: Tutorial Trigger_70166_
   - isPlayer: 1
     lineID: 202
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "Luego son 542 p\xE1ginas de recetas de cocina utilizando distintas variantes
       de pastizales tetra-mentrax."
@@ -1967,7 +1967,7 @@ MonoBehaviour:
     orderPrefix: Tutorial Trigger_70166_
   - isPlayer: 1
     lineID: 203
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "Y para ver el inventario, basta con ir hacia arriba con el \xBF\"rat\xF3n\"?
       \xBFQu\xE9 es un rat\xF3n?"
@@ -1987,7 +1987,7 @@ MonoBehaviour:
     orderPrefix: Tutorial Trigger_70166_
   - isPlayer: 1
     lineID: 204
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "\"Combinar objetos del inventario es tan f\xE1cil como seleccionar uno
       y clickear sobre otro.\""
@@ -2007,7 +2007,7 @@ MonoBehaviour:
     orderPrefix: Tutorial Trigger_70166_
   - isPlayer: 1
     lineID: 205
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "Tiene subrayadas las siguientes l\xEDneas: \"La importancia de VER las
       cosas nos abrir\xE1 la cabeza a m\xE1s conocimiento\"."
@@ -2028,7 +2028,7 @@ MonoBehaviour:
     orderPrefix: Tutorial Trigger_70166_
   - isPlayer: 1
     lineID: 206
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "\"Am\xEDguese con su inventario. Obs\xE9rvelo con click derecho o selecci\xF3nelo
       con el izquierdo\"."
@@ -2049,7 +2049,7 @@ MonoBehaviour:
     orderPrefix: Tutorial Trigger_70166_
   - isPlayer: 1
     lineID: 207
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "Es la puerta que da hacia afuera. Deber\xEDa ver qu\xE9 le pasa a la nave
       antes de irme."
@@ -2070,7 +2070,7 @@ MonoBehaviour:
     orderPrefix: 'Puerta: Mirar_70178_'
   - isPlayer: 0
     lineID: 208
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: 
     text: "Cap\xF3"
     description: "From: Cap\xF3 Cerrado Hotspot2D"
@@ -2089,7 +2089,7 @@ MonoBehaviour:
     orderPrefix: 
   - isPlayer: 0
     lineID: 209
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: 
     text: Cables
     description: 'From: Cables Hotspot2D'
@@ -2108,7 +2108,7 @@ MonoBehaviour:
     orderPrefix: 
   - isPlayer: 0
     lineID: 210
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: 
     text: Silla
     description: 'From: Silla Hotspot2D'
@@ -2127,7 +2127,7 @@ MonoBehaviour:
     orderPrefix: 
   - isPlayer: 0
     lineID: 211
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: 
     text: "\xC1rbol"
     description: "From: \xC1rbol Hotspot2D"
@@ -2146,7 +2146,7 @@ MonoBehaviour:
     orderPrefix: 
   - isPlayer: 0
     lineID: 212
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: 
     text: Palanca
     description: 'From: Palanca Hotspot2D'
@@ -2165,7 +2165,7 @@ MonoBehaviour:
     orderPrefix: 
   - isPlayer: 0
     lineID: 213
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: 
     text: "Cap\xF3"
     description: "From: Cap\xF3 Abierto Post Disco Hotspot2D"
@@ -2184,7 +2184,7 @@ MonoBehaviour:
     orderPrefix: 
   - isPlayer: 0
     lineID: 214
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: 
     text: "\xBFLibro?"
     description: "From: \xBFLibro? Hotspot2D"
@@ -2203,7 +2203,7 @@ MonoBehaviour:
     orderPrefix: 
   - isPlayer: 0
     lineID: 215
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: 
     text: Tablero
     description: 'From: Tablero Hotspot2D'
@@ -2222,7 +2222,7 @@ MonoBehaviour:
     orderPrefix: 
   - isPlayer: 0
     lineID: 216
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: 
     text: "Cap\xF3"
     description: "From: Cap\xF3 Abierto Hotspot2D"
@@ -2241,7 +2241,7 @@ MonoBehaviour:
     orderPrefix: 
   - isPlayer: 0
     lineID: 217
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: 
     text: Puerta
     description: "From: Puerta Despu\xE9s Cinem\xE1tica Hotspot2D"
@@ -2260,7 +2260,7 @@ MonoBehaviour:
     orderPrefix: 
   - isPlayer: 0
     lineID: 218
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: 
     text: Puerta
     description: 'From: Puerta Hotspot2D'
@@ -2279,7 +2279,7 @@ MonoBehaviour:
     orderPrefix: 
   - isPlayer: 1
     lineID: 219
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: "Parece ser una buena antena receptora. Con cables. Y una ramita. Pero
       no se me ocurre qu\xE9 hacer con ella."
@@ -2300,7 +2300,7 @@ MonoBehaviour:
     orderPrefix: 'Antena CCC Hotspot2D: Usar/Agarrar_71704_'
   - isPlayer: 1
     lineID: 220
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: La agarro, temporalmente, por las dudas a ver si se me ocurre algo.
     description: 'From: Antena CCC Hotspot2D: Usar/Agarrar'
@@ -2319,7 +2319,7 @@ MonoBehaviour:
     orderPrefix: 'Antena CCC Hotspot2D: Usar/Agarrar_71704_'
   - isPlayer: 1
     lineID: 221
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: Es corta, no puedo moverme mucho con ella encima.
     description: 'From: Antena CCC Hotspot2D: Usar/Agarrar'
@@ -2338,7 +2338,7 @@ MonoBehaviour:
     orderPrefix: 'Antena CCC Hotspot2D: Usar/Agarrar_71704_'
   - isPlayer: 1
     lineID: 222
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: "Los m\xE1stiles no hablan. Excepto los del barrio XR-32b. Esos son una
       radio."
@@ -2358,7 +2358,7 @@ MonoBehaviour:
     orderPrefix: "M\xE1stil Hotspot2D: Hablar_71710_"
   - isPlayer: 1
     lineID: 223
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: Los lagos no hablan.
     description: 'From: Lago Hotspot2D: Hablar'
@@ -2377,7 +2377,7 @@ MonoBehaviour:
     orderPrefix: 'Lago Hotspot2D: Hablar_71766_'
   - isPlayer: 1
     lineID: 224
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: "Parece ser una buena antena receptora de \xA1CONOCIMIENTOOOO!"
     description: 'From: Antena Hotspot2D: Usar/Agarrar'
@@ -2396,7 +2396,7 @@ MonoBehaviour:
     orderPrefix: 'Antena Hotspot2D: Usar/Agarrar_71804_'
   - isPlayer: 1
     lineID: 225
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: "Claro, si pudiera usarla no tendr\xEDa que estar haciendo todo esto...
       pero qu\xE9 genio..."
@@ -2416,7 +2416,7 @@ MonoBehaviour:
     orderPrefix: 'Nave Hotspot2D: Usar/Agarrar_71820_'
   - isPlayer: 1
     lineID: 226
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: Bien. Ahora tengo una antena con unos cables colgando. Y una rama.
     description: 'From: Antena Hotspot2D: Antena Con Cables Colgando'
@@ -2435,7 +2435,7 @@ MonoBehaviour:
     orderPrefix: 'Antena Hotspot2D: Antena Con Cables Colgando_71852_'
   - isPlayer: 1
     lineID: 227
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: "No habla, parece. Y el p\xE1jaro tampoco."
     description: "From: M\xE1stil CCC Hotspot2D: Hablar"
@@ -2454,7 +2454,7 @@ MonoBehaviour:
     orderPrefix: "M\xE1stil CCC Hotspot2D: Hablar_71860_"
   - isPlayer: 1
     lineID: 228
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: Antenas parlanchinas, jajajaja. Eso es nuevo.
     description: 'From: Antena Hotspot2D: Hablar'
@@ -2473,7 +2473,7 @@ MonoBehaviour:
     orderPrefix: 'Antena Hotspot2D: Hablar_71886_'
   - isPlayer: 1
     lineID: 229
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: "Parece ser un m\xE1stil firme. Con cables. Y una ramita. Pero no se me ocurre qu\xE9 hacer con \xE9l."
     description: "From: M\xE1stil CCC Hotspot2D: Usar/Agarrar"
@@ -2492,7 +2492,7 @@ MonoBehaviour:
     orderPrefix: "M\xE1stil CCC Hotspot2D: Usar/Agarrar_72012_"
   - isPlayer: 1
     lineID: 230
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: La agarro, temporalmente, por las dudas a ver si se me ocurre algo.
     description: "From: M\xE1stil CCC Hotspot2D: Usar/Agarrar"
@@ -2511,7 +2511,7 @@ MonoBehaviour:
     orderPrefix: "M\xE1stil CCC Hotspot2D: Usar/Agarrar_72012_"
   - isPlayer: 1
     lineID: 231
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: Es corta, no puedo moverme mucho con ella encima.
     description: "From: M\xE1stil CCC Hotspot2D: Usar/Agarrar"
@@ -2530,7 +2530,7 @@ MonoBehaviour:
     orderPrefix: "M\xE1stil CCC Hotspot2D: Usar/Agarrar_72012_"
   - isPlayer: 1
     lineID: 232
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: "Es una robusta antena. Si bien est\xE1 doblada, soporta bastante peso."
     description: 'From: Antena Hotspot2D: Mirar'
@@ -2549,7 +2549,7 @@ MonoBehaviour:
     orderPrefix: 'Antena Hotspot2D: Mirar_72066_'
   - isPlayer: 1
     lineID: 233
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: Es un lago hermoso.
     description: 'From: Lago Hotspot2D: Usar/Agarrar'
@@ -2568,7 +2568,7 @@ MonoBehaviour:
     orderPrefix: 'Lago Hotspot2D: Usar/Agarrar_72146_'
   - isPlayer: 1
     lineID: 234
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: "Sigue siendo un hermoso lago. Ahora que lo pienso, creo que lo contamin\xE9
       un poco..."
@@ -2588,7 +2588,7 @@ MonoBehaviour:
     orderPrefix: 'Lago Hotspot2D: Usar/Agarrar_72146_'
   - isPlayer: 1
     lineID: 235
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: "\xA1Qu\xE9 bella es la naturaleza! Si no fuera por esas insaciables pira\xF1as
       me ba\xF1ar\xEDa m\xE1s seguido."
@@ -2609,7 +2609,7 @@ MonoBehaviour:
     orderPrefix: 'Lago Hotspot2D: Mirar_72166_'
   - isPlayer: 1
     lineID: 236
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: No habla, parece.
     description: 'From: Antena CCC Hotspot2D: Hablar'
@@ -2628,7 +2628,7 @@ MonoBehaviour:
     orderPrefix: 'Antena CCC Hotspot2D: Hablar_72190_'
   - isPlayer: 1
     lineID: 237
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: "Solo habla cuando estoy habl\xE1ndole al tablero. Pero eso no est\xE1
       del lado de afuera."
@@ -2648,7 +2648,7 @@ MonoBehaviour:
     orderPrefix: 'Nave Hotspot2D: Hablar_72208_'
   - isPlayer: 1
     lineID: 238
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: "No s\xE9 para qu\xE9 pero la veo interesante. Me la llevo."
     description: 'From: Ramita Hotspot2D: Usar/Agarrar'
@@ -2667,7 +2667,7 @@ MonoBehaviour:
     orderPrefix: 'Ramita Hotspot2D: Usar/Agarrar_72242_'
   - isPlayer: 1
     lineID: 239
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: "S\xED, claro, guardarme caca en los bolsillos es el mejor plan que se
       me pudo haber ocurrido."
@@ -2688,7 +2688,7 @@ MonoBehaviour:
     orderPrefix: "Caca Semi-S\xF3lida Hotspot2D: Usar/Agarrar_72302_"
   - isPlayer: 1
     lineID: 240
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: "Se ve bastante s\xF3lida. Si fuera m\xE1s fresca, me servir\xEDa de fertilizante."
     description: "From: Caca Semi-S\xF3lida Hotspot2D: Mirar"
@@ -2707,7 +2707,7 @@ MonoBehaviour:
     orderPrefix: "Caca Semi-S\xF3lida Hotspot2D: Mirar_72380_"
   - isPlayer: 1
     lineID: 241
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: "Ese pajarito deber\xEDa hacer lo suyo dentro de los agujeritos para que
       me sirva de fertilizante."
@@ -2728,7 +2728,7 @@ MonoBehaviour:
     orderPrefix: "Caca Semi-S\xF3lida Hotspot2D: Mirar_72380_"
   - isPlayer: 1
     lineID: 242
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: "Es un \xBFhermoso pajarito? Tiene cara de loco..."
     description: 'From: Pajarito Hotspot2D: Mirar'
@@ -2747,7 +2747,7 @@ MonoBehaviour:
     orderPrefix: 'Pajarito Hotspot2D: Mirar_72412_'
   - isPlayer: 1
     lineID: 243
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: "Es una especie muy rara... Su caca funciona muy bien como fertilizante
       y hace crecer plantas r\xE1pido."
@@ -2768,7 +2768,7 @@ MonoBehaviour:
     orderPrefix: 'Pajarito Hotspot2D: Mirar_72412_'
   - isPlayer: 1
     lineID: 244
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: "Es un m\xE1stil, que ahora tiene colgando unos cables."
     description: "From: M\xE1stil CCC Hotspot2D: Mirar"
@@ -2787,7 +2787,7 @@ MonoBehaviour:
     orderPrefix: "M\xE1stil CCC Hotspot2D: Mirar_72434_"
   - isPlayer: 1
     lineID: 245
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: "Si pudiera estirar estos cables y lograr que el p\xE1jaro se mueva, quiz\xE1
       me fertilice los agujeritos."
@@ -2808,7 +2808,7 @@ MonoBehaviour:
     orderPrefix: "M\xE1stil CCC Hotspot2D: Mirar_72434_"
   - isPlayer: 1
     lineID: 246
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: "Bien. Ahora este m\xE1stil tiene unos cables colgando. El pajarito parece
       que sigue haciendo \"lo suyo\" y no le importa nada."
@@ -2829,7 +2829,7 @@ MonoBehaviour:
     orderPrefix: "M\xE1stil Hotspot2D: M\xE1stil Con Cables Colgando_72458_"
   - isPlayer: 1
     lineID: 247
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: Es una ramita. Parece robusta.
     description: 'From: Ramita Hotspot2D: Mirar'
@@ -2848,7 +2848,7 @@ MonoBehaviour:
     orderPrefix: 'Ramita Hotspot2D: Mirar_72588_'
   - isPlayer: 1
     lineID: 248
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: Justo esta variedad de plantas no habla.
     description: 'From: Planta De Morrones Hotspot2D: Hablar'
@@ -2867,7 +2867,7 @@ MonoBehaviour:
     orderPrefix: 'Planta De Morrones Hotspot2D: Hablar_72674_'
   - isPlayer: 1
     lineID: 249
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: Es una robusta antena, ahora con cables y una ramita.
     description: 'From: Antena CCC Hotspot2D: Mirar'
@@ -2886,7 +2886,7 @@ MonoBehaviour:
     orderPrefix: 'Antena CCC Hotspot2D: Mirar_72802_'
   - isPlayer: 1
     lineID: 250
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: "Si pudiera estirar estos cables y lograr que el p\xE1jaro se mueva, quiz\xE1
       me fertilice los agujeritos."
@@ -2907,7 +2907,7 @@ MonoBehaviour:
     orderPrefix: 'Antena CCC Hotspot2D: Mirar_72802_'
   - isPlayer: 1
     lineID: 251
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: "La \xFAnica vez que vi caca hablando fue en un show circense. No entiendo
       por qu\xE9 pagu\xE9 para ver eso..."
@@ -2928,7 +2928,7 @@ MonoBehaviour:
     orderPrefix: "Caca Semi-S\xF3lida Hotspot2D: Hablar_72814_"
   - isPlayer: 1
     lineID: 252
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: "Estos p\xE1jaros no hablan... solo defecan. Es su \xFAnica funci\xF3n.
       No los culpo..."
@@ -2949,7 +2949,7 @@ MonoBehaviour:
     orderPrefix: 'Pajarito Hotspot2D: Hablar_72822_'
   - isPlayer: 1
     lineID: 253
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: "Hermosa y \xFAnica nave. Pensar que la obtuve apost\xE1ndole a un cazarrecompensas
       jugando \"sabacc\"."
@@ -2970,7 +2970,7 @@ MonoBehaviour:
     orderPrefix: 'Nave Hotspot2D: Mirar_72828_'
   - isPlayer: 1
     lineID: 254
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: "\xA1Hola ramita!"
     description: 'From: Ramita Hotspot2D: Hablar'
@@ -2989,7 +2989,7 @@ MonoBehaviour:
     orderPrefix: 'Ramita Hotspot2D: Hablar_72836_'
   - isPlayer: 1
     lineID: 255
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: "Es una planta de morrones. Pensar que logr\xE9 hacerla crecer en pocos
       minutos sin moverme en nave."
@@ -3010,7 +3010,7 @@ MonoBehaviour:
     orderPrefix: 'Planta De Morrones Hotspot2D: Mirar_72920_'
   - isPlayer: 1
     lineID: 256
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: "No ser\xEDa un gran plan agarrar al pajarito que hace sus necesidades
       en todo momento..."
@@ -3030,7 +3030,7 @@ MonoBehaviour:
     orderPrefix: 'Pajarito Hotspot2D: Usar/Agarrar_73004_'
   - isPlayer: 1
     lineID: 257
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: "Es un m\xE1stil, y una antena a la vez, para recibir m\xE1s y mejor conocimiento."
     description: "From: M\xE1stil Hotspot2D: Usar/Agarrar"
@@ -3049,7 +3049,7 @@ MonoBehaviour:
     orderPrefix: "M\xE1stil Hotspot2D: Usar/Agarrar_73034_"
   - isPlayer: 1
     lineID: 258
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: "\xA1Oh! \xA1\xA1\xA1Conocimiento!!!"
     description: "From: M\xE1stil Hotspot2D: Usar/Agarrar"
@@ -3068,7 +3068,7 @@ MonoBehaviour:
     orderPrefix: "M\xE1stil Hotspot2D: Usar/Agarrar_73034_"
   - isPlayer: 1
     lineID: 259
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: "Un m\xE1stil... y un p\xE1jaro que lo usa de... \xBFinodoro?"
     description: "From: M\xE1stil Hotspot2D: Mirar"
@@ -3087,7 +3087,7 @@ MonoBehaviour:
     orderPrefix: "M\xE1stil Hotspot2D: Mirar_73042_"
   - isPlayer: 1
     lineID: 260
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: "Si ese p\xE1jaro lograra hacer lo suyo en los agujeritos, quiz\xE1 pueda
       usar \"eso\" como fertilizante."
@@ -3108,7 +3108,7 @@ MonoBehaviour:
     orderPrefix: "M\xE1stil Hotspot2D: Mirar_73042_"
   - isPlayer: 1
     lineID: 261
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: "Deber\xEDa tratar de no espantarlo, pero \"moverlo\" hacia el lado de
       los agujeritos."
@@ -3128,7 +3128,7 @@ MonoBehaviour:
     orderPrefix: "M\xE1stil Hotspot2D: Mirar_73042_"
   - isPlayer: 1
     lineID: 262
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: Venga, morroncito.
     description: 'From: Planta De Morrones Hotspot2D: Usar/Agarrar'
@@ -3147,7 +3147,7 @@ MonoBehaviour:
     orderPrefix: 'Planta De Morrones Hotspot2D: Usar/Agarrar_73050_'
   - isPlayer: 1
     lineID: 263
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: "Ya tengo uno. Mejor dejo el resto para que crezcan m\xE1s."
     description: 'From: Planta De Morrones Hotspot2D: Usar/Agarrar'
@@ -3166,7 +3166,7 @@ MonoBehaviour:
     orderPrefix: 'Planta De Morrones Hotspot2D: Usar/Agarrar_73050_'
   - isPlayer: 1
     lineID: 264
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: "Qued\xF3 firme. Espero que el pajarito se quiera mover hacia..."
     description: "From: M\xE1stil: Cables Tirantes"
@@ -3185,7 +3185,7 @@ MonoBehaviour:
     orderPrefix: "M\xE1stil: Cables Tirantes_73062_"
   - isPlayer: 1
     lineID: 265
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: "Ya est\xE1n sujetados. No necesito hacerles m\xE1s nudos."
     description: "From: M\xE1stil: Cables Tirantes"
@@ -3204,7 +3204,7 @@ MonoBehaviour:
     orderPrefix: "M\xE1stil: Cables Tirantes_73062_"
   - isPlayer: 1
     lineID: 266
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: Bien. Ya tengo el fertilizante.
     description: "From: M\xE1stil: Cables Tirantes"
@@ -3223,7 +3223,7 @@ MonoBehaviour:
     orderPrefix: "M\xE1stil: Cables Tirantes_73062_"
   - isPlayer: 1
     lineID: 267
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: Ahora solo falta... bueno... las semillas y el agua para tener una planta
       de morrones.
@@ -3244,7 +3244,7 @@ MonoBehaviour:
     orderPrefix: "M\xE1stil: Cables Tirantes_73062_"
   - isPlayer: 1
     lineID: 268
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: "Listo, en cualquier momento deber\xEDa tener la planta de morrones."
     description: "From: M\xE1stil: Cables Tirantes"
@@ -3263,7 +3263,7 @@ MonoBehaviour:
     orderPrefix: "M\xE1stil: Cables Tirantes_73062_"
   - isPlayer: 1
     lineID: 269
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: Bien, solo me falta conseguir las semillas.
     description: "From: M\xE1stil: Cables Tirantes"
@@ -3282,7 +3282,7 @@ MonoBehaviour:
     orderPrefix: "M\xE1stil: Cables Tirantes_73062_"
   - isPlayer: 1
     lineID: 270
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: "Ahora solo falta conseguir agua de alg\xFAn lado..."
     description: "From: M\xE1stil: Cables Tirantes"
@@ -3301,7 +3301,7 @@ MonoBehaviour:
     orderPrefix: "M\xE1stil: Cables Tirantes_73062_"
   - isPlayer: 1
     lineID: 271
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: "Mi planta de morrones. Qui\xE9n iba a creer que logr\xE9 ingeni\xE1rmelas
       para sacar una planta sin arreglar la nave."
@@ -3322,7 +3322,7 @@ MonoBehaviour:
     orderPrefix: "M\xE1stil: Cables Tirantes_73062_"
   - isPlayer: 1
     lineID: 272
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: "Si tuviera agua, me servir\xEDa..."
     description: "From: Agujeritos: Bebedero Vac\xEDo"
@@ -3341,7 +3341,7 @@ MonoBehaviour:
     orderPrefix: "Agujeritos: Bebedero Vac\xEDo_73072_"
   - isPlayer: 1
     lineID: 273
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: Ya tienen agua esos agujeritos.
     description: "From: Agujeritos: Bebedero Vac\xEDo"
@@ -3360,7 +3360,7 @@ MonoBehaviour:
     orderPrefix: "Agujeritos: Bebedero Vac\xEDo_73072_"
   - isPlayer: 1
     lineID: 274
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: "\xBFQu\xE9 me cuentas? Ahora tengo un disco roto... pero limpio. Esto
       ya tiene otro color."
@@ -3381,7 +3381,7 @@ MonoBehaviour:
     orderPrefix: 'Lago: Disco Roto Y Sucio_73086_'
   - isPlayer: 1
     lineID: 275
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: Listo. Ya tienen agua. Ahora puedo devolverle esto a Tobby.
     description: 'From: Agujeritos: Bebedero Lleno De Agua'
@@ -3400,7 +3400,7 @@ MonoBehaviour:
     orderPrefix: 'Agujeritos: Bebedero Lleno De Agua_73092_'
   - isPlayer: 1
     lineID: 276
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: Ahora solo falta... bueno... las semillas y el fertilizante para tener
       una planta de morrones.
@@ -3421,7 +3421,7 @@ MonoBehaviour:
     orderPrefix: 'Agujeritos: Bebedero Lleno De Agua_73092_'
   - isPlayer: 1
     lineID: 277
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: "Listo, en cualquier momento deber\xEDa tener la planta de morrones."
     description: 'From: Agujeritos: Bebedero Lleno De Agua'
@@ -3440,7 +3440,7 @@ MonoBehaviour:
     orderPrefix: 'Agujeritos: Bebedero Lleno De Agua_73092_'
   - isPlayer: 1
     lineID: 278
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: Bien, solo me falta conseguir las semillas.
     description: 'From: Agujeritos: Bebedero Lleno De Agua'
@@ -3459,7 +3459,7 @@ MonoBehaviour:
     orderPrefix: 'Agujeritos: Bebedero Lleno De Agua_73092_'
   - isPlayer: 1
     lineID: 279
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: Ahora solo falta... bueno... el fertilizante para que germinen.
     description: 'From: Agujeritos: Bebedero Lleno De Agua'
@@ -3478,7 +3478,7 @@ MonoBehaviour:
     orderPrefix: 'Agujeritos: Bebedero Lleno De Agua_73092_'
   - isPlayer: 1
     lineID: 280
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: "Mi planta de morrones. Qui\xE9n iba a creer que logr\xE9 ingeni\xE1rmelas
       para sacar una planta sin arreglar la nave."
@@ -3499,7 +3499,7 @@ MonoBehaviour:
     orderPrefix: 'Agujeritos: Bebedero Lleno De Agua_73092_'
   - isPlayer: 1
     lineID: 281
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: "La \xFAltima vez que me quise comunicar con los seres que habitan en esos
       agujeritos, los tuve durmiendo en mi cama durante 34 a\xF1os."
@@ -3520,7 +3520,7 @@ MonoBehaviour:
     orderPrefix: 'Agujeritos Hotspot2D: Hablar_73112_'
   - isPlayer: 1
     lineID: 282
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: "Me sali\xF3 un sarpullido y perd\xED parte de mi hermoso pelaje con tanta
       rascada."
@@ -3540,7 +3540,7 @@ MonoBehaviour:
     orderPrefix: 'Agujeritos Hotspot2D: Hablar_73112_'
   - isPlayer: 1
     lineID: 283
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: Tiendo a hacerme muy amigo de los seres que conozco.
     description: 'From: Agujeritos Hotspot2D: Hablar'
@@ -3559,7 +3559,7 @@ MonoBehaviour:
     orderPrefix: 'Agujeritos Hotspot2D: Hablar_73112_'
   - isPlayer: 1
     lineID: 284
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: "Ahora s\xED tengo agua para las plantas."
     description: "From: Lago: Bebedero Vac\xEDo"
@@ -3578,7 +3578,7 @@ MonoBehaviour:
     orderPrefix: "Lago: Bebedero Vac\xEDo_73118_"
   - isPlayer: 1
     lineID: 285
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: "Mejor lo dejo como estaba... a ver si se da cuenta de que se lo saqu\xE9."
     description: "From: Lago: Bebedero Vac\xEDo"
@@ -3597,7 +3597,7 @@ MonoBehaviour:
     orderPrefix: "Lago: Bebedero Vac\xEDo_73118_"
   - isPlayer: 1
     lineID: 286
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: "Aqu\xED es donde nacen las plantas que cultivo. Debo darles buen uso ya
       que son escasos."
@@ -3618,7 +3618,7 @@ MonoBehaviour:
     orderPrefix: 'Agujeritos Hotspot2D: Usar/Agarrar_73124_'
   - isPlayer: 1
     lineID: 287
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: "Los cables est\xE1n rotos y poco firmes. Necesito algo s\xF3lido para
       que puedan apoyarse. Adem\xE1s, no llego."
@@ -3639,7 +3639,7 @@ MonoBehaviour:
     orderPrefix: "M\xE1stil: Cables_73150_"
   - isPlayer: 1
     lineID: 288
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: Son justamente eso... agujeritos.
     description: 'From: Agujeritos Hotspot2D: Mirar'
@@ -3658,7 +3658,7 @@ MonoBehaviour:
     orderPrefix: 'Agujeritos Hotspot2D: Mirar_73152_'
   - isPlayer: 1
     lineID: 289
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: He hecho todo lo necesario para tener morrones. Creo que por hoy fue suficiente.
     description: 'From: Agujeritos Hotspot2D: Mirar'
@@ -3678,7 +3678,7 @@ MonoBehaviour:
     orderPrefix: 'Agujeritos Hotspot2D: Mirar_73152_'
   - isPlayer: 1
     lineID: 290
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: Solo me falta ponerle agua para tener los morrones.
     description: 'From: Agujeritos Hotspot2D: Mirar'
@@ -3697,7 +3697,7 @@ MonoBehaviour:
     orderPrefix: 'Agujeritos Hotspot2D: Mirar_73152_'
   - isPlayer: 1
     lineID: 291
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: Solo me falta ponerle fertilizante para tener los morrones.
     description: 'From: Agujeritos Hotspot2D: Mirar'
@@ -3716,7 +3716,7 @@ MonoBehaviour:
     orderPrefix: 'Agujeritos Hotspot2D: Mirar_73152_'
   - isPlayer: 1
     lineID: 292
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: Me falta tratar de conseguir fertilizante y agua para germinar morrones.
     description: 'From: Agujeritos Hotspot2D: Mirar'
@@ -3735,7 +3735,7 @@ MonoBehaviour:
     orderPrefix: 'Agujeritos Hotspot2D: Mirar_73152_'
   - isPlayer: 1
     lineID: 293
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: Me falta ponerle semillas de morrones.
     description: 'From: Agujeritos Hotspot2D: Mirar'
@@ -3754,7 +3754,7 @@ MonoBehaviour:
     orderPrefix: 'Agujeritos Hotspot2D: Mirar_73152_'
   - isPlayer: 1
     lineID: 294
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: Me falta ponerle semillas y agua para germinar morrones.
     description: 'From: Agujeritos Hotspot2D: Mirar'
@@ -3773,7 +3773,7 @@ MonoBehaviour:
     orderPrefix: 'Agujeritos Hotspot2D: Mirar_73152_'
   - isPlayer: 1
     lineID: 295
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: Me falta encontrar semillas y fertilizante para germinar morrones.
     description: 'From: Agujeritos Hotspot2D: Mirar'
@@ -3792,7 +3792,7 @@ MonoBehaviour:
     orderPrefix: 'Agujeritos Hotspot2D: Mirar_73152_'
   - isPlayer: 1
     lineID: 296
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: "Ac\xE1 nacen los morrones. Debo encontrar fertilizante, semillas y agua."
     description: 'From: Agujeritos Hotspot2D: Mirar'
@@ -3812,7 +3812,7 @@ MonoBehaviour:
     orderPrefix: 'Agujeritos Hotspot2D: Mirar_73152_'
   - isPlayer: 1
     lineID: 297
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: "Los cables est\xE1n rotos y poco firmes. Necesito algo s\xF3lido para
       que puedan apoyarse."
@@ -3832,7 +3832,7 @@ MonoBehaviour:
     orderPrefix: 'Antena: Cables_73158_'
   - isPlayer: 1
     lineID: 298
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: "Qued\xF3 firme. Espero que el pajarito se quiera mover hacia..."
     description: 'From: Antena: Cables Tirantes'
@@ -3851,7 +3851,7 @@ MonoBehaviour:
     orderPrefix: 'Antena: Cables Tirantes_73230_'
   - isPlayer: 1
     lineID: 299
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: "Ya est\xE1n sujetados. No necesito hacerles m\xE1s nudos."
     description: 'From: Antena: Cables Tirantes'
@@ -3870,7 +3870,7 @@ MonoBehaviour:
     orderPrefix: 'Antena: Cables Tirantes_73230_'
   - isPlayer: 1
     lineID: 300
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: Bien. Ya tengo el fertilizante.
     description: 'From: Antena: Cables Tirantes'
@@ -3889,7 +3889,7 @@ MonoBehaviour:
     orderPrefix: 'Antena: Cables Tirantes_73230_'
   - isPlayer: 1
     lineID: 301
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: Ahora solo falta... bueno... las semillas y el agua para tener una planta
       de morrones.
@@ -3910,7 +3910,7 @@ MonoBehaviour:
     orderPrefix: 'Antena: Cables Tirantes_73230_'
   - isPlayer: 1
     lineID: 302
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: "Listo, en cualquier momento deber\xEDa tener la planta de morrones."
     description: 'From: Antena: Cables Tirantes'
@@ -3929,7 +3929,7 @@ MonoBehaviour:
     orderPrefix: 'Antena: Cables Tirantes_73230_'
   - isPlayer: 1
     lineID: 303
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: Bien, solo me falta conseguir las semillas.
     description: 'From: Antena: Cables Tirantes'
@@ -3948,7 +3948,7 @@ MonoBehaviour:
     orderPrefix: 'Antena: Cables Tirantes_73230_'
   - isPlayer: 1
     lineID: 304
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: "Ahora solo falta conseguir agua de alg\xFAn lado..."
     description: 'From: Antena: Cables Tirantes'
@@ -3967,7 +3967,7 @@ MonoBehaviour:
     orderPrefix: 'Antena: Cables Tirantes_73230_'
   - isPlayer: 1
     lineID: 305
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: "Mi planta de morrones. Qui\xE9n iba a creer que logr\xE9 ingeni\xE1rmelas
       para sacar una planta sin arreglar la nave."
@@ -3988,7 +3988,7 @@ MonoBehaviour:
     orderPrefix: 'Antena: Cables Tirantes_73230_'
   - isPlayer: 1
     lineID: 306
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: Sip, este es el lugar de las semillas. Ahora solo falta... bueno... el
       agua y el fertilizante para que germinen.
@@ -4009,7 +4009,7 @@ MonoBehaviour:
     orderPrefix: 'Agujeritos: Semillas De Morrones_73264_'
   - isPlayer: 1
     lineID: 307
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: "Listo, en cualquier momento deber\xEDa tener la planta de morrones."
     description: 'From: Agujeritos: Semillas De Morrones'
@@ -4028,7 +4028,7 @@ MonoBehaviour:
     orderPrefix: 'Agujeritos: Semillas De Morrones_73264_'
   - isPlayer: 1
     lineID: 308
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: Bien, solo me falta conseguir agua.
     description: 'From: Agujeritos: Semillas De Morrones'
@@ -4047,7 +4047,7 @@ MonoBehaviour:
     orderPrefix: 'Agujeritos: Semillas De Morrones_73264_'
   - isPlayer: 1
     lineID: 309
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: Sip, este es el lugar de las semillas. Ahora solo falta... bueno... el
       fertilizante para que germinen.
@@ -4068,7 +4068,7 @@ MonoBehaviour:
     orderPrefix: 'Agujeritos: Semillas De Morrones_73264_'
   - isPlayer: 1
     lineID: 310
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: Oki
     text: "Mi planta de morrones. Qui\xE9n iba a creer que logr\xE9 ingeni\xE1rmelas
       para sacar una planta sin arreglar la nave."
@@ -4089,7 +4089,7 @@ MonoBehaviour:
     orderPrefix: 'Agujeritos: Semillas De Morrones_73264_'
   - isPlayer: 0
     lineID: 311
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: 
     text: Planta De Morrones
     description: 'From: Planta De Morrones Hotspot2D'
@@ -4108,7 +4108,7 @@ MonoBehaviour:
     orderPrefix: 
   - isPlayer: 0
     lineID: 312
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: 
     text: Puerta
     description: 'From: Puerta Hotspot2D'
@@ -4127,7 +4127,7 @@ MonoBehaviour:
     orderPrefix: 
   - isPlayer: 0
     lineID: 313
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: 
     text: "M\xE1stil Con Cables Colgando"
     description: "From: M\xE1stil Con Cables Colgando Hotspot2D"
@@ -4146,7 +4146,7 @@ MonoBehaviour:
     orderPrefix: 
   - isPlayer: 0
     lineID: 314
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: 
     text: "Caca Semis\xF3lida"
     description: "From: Caca Semi-S\xF3lida Hotspot 2D"
@@ -4165,7 +4165,7 @@ MonoBehaviour:
     orderPrefix: 
   - isPlayer: 0
     lineID: 315
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: 
     text: Pajarito
     description: 'From: Pajarito Hotspot2D'
@@ -4184,7 +4184,7 @@ MonoBehaviour:
     orderPrefix: 
   - isPlayer: 0
     lineID: 316
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: 
     text: Antena
     description: 'From: Antena Hotspot2D'
@@ -4203,7 +4203,7 @@ MonoBehaviour:
     orderPrefix: 
   - isPlayer: 0
     lineID: 317
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: 
     text: Pajarito
     description: 'From: Pajarito Sprite'
@@ -4222,7 +4222,7 @@ MonoBehaviour:
     orderPrefix: 
   - isPlayer: 0
     lineID: 318
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: 
     text: Lago
     description: 'From: Lago Hotspot2D'
@@ -4241,7 +4241,7 @@ MonoBehaviour:
     orderPrefix: 
   - isPlayer: 0
     lineID: 319
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: 
     text: "Chatarrer\xEDa"
     description: "From: Chatarrer\xEDa Hotspot2D"
@@ -4260,7 +4260,7 @@ MonoBehaviour:
     orderPrefix: 
   - isPlayer: 0
     lineID: 320
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: 
     text: Ramita
     description: 'From: Ramita Hotspot2D'
@@ -4279,7 +4279,7 @@ MonoBehaviour:
     orderPrefix: 
   - isPlayer: 0
     lineID: 321
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: 
     text: Nave
     description: 'From: Nave Hotspot2D'
@@ -4298,7 +4298,7 @@ MonoBehaviour:
     orderPrefix: 
   - isPlayer: 0
     lineID: 322
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: 
     text: Antena Con Cables Colgando
     description: 'From: Antena Con Cables Colgando Hotspot2D'
@@ -4317,7 +4317,7 @@ MonoBehaviour:
     orderPrefix: 
   - isPlayer: 0
     lineID: 323
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: 
     text: "M\xE1stil"
     description: "From: M\xE1stil Hotspot2D"
@@ -4336,7 +4336,7 @@ MonoBehaviour:
     orderPrefix: 
   - isPlayer: 0
     lineID: 324
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: 
     text: "M\xE1stil Con Cables Colgando"
     description: "From: M\xE1stil Con Cables Colgando Hotspot2D (1)"
@@ -4355,7 +4355,7 @@ MonoBehaviour:
     orderPrefix: 
   - isPlayer: 0
     lineID: 325
-    scene: Exterior De La Nave
+    scene: 05 - Exterior De La Nave
     owner: 
     text: Agujeritos
     description: 'From: Agujeritos Hotspot2D'
@@ -4374,7 +4374,7 @@ MonoBehaviour:
     orderPrefix: 
   - isPlayer: 1
     lineID: 326
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: "\xA1Wow! \xBFEso es un..."
     description: 'From: Arcade: Mirar'
@@ -4393,7 +4393,7 @@ MonoBehaviour:
     orderPrefix: 'Arcade: Mirar_74954_'
   - isPlayer: 1
     lineID: 327
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: "No s\xE9 lo que es eso."
     description: 'From: Arcade: Mirar'
@@ -4412,7 +4412,7 @@ MonoBehaviour:
     orderPrefix: 'Arcade: Mirar_74954_'
   - isPlayer: 1
     lineID: 328
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: "Ni loco hablo con el \xE1cido. A ver si me pasa lo mismo que con los seres
       de los agujeritos..."
@@ -4433,7 +4433,7 @@ MonoBehaviour:
     orderPrefix: "\xC1cido: Hablar_74980_"
   - isPlayer: 1
     lineID: 329
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: El bueno de Tobby...
     description: 'From: Tobby: Usar/Agarrar'
@@ -4452,7 +4452,7 @@ MonoBehaviour:
     orderPrefix: 'Tobby: Usar/Agarrar_74986_'
   - isPlayer: 0
     lineID: 330
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Tobby
     text: Gracias por el mimo, Oki.
     description: 'From: Tobby: Usar/Agarrar'
@@ -4471,7 +4471,7 @@ MonoBehaviour:
     orderPrefix: 'Tobby: Usar/Agarrar_74986_'
   - isPlayer: 1
     lineID: 331
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: "De ninguna manera puedo usar \xE1cido."
     description: "From: \xC1cido: Usar/Agarrar"
@@ -4490,7 +4490,7 @@ MonoBehaviour:
     orderPrefix: "\xC1cido: Usar/Agarrar_75014_"
   - isPlayer: 1
     lineID: 332
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: Es Tobby, y parece aburrido.
     description: 'From: Tobby: Mirar'
@@ -4509,7 +4509,7 @@ MonoBehaviour:
     orderPrefix: 'Tobby: Mirar_75068_'
   - isPlayer: 1
     lineID: 333
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: No.
     description: 'From: Cohete: Hablar'
@@ -4528,7 +4528,7 @@ MonoBehaviour:
     orderPrefix: 'Cohete: Hablar_75076_'
   - isPlayer: 1
     lineID: 334
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: "Es un bebedero, vac\xEDo. Me servir\xEDa para transportar agua."
     description: 'From: Bebedero: Mirar'
@@ -4547,7 +4547,7 @@ MonoBehaviour:
     orderPrefix: 'Bebedero: Mirar_75104_'
   - isPlayer: 1
     lineID: 335
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: "Esos cohetes llegan a la estrat\xF3sfera y en dos horas est\xE1s en cualquier
       parte. Mejor no, pero lo tendr\xE9 en cuenta."
@@ -4568,7 +4568,7 @@ MonoBehaviour:
     orderPrefix: 'Cohete: Usar/Agarrar_75128_'
   - isPlayer: 1
     lineID: 336
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: "Un sucio y masticado chicle... \xA1Tutti Frutti!"
     description: 'From: Chicle: Usar/Agarrar'
@@ -4587,7 +4587,7 @@ MonoBehaviour:
     orderPrefix: 'Chicle: Usar/Agarrar_75142_'
   - isPlayer: 1
     lineID: 337
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: "Adi\xF3s, Tobby."
     description: 'From: Tobby: Hablar'
@@ -4606,7 +4606,7 @@ MonoBehaviour:
     orderPrefix: 'Tobby: Hablar_75158_'
   - isPlayer: 0
     lineID: 338
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Tobby
     text: "Adi\xF3s, Oki."
     description: 'From: Tobby: Hablar'
@@ -4625,7 +4625,7 @@ MonoBehaviour:
     orderPrefix: 'Tobby: Hablar_75158_'
   - isPlayer: 1
     lineID: 339
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: "\xBFAburrido?"
     description: 'From: Tobby: Hablar'
@@ -4644,7 +4644,7 @@ MonoBehaviour:
     orderPrefix: 'Tobby: Hablar_75158_'
   - isPlayer: 0
     lineID: 340
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Tobby
     text: "S\xED..."
     description: 'From: Tobby: Hablar'
@@ -4663,7 +4663,7 @@ MonoBehaviour:
     orderPrefix: 'Tobby: Hablar_75158_'
   - isPlayer: 1
     lineID: 341
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: Hola, Tobby.
     description: 'From: Tobby: Hablar'
@@ -4682,7 +4682,7 @@ MonoBehaviour:
     orderPrefix: 'Tobby: Hablar_75158_'
   - isPlayer: 0
     lineID: 342
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Tobby
     text: Hola...
     description: 'From: Tobby: Hablar'
@@ -4701,7 +4701,7 @@ MonoBehaviour:
     orderPrefix: 'Tobby: Hablar_75158_'
   - isPlayer: 1
     lineID: 343
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: "\xBFPor qu\xE9 no sales a correr o jugar?"
     description: 'From: Tobby: Hablar'
@@ -4720,7 +4720,7 @@ MonoBehaviour:
     orderPrefix: 'Tobby: Hablar_75158_'
   - isPlayer: 0
     lineID: 344
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Tobby
     text: "Es que Morley no me saca a ning\xFAn lado ni me tira cosas para que corra.
       Yo tambi\xE9n ya he perdido un poco la chispa."
@@ -4741,7 +4741,7 @@ MonoBehaviour:
     orderPrefix: 'Tobby: Hablar_75158_'
   - isPlayer: 1
     lineID: 345
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: "\xBFC\xF3mo est\xE1 Morley?"
     description: 'From: Tobby: Hablar'
@@ -4760,7 +4760,7 @@ MonoBehaviour:
     orderPrefix: 'Tobby: Hablar_75158_'
   - isPlayer: 0
     lineID: 346
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Tobby
     text: "Est\xE1 ah\xED al lado tuyo. Parece que no durmi\xF3 bien anoche. Est\xE1
       de mal humor..."
@@ -4781,7 +4781,7 @@ MonoBehaviour:
     orderPrefix: 'Tobby: Hablar_75158_'
   - isPlayer: 1
     lineID: 347
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: "\xBFCrees que tu amo tiene lo que necesito para que mi nave vuelva a funcionar?"
     description: 'From: Tobby: Hablar'
@@ -4800,7 +4800,7 @@ MonoBehaviour:
     orderPrefix: 'Tobby: Hablar_75158_'
   - isPlayer: 0
     lineID: 348
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Tobby
     text: "Eso depende... particularmente la parte del \u201Camo\u201D..."
     description: 'From: Tobby: Hablar'
@@ -4819,7 +4819,7 @@ MonoBehaviour:
     orderPrefix: 'Tobby: Hablar_75158_'
   - isPlayer: 0
     lineID: 349
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Tobby
     text: "Digamos que llegamos a un punto en la relaci\xF3n en que, si \xE9l no
       me tuviera, no ser\xEDa feliz, y si yo no lo tuviera, no podr\xEDa divertirme."
@@ -4841,7 +4841,7 @@ MonoBehaviour:
     orderPrefix: 'Tobby: Hablar_75158_'
   - isPlayer: 1
     lineID: 350
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: Creo que no contestaste mi pregunta.
     description: 'From: Tobby: Hablar'
@@ -4860,7 +4860,7 @@ MonoBehaviour:
     orderPrefix: 'Tobby: Hablar_75158_'
   - isPlayer: 1
     lineID: 351
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: "\xBFY con esa edad no tienes otros pasatiempos?"
     description: 'From: Tobby: Hablar'
@@ -4879,7 +4879,7 @@ MonoBehaviour:
     orderPrefix: 'Tobby: Hablar_75158_'
   - isPlayer: 0
     lineID: 352
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Tobby
     text: "Mira, lo m\xE1s emocionante que me pas\xF3 en estos \xFAltimos milenios fue contar las pulgas en este bebedero."
     description: 'From: Tobby: Hablar'
@@ -4898,7 +4898,7 @@ MonoBehaviour:
     orderPrefix: 'Tobby: Hablar_75158_'
   - isPlayer: 0
     lineID: 353
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Tobby
     text: "Oh, s\xED lo hice. \xBFLo hice? Siempre sol\xEDa pensar que soy indeciso,
       pero ahora no estoy seguro..."
@@ -4919,7 +4919,7 @@ MonoBehaviour:
     orderPrefix: 'Tobby: Hablar_75158_'
   - isPlayer: 0
     lineID: 354
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Tobby
     text: "...y ahora nada me emociona m\xE1s que intentar superar mi r\xE9cord."
     description: 'From: Tobby: Hablar'
@@ -4938,7 +4938,7 @@ MonoBehaviour:
     orderPrefix: 'Tobby: Hablar_75158_'
   - isPlayer: 1
     lineID: 355
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: "Ese bebedero se ve guay, y sirve para transportar agua. \xBFMe lo das?"
     description: 'From: Tobby: Hablar'
@@ -4957,7 +4957,7 @@ MonoBehaviour:
     orderPrefix: 'Tobby: Hablar_75158_'
   - isPlayer: 0
     lineID: 356
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Tobby
     text: "Este bebedero que tengo es muy preciado. Me lo regal\xF3 Morley cuando nos conocimos..."
     description: 'From: Tobby: Hablar'
@@ -4977,7 +4977,7 @@ MonoBehaviour:
     orderPrefix: 'Tobby: Hablar_75158_'
   - isPlayer: 1
     lineID: 357
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: "\xBFMe lo prestas?"
     description: 'From: Tobby: Hablar'
@@ -4996,7 +4996,7 @@ MonoBehaviour:
     orderPrefix: 'Tobby: Hablar_75158_'
   - isPlayer: 0
     lineID: 358
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Tobby
     text: "Hmm... moverlo de ah\xED arruinar\xEDa la vista."
     description: 'From: Tobby: Hablar'
@@ -5015,7 +5015,7 @@ MonoBehaviour:
     orderPrefix: 'Tobby: Hablar_75158_'
   - isPlayer: 1
     lineID: 359
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: "Debes tener muchos a\xF1os encima para hablar as\xED."
     description: 'From: Tobby: Hablar'
@@ -5034,7 +5034,7 @@ MonoBehaviour:
     orderPrefix: 'Tobby: Hablar_75158_'
   - isPlayer: 0
     lineID: 360
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Tobby
     text: "Te dir\xEDa que s\xED, pero perd\xED el anotador donde llevaba las cuentas."
     description: 'From: Tobby: Hablar'
@@ -5053,7 +5053,7 @@ MonoBehaviour:
     orderPrefix: 'Tobby: Hablar_75158_'
   - isPlayer: 0
     lineID: 361
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Tobby
     text: "Hoy me dedico a vivir el d\xEDa y tratar de que Morley me d\xE9 algo bueno
       para comer."
@@ -5074,7 +5074,7 @@ MonoBehaviour:
     orderPrefix: 'Tobby: Hablar_75158_'
   - isPlayer: 1
     lineID: 362
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: "No haces actividad f\xEDsica, \xBFverdad?"
     description: 'From: Tobby: Hablar'
@@ -5093,7 +5093,7 @@ MonoBehaviour:
     orderPrefix: 'Tobby: Hablar_75158_'
   - isPlayer: 0
     lineID: 363
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Tobby
     text: Morley es un poco vago para jugar conmigo o tirarme cosas...
     description: 'From: Tobby: Hablar'
@@ -5112,7 +5112,7 @@ MonoBehaviour:
     orderPrefix: 'Tobby: Hablar_75158_'
   - isPlayer: 0
     lineID: 364
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Tobby
     text: ...y la gente que viene no suele hablarme mucho o jugar. Ellos se lo pierden...
     description: 'From: Tobby: Hablar'
@@ -5131,7 +5131,7 @@ MonoBehaviour:
     orderPrefix: 'Tobby: Hablar_75158_'
   - isPlayer: 1
     lineID: 365
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: "\xA1Wow! \xBFEso es un..."
     description: 'From: Arcade: Usar/Agarrar'
@@ -5150,7 +5150,7 @@ MonoBehaviour:
     orderPrefix: 'Arcade: Usar/Agarrar_75292_'
   - isPlayer: 1
     lineID: 366
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: "No s\xE9 lo que es eso."
     description: 'From: Arcade: Usar/Agarrar'
@@ -5169,7 +5169,7 @@ MonoBehaviour:
     orderPrefix: 'Arcade: Usar/Agarrar_75292_'
   - isPlayer: 1
     lineID: 367
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: "Ese cohete tiene una extra\xF1a forma... como de tent\xE1culo. Me pregunto
       por qu\xE9..."
@@ -5189,7 +5189,7 @@ MonoBehaviour:
     orderPrefix: 'Cohete: Mirar_75398_'
   - isPlayer: 1
     lineID: 368
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: No habla el bebedero.
     description: 'From: Bebedero: Hablar'
@@ -5208,7 +5208,7 @@ MonoBehaviour:
     orderPrefix: 'Bebedero: Hablar_75426_'
   - isPlayer: 0
     lineID: 369
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Tobby
     text: "No... este bebedero es la cosa m\xE1s emocionante que me ha pasado en los \xFAltimos a\xF1os."
     description: 'From: Bebedero: Usar/Agarrar'
@@ -5227,7 +5227,7 @@ MonoBehaviour:
     orderPrefix: 'Bebedero: Usar/Agarrar_75446_'
   - isPlayer: 1
     lineID: 370
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: "\xBFMe lo prestas un momento?"
     description: 'From: Bebedero: Usar/Agarrar'
@@ -5246,7 +5246,7 @@ MonoBehaviour:
     orderPrefix: 'Bebedero: Usar/Agarrar_75446_'
   - isPlayer: 1
     lineID: 371
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: Creo que no le va a molestar que lo tome un momento.
     description: 'From: Bebedero: Usar/Agarrar'
@@ -5265,7 +5265,7 @@ MonoBehaviour:
     orderPrefix: 'Bebedero: Usar/Agarrar_75446_'
   - isPlayer: 1
     lineID: 372
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: "Tobby, ve por \xE9l."
     description: 'From: Tobby: Disco Limpio'
@@ -5284,7 +5284,7 @@ MonoBehaviour:
     orderPrefix: 'Tobby: Disco Limpio_75452_'
   - isPlayer: 1
     lineID: 373
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: "Eso mantendr\xE1 ocupado a Tobby."
     description: 'From: Tobby: Disco Limpio'
@@ -5303,7 +5303,7 @@ MonoBehaviour:
     orderPrefix: 'Tobby: Disco Limpio_75452_'
   - isPlayer: 1
     lineID: 374
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: No...
     description: 'From: Carta: Hablar'
@@ -5322,7 +5322,7 @@ MonoBehaviour:
     orderPrefix: 'Carta: Hablar_75472_'
   - isPlayer: 1
     lineID: 375
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: Es un chicle. Creo que puedo usarlo para algo...
     description: 'From: Chicle: Mirar'
@@ -5341,7 +5341,7 @@ MonoBehaviour:
     orderPrefix: 'Chicle: Mirar_75482_'
   - isPlayer: 1
     lineID: 376
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: Parece tener un mensaje interesante pero no le veo utilidad.
     description: 'From: Carta: Usar/Agarrar'
@@ -5360,7 +5360,7 @@ MonoBehaviour:
     orderPrefix: 'Carta: Usar/Agarrar_75494_'
   - isPlayer: 1
     lineID: 377
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: "Eso es... \xBF\xE1cido?"
     description: "From: \xC1cido: Mirar"
@@ -5379,7 +5379,7 @@ MonoBehaviour:
     orderPrefix: "\xC1cido: Mirar_75798_"
   - isPlayer: 1
     lineID: 378
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: Sospecho que el chatarrero tiene serios problemas de higiene y sanidad...
     description: "From: \xC1cido: Mirar"
@@ -5398,7 +5398,7 @@ MonoBehaviour:
     orderPrefix: "\xC1cido: Mirar_75798_"
   - isPlayer: 1
     lineID: 379
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: No.
     description: 'From: Chicle: Hablar'
@@ -5417,7 +5417,7 @@ MonoBehaviour:
     orderPrefix: 'Chicle: Hablar_75830_'
   - isPlayer: 1
     lineID: 380
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: 'Dice: "Estimado Dr. Fred."'
     description: 'From: Carta: Mirar'
@@ -5436,7 +5436,7 @@ MonoBehaviour:
     orderPrefix: 'Carta: Mirar_75960_'
   - isPlayer: 1
     lineID: 381
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: "\"Hoagie, Bernard y yo nos perdimos en el espacio-tiempo. El diamante
       que necesit\xE1s lo tienen en..."
@@ -5456,7 +5456,7 @@ MonoBehaviour:
     orderPrefix: 'Carta: Mirar_75960_'
   - isPlayer: 1
     lineID: 382
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: '"...en Salta 239. Preguntar por Tembac".'
     description: 'From: Carta: Mirar'
@@ -5475,7 +5475,7 @@ MonoBehaviour:
     orderPrefix: 'Carta: Mirar_75960_'
   - isPlayer: 1
     lineID: 383
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: "No tengo idea de qu\xE9 quiere decir esto."
     description: 'From: Carta: Mirar'
@@ -5494,7 +5494,7 @@ MonoBehaviour:
     orderPrefix: 'Carta: Mirar_75960_'
   - isPlayer: 1
     lineID: 384
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: "No tengo idea lo que es eso ni si habla, pero al estar al lado del \xE1cido
       tengo miedo de que sea o peligroso o adictivo."
@@ -5515,7 +5515,7 @@ MonoBehaviour:
     orderPrefix: 'Arcade: Hablar_75968_'
   - isPlayer: 1
     lineID: 385
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: "Morley, \xBFtienes algo parecido a esto?"
     description: 'From: Morley: Disco Limpio'
@@ -5534,7 +5534,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Disco Limpio_75976_'
   - isPlayer: 0
     lineID: 386
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Morley
     text: "S\xED, pero gratis no es. Necesito morrones. Por m\xE1s que lo hayas limpiado sigue siendo un disco roto."
     description: 'From: Morley: Disco Limpio'
@@ -5553,7 +5553,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Disco Limpio_75976_'
   - isPlayer: 1
     lineID: 387
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: Pero justamente para cultivar morrones es que necesito el disco.
     description: 'From: Morley: Disco Limpio'
@@ -5572,7 +5572,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Disco Limpio_75976_'
   - isPlayer: 0
     lineID: 388
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Morley
     text: No hacemos fiados. Morrones o nada.
     description: 'From: Morley: Disco Limpio'
@@ -5591,7 +5591,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Disco Limpio_75976_'
   - isPlayer: 1
     lineID: 389
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: "Ahora s\xED que estoy en un loop. Necesito algo que me permita hacer otra
       cosa, pero esa otra cosa requiere la primera..."
@@ -5612,7 +5612,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Disco Limpio_75976_'
   - isPlayer: 1
     lineID: 390
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: Debo tratar de conseguir morrones.
     description: 'From: Morley: Disco Limpio'
@@ -5631,7 +5631,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Disco Limpio_75976_'
   - isPlayer: 1
     lineID: 391
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: "Morley, \xBFtienes algo parecido a esto?"
     description: 'From: Morley: Disco Roto Y Sucio'
@@ -5650,7 +5650,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Disco Roto Y Sucio_75988_'
   - isPlayer: 0
     lineID: 392
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Morley
     text: "S\xED, pero gratis no es. Necesito morrones."
     description: 'From: Morley: Disco Roto Y Sucio'
@@ -5669,7 +5669,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Disco Roto Y Sucio_75988_'
   - isPlayer: 1
     lineID: 393
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: Pero justamente para cultivar morrones es que necesito el disco.
     description: 'From: Morley: Disco Roto Y Sucio'
@@ -5688,7 +5688,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Disco Roto Y Sucio_75988_'
   - isPlayer: 0
     lineID: 394
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Morley
     text: No hacemos fiados. Morrones o nada.
     description: 'From: Morley: Disco Roto Y Sucio'
@@ -5707,7 +5707,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Disco Roto Y Sucio_75988_'
   - isPlayer: 1
     lineID: 395
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: "Ahora s\xED que estoy en un loop. Necesito algo que me permita hacer otra
       cosa, pero esa otra cosa requiere la primera..."
@@ -5728,7 +5728,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Disco Roto Y Sucio_75988_'
   - isPlayer: 1
     lineID: 396
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: Debo tratar de conseguir morrones.
     description: 'From: Morley: Disco Roto Y Sucio'
@@ -5747,7 +5747,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Disco Roto Y Sucio_75988_'
   - isPlayer: 1
     lineID: 397
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: "Es Morley, el vecino gru\xF1\xF3n y un poco maleducado."
     description: 'From: Morley: Mirar'
@@ -5766,7 +5766,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Mirar_76018_'
   - isPlayer: 1
     lineID: 398
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: "En su planeta son muy distintos a nosotros, pero lo queremos igual. \xA1Tiene
       productos \xFAnicos!"
@@ -5787,7 +5787,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Mirar_76018_'
   - isPlayer: 1
     lineID: 399
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: Hmm...
     description: 'From: Cabeza De Mono: Usar/Agarrar'
@@ -5806,7 +5806,7 @@ MonoBehaviour:
     orderPrefix: 'Cabeza De Mono: Usar/Agarrar_76030_'
   - isPlayer: 1
     lineID: 400
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: Se ve bastante guay, pero en la nave entra la cabeza del mono, o entro
       yo.
@@ -5826,7 +5826,7 @@ MonoBehaviour:
     orderPrefix: 'Cabeza De Mono: Usar/Agarrar_76030_'
   - isPlayer: 1
     lineID: 401
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: "Es la segunda cabeza de mono m\xE1s grande que he visto."
     description: 'From: Cabeza De Mono: Mirar'
@@ -5845,7 +5845,7 @@ MonoBehaviour:
     orderPrefix: 'Cabeza De Mono: Mirar_76032_'
   - isPlayer: 1
     lineID: 402
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: "Dicen que lleva al infierno, pero nadie ha tenido una raz\xF3n para hacerlo."
     description: 'From: Cabeza De Mono: Mirar'
@@ -5864,7 +5864,7 @@ MonoBehaviour:
     orderPrefix: 'Cabeza De Mono: Mirar_76032_'
   - isPlayer: 0
     lineID: 403
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Morley
     text: "S\xED, adi\xF3s."
     description: 'From: Morley: Hablar'
@@ -5883,7 +5883,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Hablar_76048_'
   - isPlayer: 0
     lineID: 404
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Morley
     text: "T\xE9cnicamente ese no es mi problema. No hacemos fiados."
     description: 'From: Morley: Hablar'
@@ -5902,7 +5902,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Hablar_76048_'
   - isPlayer: 1
     lineID: 405
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: Bonitas vestimentas.
     description: 'From: Morley: Hablar'
@@ -5921,7 +5921,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Hablar_76048_'
   - isPlayer: 0
     lineID: 406
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Morley
     text: "\xBFTe est\xE1s riendo de m\xED?"
     description: 'From: Morley: Hablar'
@@ -5940,7 +5940,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Hablar_76048_'
   - isPlayer: 1
     lineID: 407
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: "No, no, \xA1en serio!"
     description: 'From: Morley: Hablar'
@@ -5959,7 +5959,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Hablar_76048_'
   - isPlayer: 0
     lineID: 408
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Morley
     text: "Bueno, mejor. Igual no las vendo. Son las \xFAnicas prendas que tengo.
       \xBFQuieres ver detalles de costura y dem\xE1s?"
@@ -5980,7 +5980,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Hablar_76048_'
   - isPlayer: 1
     lineID: 409
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: "No, est\xE1 bien as\xED, gracias."
     description: 'From: Morley: Hablar'
@@ -5999,7 +5999,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Hablar_76048_'
   - isPlayer: 1
     lineID: 410
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: "Buen d\xEDa."
     description: 'From: Morley: Hablar'
@@ -6018,7 +6018,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Hablar_76048_'
   - isPlayer: 0
     lineID: 411
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Morley
     text: "Buen d\xEDa ser\xE1 para ti o el perro."
     description: 'From: Morley: Hablar'
@@ -6037,7 +6037,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Hablar_76048_'
   - isPlayer: 1
     lineID: 412
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: "\xBFNo te dej\xF3 dormir?"
     description: 'From: Morley: Hablar'
@@ -6056,7 +6056,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Hablar_76048_'
   - isPlayer: 0
     lineID: 413
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Tobby
     text: "R\xEDe y el mundo r\xEDe contigo, ronca y dormir\xE1s solo. El que roncaba
       era yo."
@@ -6077,7 +6077,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Hablar_76048_'
   - isPlayer: 0
     lineID: 414
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Morley
     text: "\xBFVes? \xA1Ronca! Y ronca mucho. Ahora estoy de mal humor..."
     description: 'From: Morley: Hablar'
@@ -6096,7 +6096,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Hablar_76048_'
   - isPlayer: 1
     lineID: 415
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: (Como si le costara estarlo...)
     description: 'From: Morley: Hablar'
@@ -6115,7 +6115,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Hablar_76048_'
   - isPlayer: 1
     lineID: 416
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: "Se te ve cansado. \xBFEntre toda la chatarra no tienes unos tapones o
       algo para las orejas?"
@@ -6135,7 +6135,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Hablar_76048_'
   - isPlayer: 0
     lineID: 417
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Morley
     text: "Los cambi\xE9 por esta linda ropa. Ahora tengo ropa para dormir pero no
       puedo dormir."
@@ -6155,7 +6155,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Hablar_76048_'
   - isPlayer: 1
     lineID: 418
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: "Tobby parece aburrido. \xBFNo lo sacas a correr?"
     description: 'From: Morley: Hablar'
@@ -6174,7 +6174,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Hablar_76048_'
   - isPlayer: 0
     lineID: 419
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Morley
     text: "Teniendo en cuenta que estoy durmiendo poco porque el perro no para de
       decirme las m\xE1ximas de la vida..."
@@ -6195,7 +6195,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Hablar_76048_'
   - isPlayer: 0
     lineID: 420
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Morley
     text: "...pocas son las ganas que tengo de salir a correr con \xE9l."
     description: 'From: Morley: Hablar'
@@ -6214,7 +6214,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Hablar_76048_'
   - isPlayer: 1
     lineID: 421
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: "Los perros son criaturas muy bonitas. \xBFC\xF3mo una persona podr\xEDa
       no amarlos? Son los animales m\xE1s fieles, despu\xE9s de todo."
@@ -6235,7 +6235,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Hablar_76048_'
   - isPlayer: 0
     lineID: 422
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Morley
     text: "\xBFVienes a llevarte algo o a darme lecciones de vida?"
     description: 'From: Morley: Hablar'
@@ -6254,7 +6254,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Hablar_76048_'
   - isPlayer: 1
     lineID: 423
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: Hablando de eso...
     description: 'From: Morley: Hablar'
@@ -6273,7 +6273,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Hablar_76048_'
   - isPlayer: 1
     lineID: 424
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: "El disco de mi nave se acaba de romper, y necesito uno de repuesto. \xBFNo
       tendr\xE1 usted alguno de estos?"
@@ -6294,7 +6294,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Hablar_76048_'
   - isPlayer: 1
     lineID: 425
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: "Y si es el caso, \xBFno podr\xEDa usted amablemente prestarme alguno que
       tenga de su humilde hogar?"
@@ -6314,7 +6314,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Hablar_76048_'
   - isPlayer: 0
     lineID: 426
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Morley
     text: "S\xED, tengo de los que me dices, pero ac\xE1 yo no regalo las cosas,
       ni\xF1o. \xBFQu\xE9 tienes para m\xED?"
@@ -6335,7 +6335,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Hablar_76048_'
   - isPlayer: 1
     lineID: 427
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: Bueno, tengo unos cables. Son muy buenos, puedes usarlos para lo que sea.
       Enchufar cosas, dar electricidad, usarlos como soga, para todo...
@@ -6356,7 +6356,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Hablar_76048_'
   - isPlayer: 0
     lineID: 428
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Morley
     text: "Mira, yo solo acepto morrones como medio de pago. Si no tienes eso, anda
       saliendo, porque de ac\xE1 no te llevas nada."
@@ -6377,7 +6377,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Hablar_76048_'
   - isPlayer: 1
     lineID: 429
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: "Pero Morley, yo no s\xE9 c\xF3mo conseguir morrones sin mi nave... necesito
       fertilizante pero mi nave no anda. Con esto la har\xEDa funcionar."
@@ -6398,7 +6398,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Hablar_76048_'
   - isPlayer: 1
     lineID: 430
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: Mejor me voy a seguir con mis cosas.
     description: 'From: Morley: Hablar'
@@ -6417,7 +6417,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Hablar_76048_'
   - isPlayer: 1
     lineID: 431
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: "Adi\xF3s."
     description: 'From: Morley: Hablar'
@@ -6436,7 +6436,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Hablar_76048_'
   - isPlayer: 1
     lineID: 432
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: "Tengo unos cables pelados que son un peligro. \xBFTienes algo?"
     description: 'From: Morley: Hablar'
@@ -6455,7 +6455,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Hablar_76048_'
   - isPlayer: 0
     lineID: 433
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Morley
     text: "No en este momento, pero deber\xEDas ingeni\xE1rtelas para usar algo que
       permita no quedarte pegado ni hacer corto."
@@ -6476,7 +6476,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Hablar_76048_'
   - isPlayer: 1
     lineID: 434
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: "Mejor me voy. Adi\xF3s."
     description: 'From: Morley: Hablar'
@@ -6495,7 +6495,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Hablar_76048_'
   - isPlayer: 0
     lineID: 435
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Morley
     text: "Adi\xF3s."
     description: 'From: Morley: Hablar'
@@ -6514,7 +6514,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Hablar_76048_'
   - isPlayer: 0
     lineID: 436
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Morley
     text: No. Ese perro ronca como una bestia y me pone de mal humor.
     description: 'From: Morley: Hablar'
@@ -6533,7 +6533,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Hablar_76048_'
   - isPlayer: 1
     lineID: 437
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: "\xBFC\xF3mo puedo conseguir morrones sin la nave en condiciones? \xA1Es
       una locura!"
@@ -6553,7 +6553,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Hablar_76048_'
   - isPlayer: 0
     lineID: 438
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Morley
     text: Hm...
     description: 'From: Morley: Hablar'
@@ -6572,7 +6572,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Hablar_76048_'
   - isPlayer: 0
     lineID: 439
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Morley
     text: Hm...
     description: 'From: Morley: Hablar'
@@ -6591,7 +6591,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Hablar_76048_'
   - isPlayer: 0
     lineID: 440
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Morley
     text: "Est\xE1 bien, aqu\xED tienes un disco de repuesto."
     description: 'From: Morley: Hablar'
@@ -6610,7 +6610,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Hablar_76048_'
   - isPlayer: 1
     lineID: 441
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: "\xA1Wow, es dorado!"
     description: 'From: Morley: Hablar'
@@ -6629,7 +6629,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Hablar_76048_'
   - isPlayer: 1
     lineID: 442
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: "Creo que con esto voy a poder tener la nave lista. Ir a buscar fertilizante
       no es necesario, pero al menos me divert\xED en el camino."
@@ -6650,7 +6650,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Hablar_76048_'
   - isPlayer: 0
     lineID: 443
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Morley
     text: "\xBFEl bebedero que le sacaste a mi perro?"
     description: 'From: Morley: Hablar'
@@ -6669,7 +6669,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Hablar_76048_'
   - isPlayer: 1
     lineID: 444
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: "S\xED, eso tambi\xE9n."
     description: 'From: Morley: Hablar'
@@ -6688,7 +6688,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Hablar_76048_'
   - isPlayer: 1
     lineID: 445
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: Morley, tengo lo que necesitabas.
     description: 'From: Morley: Hablar'
@@ -6707,7 +6707,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Hablar_76048_'
   - isPlayer: 1
     lineID: 446
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: "Primero deber\xEDa darle uso a este bebedero antes de devolverlo."
     description: 'From: Morley: Hablar'
@@ -6726,7 +6726,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Hablar_76048_'
   - isPlayer: 0
     lineID: 447
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Morley
     text: Hm...
     description: "From: Morley: Morr\xF3n"
@@ -6745,7 +6745,7 @@ MonoBehaviour:
     orderPrefix: "Morley: Morr\xF3n_76064_"
   - isPlayer: 0
     lineID: 448
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Morley
     text: Hm...
     description: "From: Morley: Morr\xF3n"
@@ -6764,7 +6764,7 @@ MonoBehaviour:
     orderPrefix: "Morley: Morr\xF3n_76064_"
   - isPlayer: 0
     lineID: 449
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Morley
     text: "Est\xE1 bien, aqu\xED tienes un disco de repuesto."
     description: "From: Morley: Morr\xF3n"
@@ -6783,7 +6783,7 @@ MonoBehaviour:
     orderPrefix: "Morley: Morr\xF3n_76064_"
   - isPlayer: 1
     lineID: 450
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: "\xA1Wow, es dorado!"
     description: "From: Morley: Morr\xF3n"
@@ -6802,7 +6802,7 @@ MonoBehaviour:
     orderPrefix: "Morley: Morr\xF3n_76064_"
   - isPlayer: 1
     lineID: 451
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: "Creo que con esto voy a poder tener la nave lista. Ir a buscar fertilizante
       no es necesario, pero al menos me divert\xED en el camino."
@@ -6823,7 +6823,7 @@ MonoBehaviour:
     orderPrefix: "Morley: Morr\xF3n_76064_"
   - isPlayer: 0
     lineID: 452
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Morley
     text: "\xBFEl bebedero que le sacaste a mi perro?"
     description: "From: Morley: Morr\xF3n"
@@ -6842,7 +6842,7 @@ MonoBehaviour:
     orderPrefix: "Morley: Morr\xF3n_76064_"
   - isPlayer: 1
     lineID: 453
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: "S\xED, eso tambi\xE9n."
     description: "From: Morley: Morr\xF3n"
@@ -6861,7 +6861,7 @@ MonoBehaviour:
     orderPrefix: "Morley: Morr\xF3n_76064_"
   - isPlayer: 1
     lineID: 454
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: Morley, tengo lo que necesitabas.
     description: "From: Morley: Morr\xF3n"
@@ -6880,7 +6880,7 @@ MonoBehaviour:
     orderPrefix: "Morley: Morr\xF3n_76064_"
   - isPlayer: 1
     lineID: 455
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: "Primero deber\xEDa darle uso a este bebedero antes de devolverlo."
     description: "From: Morley: Morr\xF3n"
@@ -6899,7 +6899,7 @@ MonoBehaviour:
     orderPrefix: "Morley: Morr\xF3n_76064_"
   - isPlayer: 1
     lineID: 456
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: No parece ser un mono vivo como para hablarle...
     description: 'From: Cabeza De Mono: Hablar'
@@ -6918,7 +6918,7 @@ MonoBehaviour:
     orderPrefix: 'Cabeza De Mono: Hablar_76122_'
   - isPlayer: 1
     lineID: 457
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: No puedo "usar" a Morley. Va en contra de mis principios.
     description: 'From: Morley: Usar/Agarrar'
@@ -6937,7 +6937,7 @@ MonoBehaviour:
     orderPrefix: 'Morley: Usar/Agarrar_76128_'
   - isPlayer: 1
     lineID: 458
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: Oki
     text: "El disco est\xE1 DEMASIADO sucio y pesado como para volar."
     description: 'From: Tobby: Disco Roto Y Sucio'
@@ -6956,7 +6956,7 @@ MonoBehaviour:
     orderPrefix: 'Tobby: Disco Roto Y Sucio_76142_'
   - isPlayer: 0
     lineID: 459
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: 
     text: Exterior De La Nave
     description: 'From: Exterior Hotspot2D'
@@ -6975,7 +6975,7 @@ MonoBehaviour:
     orderPrefix: 
   - isPlayer: 0
     lineID: 460
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: 
     text: Morley
     description: 'From: Morley Sprite'
@@ -6994,7 +6994,7 @@ MonoBehaviour:
     orderPrefix: 
   - isPlayer: 0
     lineID: 461
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: 
     text: Cohete
     description: 'From: Cohete Hotspot 2D'
@@ -7013,7 +7013,7 @@ MonoBehaviour:
     orderPrefix: 
   - isPlayer: 0
     lineID: 462
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: 
     text: Tobby
     description: 'From: Tobby Sprite'
@@ -7032,7 +7032,7 @@ MonoBehaviour:
     orderPrefix: 
   - isPlayer: 0
     lineID: 463
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: 
     text: Cabeza De Mono
     description: 'From: Cabeza De Mono Hotspot 2D'
@@ -7051,7 +7051,7 @@ MonoBehaviour:
     orderPrefix: 
   - isPlayer: 0
     lineID: 464
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: 
     text: Disco de reemplazo.
     description: 'From: Morley Conversation 03'
@@ -7070,7 +7070,7 @@ MonoBehaviour:
     orderPrefix: 
   - isPlayer: 0
     lineID: 465
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: 
     text: Cables pelados.
     description: 'From: Morley Conversation 03'
@@ -7089,7 +7089,7 @@ MonoBehaviour:
     orderPrefix: 
   - isPlayer: 0
     lineID: 466
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: 
     text: Mejor me voy.
     description: 'From: Morley Conversation 03'
@@ -7108,7 +7108,7 @@ MonoBehaviour:
     orderPrefix: 
   - isPlayer: 0
     lineID: 467
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: 
     text: "Volver al men\xFA anterior."
     description: 'From: Morley Conversation 03'
@@ -7127,7 +7127,7 @@ MonoBehaviour:
     orderPrefix: 
   - isPlayer: 0
     lineID: 468
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: 
     text: Chicle
     description: 'From: Chicle Hotspot2D'
@@ -7146,7 +7146,7 @@ MonoBehaviour:
     orderPrefix: 
   - isPlayer: 0
     lineID: 469
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: 
     text: Se te ve cansado.
     description: 'From: Morley Conversation 02'
@@ -7165,7 +7165,7 @@ MonoBehaviour:
     orderPrefix: 
   - isPlayer: 0
     lineID: 470
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: 
     text: Tobby parece aburrido.
     description: 'From: Morley Conversation 02'
@@ -7184,7 +7184,7 @@ MonoBehaviour:
     orderPrefix: 
   - isPlayer: 0
     lineID: 471
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: 
     text: "Problemas con la nave."
     description: 'From: Morley Conversation 02'
@@ -7203,7 +7203,7 @@ MonoBehaviour:
     orderPrefix: 
   - isPlayer: 0
     lineID: 472
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: 
     text: "Adi\xF3s."
     description: 'From: Morley Conversation 02'
@@ -7222,7 +7222,7 @@ MonoBehaviour:
     orderPrefix: 
   - isPlayer: 0
     lineID: 473
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: 
     text: "Volver al men\xFA anterior."
     description: 'From: Morley Conversation 02'
@@ -7241,7 +7241,7 @@ MonoBehaviour:
     orderPrefix: 
   - isPlayer: 0
     lineID: 474
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: 
     text: Carta
     description: 'From: Carta Hotspot2D'
@@ -7260,7 +7260,7 @@ MonoBehaviour:
     orderPrefix: 
   - isPlayer: 0
     lineID: 475
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: 
     text: Bebedero
     description: 'From: Bebedero Hotspot2D'
@@ -7279,7 +7279,7 @@ MonoBehaviour:
     orderPrefix: 
   - isPlayer: 0
     lineID: 476
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: 
     text: Dispositivo De Entretenimiento No Portable (Arcade)
     description: 'From: Arcade Hotspot 2D'
@@ -7298,7 +7298,7 @@ MonoBehaviour:
     orderPrefix: 
   - isPlayer: 0
     lineID: 477
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: 
     text: "\xC1cido"
     description: "From: \xC1cido Hotspot 2D"
@@ -7317,7 +7317,7 @@ MonoBehaviour:
     orderPrefix: 
   - isPlayer: 0
     lineID: 478
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: 
     text: "Hola."
     description: 'From: Tobby Conversation 01'
@@ -7336,7 +7336,7 @@ MonoBehaviour:
     orderPrefix: 
   - isPlayer: 0
     lineID: 479
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: 
     text: "\xBFAburrido?"
     description: 'From: Tobby Conversation 01'
@@ -7355,7 +7355,7 @@ MonoBehaviour:
     orderPrefix: 
   - isPlayer: 0
     lineID: 480
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: 
     text: "Morley."
     description: 'From: Tobby Conversation 01'
@@ -7374,7 +7374,7 @@ MonoBehaviour:
     orderPrefix: 
   - isPlayer: 0
     lineID: 481
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: 
     text: "Bebedero."
     description: 'From: Tobby Conversation 01'
@@ -7393,7 +7393,7 @@ MonoBehaviour:
     orderPrefix: 
   - isPlayer: 0
     lineID: 482
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: 
     text: "Adi\xF3s."
     description: 'From: Tobby Conversation 01'
@@ -7412,7 +7412,7 @@ MonoBehaviour:
     orderPrefix: 
   - isPlayer: 0
     lineID: 483
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: 
     text: Acerca de los repuestos...
     description: 'From: Tobby Conversation 02'
@@ -7431,7 +7431,7 @@ MonoBehaviour:
     orderPrefix: 
   - isPlayer: 0
     lineID: 484
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: 
     text: "Tu edad."
     description: 'From: Tobby Conversation 02'
@@ -7450,7 +7450,7 @@ MonoBehaviour:
     orderPrefix: 
   - isPlayer: 0
     lineID: 485
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: 
     text: "Volver al men\xFA anterior."
     description: 'From: Tobby Conversation 02'
@@ -7469,7 +7469,7 @@ MonoBehaviour:
     orderPrefix: 
   - isPlayer: 0
     lineID: 486
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: 
     text: "Buen d\xEDa."
     description: 'From: Morley Conversation 01'
@@ -7488,7 +7488,7 @@ MonoBehaviour:
     orderPrefix: 
   - isPlayer: 0
     lineID: 487
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: 
     text: "Bonitas vestimentas."
     description: 'From: Morley Conversation 01'
@@ -7507,7 +7507,7 @@ MonoBehaviour:
     orderPrefix: 
   - isPlayer: 0
     lineID: 488
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: 
     text: "\xBFMorrones?"
     description: 'From: Morley Conversation 01'
@@ -7526,7 +7526,7 @@ MonoBehaviour:
     orderPrefix: 
   - isPlayer: 0
     lineID: 489
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: 
     text: "Problemas con la nave."
     description: 'From: Morley Conversation 01'
@@ -7545,7 +7545,7 @@ MonoBehaviour:
     orderPrefix: 
   - isPlayer: 0
     lineID: 490
-    scene: "Chatarrer\xEDa"
+    scene: "06 - Chatarrer\xEDa"
     owner: 
     text: "Adi\xF3s."
     description: 'From: Morley Conversation 01'
@@ -9988,7 +9988,7 @@ MonoBehaviour:
     orderPrefix: Talkto_Unhandled_Interaction_19142_
   - isPlayer: 0
     lineID: 585
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: 
     text: Caramelo Mentol
     description: 'From: Tik Tak Hotspot2D'
@@ -10007,7 +10007,7 @@ MonoBehaviour:
     orderPrefix: 
   - isPlayer: 1
     lineID: 586
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "No hace falta, ya los tengo."
     description: "From: Cables: Cables"
@@ -10026,7 +10026,7 @@ MonoBehaviour:
     orderPrefix: "Cables: Cables_586_"
   - isPlayer: 1
     lineID: 587
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "Estos cables no sirven para los cables pelados. Necesito algo que los a\xEDsle."
     description: "From: Cap\xF3 Abierto: Cables"
@@ -10045,7 +10045,7 @@ MonoBehaviour:
     orderPrefix: "Cap\xF3 Abierto: Cables_587_"
   - isPlayer: 1
     lineID: 588
-    scene: Interior De La Nave
+    scene: 04 - Interior De La Nave
     owner: Oki
     text: "No tiene sentido atar un caramelo con cables."
     description: "From: Tik Tak: Cables"

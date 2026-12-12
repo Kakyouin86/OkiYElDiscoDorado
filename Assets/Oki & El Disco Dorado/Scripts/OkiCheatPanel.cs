@@ -1,13 +1,13 @@
 /*
  *  OkiCheatPanel.cs  (runtime, Rev-2026-12-02 #OKI-CHEATS1, Docs/Revision-Oki-Audit-2026-12-01.md section 16)
  *
- *  Leo, 2026-12-02: "Me gustaria agregar los cheats con f10 como Noir! para acelerar el asunto, incluido acelerar el
- *  gameplay, walk. Igualito bah, con lo que se pueda poner." Same panel and look as the other games' F10 panels: top-left,
+ *  Leo, 2026-12-02: F10 cheats to speed testing up, game speed and walk included, "con lo que se pueda poner."
+ *  Same panel and look as the other games' F10 panels: top-left,
  *  solid dark background, bold centered yellow titles, buttons share the row, ON switches green with white bold text, no
  *  scroll bar, the scene list in its own box to the right. What Oki can use: Give all items, game Speed, Walk speed,
  *  Auto-skip cutscenes, Hide UI, Go to scene.
  *
- *  F10 opens / closes it in every build, release too (a demo build). CheatPanelEnabled below = false turns it off for a
+ *  F10 opens / closes it in every build, release too (a demo build). OkiSettings > Cheat Panel = Off turns it off for a
  *  build without cheats. Nothing to place in a scene: it spawns itself once (DontDestroyOnLoad) after the first scene loads.
  *
  *  While it is open:
@@ -16,6 +16,9 @@
  *      only if it is still off, when the panel closes.
  *    - The mouse pointer is forced visible after AC's own Update (AC may hide the hardware cursor).
  *  AC keeps its system flags in the save data: Hide UI is lifted while a save is written.
+ *
+ *  (2026-12-12 #OKI-SETTINGS3) Every button except Go to scene is also in Tools ▸ Oki Y El Disco Dorado Settings
+ *  ("QA cheats (Play only)"): both call the shared Do / PickSpeed / PickWalk below DrawWindow.
  */
 
 using System.Collections.Generic;
@@ -26,8 +29,6 @@ using UnityEngine.EventSystems;
 
 public class OkiCheatPanel : MonoBehaviour
 {
-    /// <summary>False = no F10 panel in this build (nothing opens, every cheat back to normal).</summary>
-    public const bool CheatPanelEnabled = true;
 
     private const float VirtualHeight = 720f;     // laid out for 720p, scaled to the screen
     private const float WindowWidth = 380f;
@@ -72,7 +73,16 @@ public class OkiCheatPanel : MonoBehaviour
 
     public static bool IsOpen { get { return open; } }
 
-    public static bool Allowed { get { return CheatPanelEnabled; } }
+    /// <summary>(2026-12-12 #CHEAT-KEY1) The key that opens / closes the panel (OkiSettings > Cheat Panel Key, F1 by default).</summary>
+    public static KeyCode CheatKey { get { return OkiSettings.CheatPanelKey; } }
+
+    /// <summary>The key's name for the panel's texts ("F1").</summary>
+    public static string CheatKeyName { get { return CheatKey.ToString(); } }
+
+    /// <summary>The cheat key went down this frame: never a game press (opening skip, scene skip).</summary>
+    public static bool CheatKeyDownThisFrame { get { return Input.GetKeyDown(CheatKey); } }
+
+    public static bool Allowed { get { return OkiSettings.CheatPanelOn; } }   // (#OKI-SETTINGS2) Cheat Panel in OkiSettings
 
     private static FieldInfo Flag(string name)
     {
@@ -101,7 +111,7 @@ public class OkiCheatPanel : MonoBehaviour
     {
         if (instance != null || !Allowed)
             return;
-        GameObject go = new GameObject("Oki Cheat Panel (F10)");
+        GameObject go = new GameObject("Oki Cheat Panel");
         DontDestroyOnLoad(go);
         instance = go.AddComponent<OkiCheatPanel>();
         // AC writes its Menu / Cursor system flags into every save: Hide UI is lifted while a save is written.
@@ -145,7 +155,7 @@ public class OkiCheatPanel : MonoBehaviour
         KeepWalk();
         AutoSkip();
 
-        if (Input.GetKeyDown(KeyCode.F10))
+        if (Input.GetKeyDown(CheatKey))   // (#CHEAT-KEY1) Cheat Panel Key in OkiSettings (F1 by default)
             SetOpen(!open);
 
         if (open)
@@ -184,9 +194,10 @@ public class OkiCheatPanel : MonoBehaviour
         if (value)
         {
             status = "";
+            _statusTemplate = ""; // (#CHEAT-LANG1)
             MuteInputModules();
             MuteAc();
-            Log("Panel open (F10).");
+            Log("Panel open (" + CheatKeyName + ").");
         }
         else
         {
@@ -274,10 +285,42 @@ public class OkiCheatPanel : MonoBehaviour
         return windowStyle;
     }
 
+    // (Rev-2026-12-11 #CHEAT-CLOSE1) Leo: "aparte de F10, que sea también Esc o click afuera". The boxes drawn in the
+    // last Repaint (the panel, the scene list...), in the panel area's coordinates: a mouse press outside all of them,
+    // or Esc, closes the panel. The game read that same press earlier this frame, while the panel was still open, so
+    // it ignores it like every press made while the panel is open (IsOpen is checked where the game reads Esc/clicks).
+    readonly List<Rect> _panelRects = new List<Rect>();
+
+    string CloseRequest()
+    {
+        Event e = Event.current;
+        if (e.type == EventType.KeyDown && e.keyCode == KeyCode.Escape)
+        {
+            e.Use();
+            return "Esc";
+        }
+        if (e.type == EventType.MouseDown && _panelRects.Count > 0)
+        {
+            for (int i = 0; i < _panelRects.Count; i++)
+                if (_panelRects[i].Contains(e.mousePosition))
+                    return null;
+            e.Use();
+            return "a click outside the panel";
+        }
+        return null;
+    }
+
+    void CloseFromOutside(string how)
+    {
+        SetOpen(false);
+        Debug.Log("[Cheats] Panel closed with " + how + ".");
+    }
+
     private void OnGUI()
     {
         if (!open)
             return;
+        s_lang = AC.Options.GetLanguage(); // (#CHEAT-LANG1) read every pass: a language change shows on the next frame
 
         float scale = Mathf.Max(0.5f, Screen.height / VirtualHeight);   // always the same size on screen
         Matrix4x4 prev = GUI.matrix;
@@ -289,6 +332,8 @@ public class OkiCheatPanel : MonoBehaviour
         GUI.color = Color.white;
         GUI.contentColor = Color.white;
         GUI.backgroundColor = Color.white;
+        if (Event.current.type == EventType.Repaint)
+            _panelRects.Clear(); // (#CHEAT-CLOSE1) DrawPanelBox fills it again
 
         // The scene list opens and closes between frames, never inside one window's events.
         if (toggleScenes && Event.current.type == EventType.Layout)
@@ -301,18 +346,22 @@ public class OkiCheatPanel : MonoBehaviour
         // OnGUI, so a fade drawn with OnGUI would cover the panel. Dark box, title, no scroll bar, as tall as the content.
         GUILayout.BeginArea(new Rect(window.x, window.y, WindowWidth * 2f + 8f, VirtualHeight - window.y));
         GUILayout.BeginHorizontal();
-        DrawPanelBox("CHEATS  (F10 closes)", DrawWindow);
+        DrawPanelBox(string.Format(T("CHEATS  ({0} / Esc / click outside)"), CheatKeyName), DrawWindow);
         if (showScenes)
         {
             GUILayout.Space(8f);
-            DrawPanelBox("GO TO SCENE", DrawScenesWindow);
+            DrawPanelBox(T("GO TO SCENE"), DrawScenesWindow);
         }
         GUILayout.EndHorizontal();
+        string closeBy = CloseRequest(); // (#CHEAT-CLOSE1) after the boxes: their buttons take their own clicks first
         GUILayout.EndArea();
+        DrawHintBox(scale); // (#CHEAT-HINT1) the hovered button's explanation, by the mouse
         GUI.matrix = prev;
         GUI.color = prevColor;
         GUI.contentColor = prevContent;
         GUI.backgroundColor = prevBackground;
+        if (closeBy != null)
+            CloseFromOutside(closeBy);
     }
 
     // One panel box: the window look (dark background, no frame) with its title on top.
@@ -342,6 +391,8 @@ public class OkiCheatPanel : MonoBehaviour
         firstHeader = true;   // no extra space between the title and the first section
         body();
         GUILayout.EndVertical();
+        if (Event.current.type == EventType.Repaint)
+            _panelRects.Add(GUILayoutUtility.GetLastRect()); // (#CHEAT-CLOSE1) the box, for "click outside"
         GUILayout.FlexibleSpace();
         GUILayout.EndVertical();
     }
@@ -351,60 +402,59 @@ public class OkiCheatPanel : MonoBehaviour
         float inner = WindowWidth - WindowStyle().padding.horizontal - 8f;
         GUILayout.BeginVertical(GUILayout.Width(inner));
 
+        // (2026-12-12 #OKI-SETTINGS3) Every button below calls the shared Do / PickSpeed / PickWalk (end of this file),
+        // the same calls as the "QA cheats" rows of Tools ▸ Oki Y El Disco Dorado Settings. Labels come from Label().
         Header("QA");
-        if (Button("Give all items"))
-            Say(GiveAllItems());
+        _nextTip = Explain(Cheat.GiveAllItems); // (#CHEAT-HINT1)
+        if (Button(T(Label(Cheat.GiveAllItems)))) // (#CHEAT-LANG1) Label() stays English for the Settings Inspector
+            Do(Cheat.GiveAllItems);
 
         Header("Speed");
         GUILayout.BeginHorizontal();
         _narrowButtons = true;   // eight buttons: 2 px side padding keeps "x0.25" on one line
+        Color prevBg = GUI.backgroundColor;
+        _rowTip = SpeedTip; // (#CHEAT-HINT1)
         for (int i = 0; i < Speeds.Length; i++)
         {
             float s = Speeds[i];
-            string label = "x" + s.ToString("0.##", CultureInfo.InvariantCulture);
-            if (Button(label, Mathf.Approximately(speed, s)))
-            {
-                SetSpeed(s);
-                Say("Game speed " + label + ".");
-            }
+            GUI.backgroundColor = Mathf.Approximately(speed, s) ? Selected : prevBg;   // (2026-12-12 #CHEAT-LOOK2) as in the other games
+            if (Button(SpeedLabel(s), Mathf.Approximately(speed, s)))
+                PickSpeed(s);
         }
+        GUI.backgroundColor = prevBg;
         _narrowButtons = false;
+        _rowTip = null;
         GUILayout.EndHorizontal();
 
         Header("Walk");
         GUILayout.BeginHorizontal();
+        _rowTip = WalkTip; // (#CHEAT-HINT1)
         for (int i = 0; i < WalkSpeeds.Length; i++)
         {
             float w = WalkSpeeds[i];
-            string label = "x" + w.ToString("0.##", CultureInfo.InvariantCulture);
-            if (Button(label, Mathf.Approximately(walkFactor, w)))
-            {
-                SetWalk(w);
-                Say("Walk speed " + label + (w == 1f ? " (normal)." : " (Oki's walk and run; x1 = normal)."));
-            }
+            if (Button(SpeedLabel(w), Mathf.Approximately(walkFactor, w)))
+                PickWalk(w);
         }
+        _rowTip = null;
         GUILayout.EndHorizontal();
 
         Header("Cutscenes / Screen");
         GUILayout.BeginHorizontal();
-        if (Button(autoSkip ? "Auto-skip cutscenes: ON" : "Auto-skip cutscenes: off", autoSkip))
-        {
-            autoSkip = !autoSkip;
-            Say(autoSkip
-                ? "Auto-skip ON: skippable cutscenes are skipped at once (choices and dialogues stay). This Play only."
-                : "Auto-skip cutscenes off.");
-        }
-        if (Button(hideUi ? "UI: HIDDEN" : "UI: shown", hideUi))
-        {
-            SetHideUi(!hideUi);
-            Say(hideUi
-                ? "UI hidden. Close the panel with F10 for a clean shot. Do not save meanwhile."
-                : "UI back.");
-        }
+        _nextTip = Explain(Cheat.AutoSkipCutscenes); // (#CHEAT-HINT1)
+        if (Button(T(Label(Cheat.AutoSkipCutscenes)), IsOn(Cheat.AutoSkipCutscenes)))
+            Do(Cheat.AutoSkipCutscenes);
+        Color prevUiBg = GUI.backgroundColor;
+        bool uiHidden = IsOn(Cheat.HideUi);
+        GUI.backgroundColor = uiHidden ? Selected : prevUiBg;   // (2026-12-12 #CHEAT-LOOK2) as in the other games
+        _nextTip = Explain(Cheat.HideUi); // (#CHEAT-HINT1)
+        if (Button(T(Label(Cheat.HideUi)), uiHidden))
+            Do(Cheat.HideUi);
+        GUI.backgroundColor = prevUiBg;
         GUILayout.EndHorizontal();
 
         Header("Go to scene");
-        if (Button(showScenes ? "Hide the list" : "Show the list  (opens on the right)"))
+        _nextTip = ListTip; // (#CHEAT-HINT1)
+        if (Button(T(showScenes ? "Hide the list" : "Show the list  (opens on the right)")))
             toggleScenes = true;
 
         // Zero height while there is no message (same control count either way).
@@ -414,9 +464,117 @@ public class OkiCheatPanel : MonoBehaviour
             GUILayout.Label(GUIContent.none, EmptyStatusStyle(), GUILayout.Height(0f));
         else
             // Wrapped and as wide as the panel: a long message must not widen the panel after a click.
-            GUILayout.Label(status, StatusStyle(), GUILayout.Width(inner));
+            GUILayout.Label(StatusText(), StatusStyle(), GUILayout.Width(inner)); // (#CHEAT-LANG1) in the game's language
 
         GUILayout.EndVertical();
+    }
+
+    // ── shared with Tools ▸ Oki Y El Disco Dorado Settings (2026-12-12 #OKI-SETTINGS3) ─────────────────────────────
+    // Leo: "Todo CONCENTRADO en Settings, que es lo de F10". The OkiSettings Inspector (OkiSettingsEditor) draws every
+    // button of this panel except Go to scene, as its "QA cheats (Play only)" rows. The F10 buttons and those rows both
+    // call these, so a cheat does, says and logs exactly the same from either place, and the two can never drift.
+
+    public enum Cheat
+    {
+        GiveAllItems,                   // QA
+        AutoSkipCutscenes, HideUi,      // Cutscenes / Screen
+    }
+
+    /// <summary>The panel exists (Play) and Cheat Panel is On in OkiSettings: the cheats can run.</summary>
+    public static bool Ready { get { return instance != null && Allowed; } }
+
+    /// <summary>The last cheat message (the panel's status line).</summary>
+    public static string LastStatus { get { return instance != null ? instance.status : ""; } }
+
+    public static float CurrentSpeed { get { return speed; } }
+
+    public static float[] SpeedChoices { get { return (float[])Speeds.Clone(); } }
+
+    public static float CurrentWalk { get { return walkFactor; } }
+
+    public static float[] WalkChoices { get { return (float[])WalkSpeeds.Clone(); } }
+
+    /// <summary>"x0.25", "x1", "x1.5": the label of a Speed or Walk button.</summary>
+    public static string SpeedLabel(float value)
+    {
+        return "x" + value.ToString("0.##", CultureInfo.InvariantCulture);
+    }
+
+    /// <summary>The button text, as the panel shows it now (a switch says its state).</summary>
+    public static string Label(Cheat cheat)
+    {
+        switch (cheat)
+        {
+            case Cheat.GiveAllItems: return "Give all items";
+            case Cheat.AutoSkipCutscenes: return IsOn(cheat) ? "Auto-skip cutscenes: ON" : "Auto-skip cutscenes: off";
+            case Cheat.HideUi: return IsOn(cheat) ? "UI: HIDDEN" : "UI: shown";
+            default: return cheat.ToString();
+        }
+    }
+
+    public static bool IsOn(Cheat cheat)
+    {
+        if (instance == null)
+            return false;
+        switch (cheat)
+        {
+            case Cheat.AutoSkipCutscenes: return autoSkip;
+            case Cheat.HideUi: return hideUi;
+            default: return false;
+        }
+    }
+
+    public static bool CanDo(Cheat cheat)
+    {
+        return Ready;
+    }
+
+    public static void Do(Cheat cheat)
+    {
+        OkiCheatPanel p = instance;
+        if (p == null || !CanDo(cheat))
+            return;
+        switch (cheat)
+        {
+            case Cheat.GiveAllItems:
+                int added = GiveAllItems(); // (#CHEAT-LANG1) a count now, the message is said here (same texts)
+                if (added < 0) p.Say("No AC inventory here.");
+                else if (added > 0) p.Say("Gave {0} item(s).", added);
+                else p.Say("Oki already carries every item.");
+                break;
+            case Cheat.AutoSkipCutscenes:
+                autoSkip = !autoSkip;
+                p.Say(autoSkip
+                    ? "Auto-skip ON: skippable cutscenes are skipped at once (choices and dialogues stay). This Play only."
+                    : "Auto-skip cutscenes off.");
+                break;
+            case Cheat.HideUi:
+                p.SetHideUi(!hideUi);
+                p.Say(hideUi
+                    ? "UI hidden. Close the panel with {0} for a clean shot. Do not save meanwhile."
+                    : "UI back.", CheatKeyName);
+                break;
+        }
+    }
+
+    /// <summary>Speed row: game speed (Time.timeScale through AC).</summary>
+    public static void PickSpeed(float value)
+    {
+        OkiCheatPanel p = instance;
+        if (p == null || !Ready)
+            return;
+        SetSpeed(value);
+        p.Say("Game speed {0}.", SpeedLabel(value));
+    }
+
+    /// <summary>Walk row: Oki's walk and run speed only.</summary>
+    public static void PickWalk(float value)
+    {
+        OkiCheatPanel p = instance;
+        if (p == null || !Ready)
+            return;
+        SetWalk(value);
+        p.Say(value == 1f ? "Walk speed {0} (normal)." : "Walk speed {0} (Oki's walk and run; x1 = normal).", SpeedLabel(value));
     }
 
     private void DrawScenesWindow()
@@ -424,6 +582,7 @@ public class OkiCheatPanel : MonoBehaviour
         float inner = WindowWidth - WindowStyle().padding.horizontal - 8f;
         GUILayout.BeginVertical(GUILayout.Width(inner));
         string[] names = SceneNames();
+        _rowTip = SceneTip; // (#CHEAT-HINT1)
         for (int i = 0; i < names.Length; i += 2)
         {
             GUILayout.BeginHorizontal();
@@ -434,7 +593,76 @@ public class OkiCheatPanel : MonoBehaviour
             }
             GUILayout.EndHorizontal();
         }
+        _rowTip = null;
         GUILayout.EndVertical();
+    }
+
+    // ── (2026-12-12 #CHEAT-HINT1) What a button does, in a small box next to the mouse ────────────────────────────
+    // Leo, 2026-12-12: "Al hacer hover sobre el PANEL deberia aparecer algo de eso? o no?" ... "Sí, en los 6".
+    // Every button carries its explanation as a GUIContent tooltip. After the panel's boxes, OnGUI reads the hovered one
+    // (GUI.tooltip, Repaint only) and draws it in a box by the mouse, outside the layout: the panel itself keeps its size
+    // and nothing moves. What each button does is unchanged.
+    [System.NonSerialized] string _nextTip;   // the next Button's explanation (that Button takes it)
+    [System.NonSerialized] string _rowTip;    // every Button of a row (speeds, the scene list) until cleared
+    [System.NonSerialized] GUIStyle _hintStyle;
+    [System.NonSerialized] Texture2D _hintBackground;
+
+    string TakeTip()
+    {
+        string t = _nextTip ?? _rowTip ?? "";
+        _nextTip = null;
+        return T(t); // (#CHEAT-LANG1) the hover hint in the game's language
+    }
+
+    void DrawHintBox(float scale)
+    {
+        if (Event.current.type != EventType.Repaint)
+            return;
+        string tip = GUI.tooltip;
+        if (string.IsNullOrEmpty(tip))
+            return;
+        if (_hintStyle == null)
+        {
+            _hintBackground = new Texture2D(1, 1) { hideFlags = HideFlags.HideAndDontSave };
+            _hintBackground.SetPixel(0, 0, new Color(0.17f, 0.18f, 0.23f, 0.97f));
+            _hintBackground.Apply();
+            _hintStyle = new GUIStyle(GUI.skin.label)
+            {
+                wordWrap = true,
+                fontSize = 12,
+                alignment = TextAnchor.UpperLeft,
+                padding = new RectOffset(8, 8, 6, 6),
+                margin = new RectOffset(0, 0, 0, 0),
+            };
+            _hintStyle.normal.background = _hintBackground;
+            _hintStyle.normal.textColor = new Color(1f, 0.93f, 0.62f); // soft yellow, like the section headers
+        }
+        const float width = 260f;
+        float height = _hintStyle.CalcHeight(new GUIContent(tip), width);
+        float screenW = Screen.width / scale, screenH = Screen.height / scale;
+        Vector2 mouse = Event.current.mousePosition;
+        float x = Mathf.Clamp(mouse.x + 16f, 4f, Mathf.Max(4f, screenW - width - 4f));
+        float y = mouse.y + 20f;
+        if (y + height > screenH - 4f)
+            y = Mathf.Max(4f, mouse.y - height - 8f);
+        GUI.Label(new Rect(x, y, width, height), tip, _hintStyle);
+    }
+
+    private const string SpeedTip = "Game speed: x1 = normal, lower = slow motion, higher = fast forward.";
+    private const string WalkTip = "Oki's walking and running speed only (the game speed above is apart).";
+    private const string ListTip = "Opens or closes the list of scenes on the right; a click on a scene loads it.";
+    private const string SceneTip = "Loads this scene now.";
+
+    /// <summary>(#CHEAT-HINT1) What a cheat does, in one or two short lines (the panel's hover box).</summary>
+    public static string Explain(Cheat cheat)
+    {
+        switch (cheat)
+        {
+            case Cheat.GiveAllItems: return "Gives Oki one of every item he does not carry yet.";
+            case Cheat.AutoSkipCutscenes: return "ON: skippable cutscenes are skipped at once (dialogues and choices stay). This Play only.";
+            case Cheat.HideUi: return "Hides the game's UI for clean shots. Do not save while it is hidden. Click again to show it.";
+        }
+        return "";
     }
 
     [System.NonSerialized] GUIStyle _statusStyle;
@@ -464,6 +692,8 @@ public class OkiCheatPanel : MonoBehaviour
     [System.NonSerialized] GUIStyle _onStyle;
     [System.NonSerialized] readonly List<Texture2D> _onTextures = new List<Texture2D>();
     static readonly Color OnGreen = new Color(0.22f, 0.72f, 0.32f, 1f);
+    // (2026-12-12 #CHEAT-LOOK2) The tint of the chosen speed and of "UI: HIDDEN": the same teal as the other games' panels.
+    static readonly Color Selected = new Color(0.3f, 0.75f, 0.8f);
 
     // Every button has min 0 and the same max, so GUILayout splits a row into equal parts whatever the text says.
     private const float EqualSplit = 10000f;
@@ -490,7 +720,7 @@ public class OkiCheatPanel : MonoBehaviour
         }
         Color was = GUI.backgroundColor;
         GUI.backgroundColor = Color.white;   // a tint would darken the green
-        bool clicked = GUILayout.Button(label, Narrowed(_onStyle), GUILayout.MinWidth(0f), GUILayout.MaxWidth(EqualSplit));
+        bool clicked = GUILayout.Button(new GUIContent(label, TakeTip()), Narrowed(_onStyle), GUILayout.MinWidth(0f), GUILayout.MaxWidth(EqualSplit));
         GUI.backgroundColor = was;
         return clicked;
     }
@@ -567,7 +797,7 @@ public class OkiCheatPanel : MonoBehaviour
             FitButton(buttonStyle);
         }
         // Min 0 / max EqualSplit: the buttons of a row get equal parts; a long label wraps onto a second line.
-        return GUILayout.Button(label, Narrowed(buttonStyle), GUILayout.MinWidth(0f), GUILayout.MaxWidth(EqualSplit));
+        return GUILayout.Button(new GUIContent(label, TakeTip()), Narrowed(buttonStyle), GUILayout.MinWidth(0f), GUILayout.MaxWidth(EqualSplit));
     }
 
     // A label that does not fit goes on two lines instead of being cut; a one-line button is ButtonHeight tall.
@@ -591,14 +821,93 @@ public class OkiCheatPanel : MonoBehaviour
         }
         if (!firstHeader) GUILayout.Space(8);
         firstHeader = false;
-        GUILayout.Label(label.ToUpperInvariant(), headerStyle);
+        GUILayout.Label(T(label).ToUpperInvariant(), headerStyle); // (#CHEAT-LANG1)
     }
 
-    private void Say(string message)
+    /// <summary>The status line. (#CHEAT-LANG1) <paramref name="template"/> is the English text with {0}...; the log and
+    /// LastStatus (the Settings Inspector) keep the English, the panel shows it in the game's language (StatusText).</summary>
+    private void Say(string template, params object[] args)
     {
-        status = message;
-        Log(message);
+        _statusTemplate = template;
+        _statusArgs = args;
+        status = args.Length > 0 ? string.Format(template, args) : template;
+        Log(status);
     }
+
+    [System.NonSerialized] string _statusTemplate = "";
+    [System.NonSerialized] object[] _statusArgs = new object[0];
+
+    string StatusText()
+    {
+        if (string.IsNullOrEmpty(_statusTemplate))
+            return status;
+        return _statusArgs != null && _statusArgs.Length > 0 ? string.Format(T(_statusTemplate), _statusArgs) : T(_statusTemplate);
+    }
+
+    // ── (2026-12-12 #CHEAT-LANG1) The panel in the game's language, live ─────────────────────────────────────────
+    // Leo, 2026-12-12: "PODREMOS poner las traducciones en los cheats? ... EN tiempo real, si cambio el idioma, cambia
+    // todo", then "hace todo". OnGUI reads AC's text language (Options ▸ Language) every pass, so a change shows on the
+    // next frame. Every text the panel shows goes through T() at the draw site; Label(), Explain(), LastStatus and the
+    // log stay English (the Settings Inspector and the Console). Scene names, key names and speeds are not translated.
+    // Table: English text -> one entry per AC language, in the Speech Manager's order: [0] Español (the original
+    // language), [1] English. A missing or empty entry shows the English.
+    static int s_lang;
+
+    static string T(string english)
+    {
+        if (string.IsNullOrEmpty(english))
+            return english;
+        string[] t;
+        if (s_lang >= 0 && Translations.TryGetValue(english, out t) && s_lang < t.Length && !string.IsNullOrEmpty(t[s_lang]))
+            return t[s_lang];
+        return english;
+    }
+
+    static readonly Dictionary<string, string[]> Translations = new Dictionary<string, string[]>
+    {
+        // Titles and section headers (headers are drawn in capitals)
+        { "CHEATS  ({0} / Esc / click outside)", new[] { "TRUCOS  ({0} / Esc / clic afuera)" } },
+        { "GO TO SCENE", new[] { "IR A ESCENA" } },
+        { "QA", new[] { "QA" } },
+        { "Speed", new[] { "Velocidad" } },
+        { "Walk", new[] { "Caminar" } },
+        { "Cutscenes / Screen", new[] { "Cinemáticas / Pantalla" } },
+        { "Go to scene", new[] { "Ir a escena" } },
+        // Buttons
+        { "Give all items", new[] { "Dar todos los objetos" } },
+        { "Auto-skip cutscenes: ON", new[] { "Saltar cinemáticas: SÍ" } },
+        { "Auto-skip cutscenes: off", new[] { "Saltar cinemáticas: no" } },
+        { "UI: HIDDEN", new[] { "Interfaz: OCULTA" } },
+        { "UI: shown", new[] { "Interfaz: visible" } },
+        { "Hide the list", new[] { "Ocultar la lista" } },
+        { "Show the list  (opens on the right)", new[] { "Mostrar la lista  (se abre a la derecha)" } },
+        // Hover hints
+        { SpeedTip, new[] { "Velocidad del juego: x1 = normal, menos = cámara lenta, más = rápido." } },
+        { WalkTip, new[] { "Solo la velocidad al caminar y correr de Oki (la del juego, arriba, es aparte)." } },
+        { ListTip, new[] { "Abre o cierra la lista de escenas a la derecha; un clic en una escena la carga." } },
+        { SceneTip, new[] { "Carga esta escena ahora." } },
+        { "Gives Oki one of every item he does not carry yet.", new[] { "Le da a Oki uno de cada objeto que todavía no tiene." } },
+        { "ON: skippable cutscenes are skipped at once (dialogues and choices stay). This Play only.",
+            new[] { "SÍ: las cinemáticas que se pueden saltar se saltan al instante (diálogos y elecciones quedan). Solo en este Play." } },
+        { "Hides the game's UI for clean shots. Do not save while it is hidden. Click again to show it.",
+            new[] { "Oculta la interfaz del juego para capturas limpias. No guardar mientras está oculta. Otro clic la muestra." } },
+        // Status line
+        { "No AC inventory here.", new[] { "No hay inventario de AC aquí." } },
+        { "Gave {0} item(s).", new[] { "Se dieron {0} objeto(s)." } },
+        { "Oki already carries every item.", new[] { "Oki ya tiene todos los objetos." } },
+        { "Auto-skip ON: skippable cutscenes are skipped at once (choices and dialogues stay). This Play only.",
+            new[] { "Saltar cinemáticas SÍ: las que se pueden saltar se saltan al instante (elecciones y diálogos quedan). Solo en este Play." } },
+        { "Auto-skip cutscenes off.", new[] { "Saltar cinemáticas: no." } },
+        { "UI hidden. Close the panel with {0} for a clean shot. Do not save meanwhile.",
+            new[] { "Interfaz oculta. Cerrar el panel con {0} para una captura limpia. No guardar mientras tanto." } },
+        { "UI back.", new[] { "Interfaz visible de nuevo." } },
+        { "Game speed {0}.", new[] { "Velocidad del juego {0}." } },
+        { "Walk speed {0} (normal).", new[] { "Velocidad al caminar {0} (normal)." } },
+        { "Walk speed {0} (Oki's walk and run; x1 = normal).", new[] { "Velocidad al caminar {0} (caminar y correr de Oki; x1 = normal)." } },
+        { "Loading {0}.", new[] { "Cargando {0}." } },
+        { "AC refused to change scene now ({0}).", new[] { "AC no permitió cambiar de escena ahora ({0})." } },
+        { "Loading {0} (no AC SceneChanger).", new[] { "Cargando {0} (sin SceneChanger de AC)." } },
+    };
 
     private static void Log(string message)
     {
@@ -608,11 +917,12 @@ public class OkiCheatPanel : MonoBehaviour
 
     // ── QA ──────────────────────────────────────────────────────────────────────────────
 
-    /// <summary>Every item of the Inventory Manager that Oki does not carry yet, one of each, through AC's own Add.</summary>
-    private static string GiveAllItems()
+    /// <summary>Every item of the Inventory Manager that Oki does not carry yet, one of each, through AC's own Add.
+    /// Returns how many were added; -1 = no AC inventory here.</summary>
+    private static int GiveAllItems()
     {
         if (AC.KickStarter.inventoryManager == null || AC.KickStarter.runtimeInventory == null)
-            return "No AC inventory here.";
+            return -1;
         int added = 0;
         foreach (AC.InvItem item in AC.KickStarter.inventoryManager.items)
         {
@@ -621,7 +931,7 @@ public class OkiCheatPanel : MonoBehaviour
             AC.KickStarter.runtimeInventory.Add(item.id, 1);
             added++;
         }
-        return added > 0 ? "Gave " + added + " item(s)." : "Oki already carries every item.";
+        return added;
     }
 
     // ── Speed ───────────────────────────────────────────────────────────────────────────
@@ -826,14 +1136,14 @@ public class OkiCheatPanel : MonoBehaviour
             OpenAcSystemsForJump();
             bool same = buildIndex == AC.SceneChanger.CurrentSceneIndex;
             bool ok = AC.KickStarter.sceneChanger.ChangeScene(buildIndex, true, same);
-            Say(ok ? "Loading " + sceneName + "." : "AC refused to change scene now (" + sceneName + ").");
+            Say(ok ? "Loading {0}." : "AC refused to change scene now ({0}).", sceneName);
             if (ok)
                 SetOpen(false);
         }
         else
         {
             UnityEngine.SceneManagement.SceneManager.LoadScene(buildIndex);
-            Say("Loading " + sceneName + " (no AC SceneChanger).");
+            Say("Loading {0} (no AC SceneChanger).", sceneName);
         }
     }
 }

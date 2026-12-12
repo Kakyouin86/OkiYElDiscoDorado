@@ -12,4 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1ae7eb815fff4ef495b331a61cc44cb8, type: 3}
   m_Name: OkiSettings
   m_EditorClassIdentifier: 
+  cheatPanel: 1
+  openingSkip: 0
   socialIcons: 0

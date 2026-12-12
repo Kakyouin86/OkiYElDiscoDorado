@@ -5,7 +5,8 @@ using UnityEngine;
 
 /// <summary>
 /// (Rev-2026-11-20 #DIAG1) Tools ▸ Diagnostics (on/off, check mark) and Tools ▸ Diagnostics Settings, at the top of the
-/// Tools menu (-2 / -1). Shared tool: the same file in every project.
+/// Tools menu (SharedToolsProject.DiagnosticsMenuPriority and the next number; Rev-2026-12-11 #TOOLS-SYNC2: per project, it was
+/// a fixed -2 / -1). Shared tool: the same file in every project.
 /// The settings asset is created on first use in Assets/Resources (until then everything is ON).
 /// </summary>
 public static class GameDiagnosticsMenu
@@ -30,7 +31,7 @@ public static class GameDiagnosticsMenu
         return s;
     }
 
-    [MenuItem(ToggleItem, false, -2)]
+    [MenuItem(ToggleItem, false, SharedToolsProject.DiagnosticsMenuPriority)]
     private static void Toggle()
     {
         GameDiagnosticsSettings s = LoadOrCreate();
@@ -50,7 +51,7 @@ public static class GameDiagnosticsMenu
         return true;
     }
 
-    [MenuItem("Tools/Diagnostics Settings", false, -1)]
+    [MenuItem("Tools/Diagnostics Settings", false, SharedToolsProject.DiagnosticsMenuPriority + 1)]
     private static void SelectSettings()
     {
         GameDiagnosticsSettings s = LoadOrCreate();

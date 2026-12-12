@@ -27,7 +27,7 @@ public class GameTrailerToolsSettings : ScriptableObject
     [Tooltip("Drift only: world units per second (game time without the slow motion).")]
     public float driftSpeed = SharedToolsProject.TrailerDriftSpeedDefault;
 
-    [Tooltip("Game speed: x1 = normal; x0.1 / x0.25 / x0.5 = slow motion; x2 / x3 / x4 = fast forward (the F10 panel's "
+    [Tooltip("Game speed: x1 = normal; x0.1 / x0.25 / x0.5 = slow motion; x2 / x3 / x4 = fast forward (the cheat panel's "
         + "speeds). A pause is never touched. Sound keeps its speed.")]
     public GameTrailerTools.TimeMode time = GameTrailerTools.TimeMode.Normal;
 

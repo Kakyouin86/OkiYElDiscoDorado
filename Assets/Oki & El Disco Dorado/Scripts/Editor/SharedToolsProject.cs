@@ -24,6 +24,9 @@ public static class SharedToolsProject
     public const int SpriteSheetSlicerMenuPriority = 133;
     /// <summary>Tools ▸ Trailer Tools (GameTrailerTools).</summary>
     public const int TrailerMenuPriority = 134;
+    /// <summary>(Rev-2026-12-11 #TOOLS-SYNC2) Tools ▸ Diagnostics (GameDiagnosticsMenu); Diagnostics Settings is the next
+    /// number. This game: the top of Tools, above the Checkers block.</summary>
+    public const int DiagnosticsMenuPriority = -2;
 
     // ── Trailer Tools (GameTrailerTools) ─────────────────────────────────────────────────────
     /// <summary>Drift Speed in world units per second. Oki's gameplay cameras are about 10 units tall (orthographic

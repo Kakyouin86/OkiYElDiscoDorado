@@ -31,14 +31,14 @@ public class OkiOpening : MonoBehaviour
     public OpeningStyle style = OpeningStyle.Calavera;
 
     [Tooltip("Scene loaded at the end (or on a skip). Exact name as in Build Settings.")]
-    public string nextScene = "Main Menu";
+    public string nextScene = "02 - Main Menu";
 
     // (Rev-2026-12-05 #OKI-OPEN2) Leo: "LOS DOS!!! RANDOMIZA!!!" - both openings stay; each launch shows one at random.
     [Tooltip("Only on the scene the game starts with (scene 0 in Build Settings, Opening 01): each launch picks one of "
         + "these scenes at random, 50/50 for two. If the pick is another scene it is loaded at once (one black frame, then "
         + "it fades in). Exact names as in Build Settings. Ignored on any other scene (Play on Opening 02 always shows "
         + "Opening 02). Empty = no draw.")]
-    public string[] randomOpenings = { "Opening 01", "Opening 02" };
+    public string[] randomOpenings = { "00 - Opening 01", "01 - Opening 02" };   // (2026-12-12 #SCENE-NAMES1) were "Opening 01" / "Opening 02"
 
     [Tooltip("Seconds after the start when the fade to black begins. The sting is 7.4 s long.")]
     [Min(1f)] public float fadeOutStart = 6.4f;
@@ -52,8 +52,7 @@ public class OkiOpening : MonoBehaviour
     [Tooltip("Seconds of the fade to black (and the sting fading with it) when the player skips.")]
     [Min(0.05f)] public float skipFadeDuration = 0.5f;
 
-    [Tooltip("A key, mouse click or joystick button skips the opening (F10, the cheat panel key, never does).")]
-    public bool anyButtonSkips = true;
+    // (2026-12-12 #OKI-SETTINGS2) Whether a press skips is Opening Skip in OkiSettings (was the per-scene Any Button Skips).
 
     [Tooltip("Seconds at the start in which a press does not skip yet (keeps a key still held from the launch out).")]
     [Min(0f)] public float noSkipSeconds = 0.25f;
@@ -165,7 +164,7 @@ public class OkiOpening : MonoBehaviour
         if (sting != null && sting.isPlaying && sting.time > 0f && Mathf.Abs(sting.time - _clock) > 0.05f)
             _clock = sting.time;
 
-        if (_skipAt < 0f && anyButtonSkips && _clock >= noSkipSeconds && SkipPressed())
+        if (_skipAt < 0f && OkiSettings.OpeningSkips && _clock >= noSkipSeconds && SkipPressed())
         {
             _skipAt = _clock;
             _alphaAtSkip = CurrentFadeAlpha(_clock, false);
@@ -185,7 +184,7 @@ public class OkiOpening : MonoBehaviour
 
     private static bool SkipPressed()
     {
-        if (OkiCheatPanel.IsOpen || Input.GetKeyDown(KeyCode.F10))
+        if (OkiCheatPanel.IsOpen || OkiCheatPanel.CheatKeyDownThisFrame)
             return false;
         return Input.anyKeyDown;   // keyboard, mouse buttons and joystick buttons
     }
