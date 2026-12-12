@@ -16,3 +16,4 @@ Details: Docs/Revision-Oki-Audit-2026-12-01.md, section 31.
 - Scene names with numbers (2026-12-12): "00 - Opening 01" ... "14 - Video" in Build Settings order; AC switches, menu, openings updated. Old saves inside a renamed scene break. Section 31.
 - Settings (2026-12-12): menu Tools ▸ Oki Y El Disco Dorado Settings (the "&" was hidden); Opening Skip Off by default (the opening plays to the end). Section 31.
 - Cheat panel language (2026-12-12): the panel follows Options ▸ Language live (Español / English): buttons, headers, hints, status. Section 31.
+- Cheat panel scroll (2026-12-12): a box taller than the screen gets a vertical bar (mouse wheel or drag); a box that fits looks as before. Section 31.
