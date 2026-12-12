@@ -385,16 +385,72 @@ public class OkiCheatPanel : MonoBehaviour
             _titleStyle.normal.textColor = Color.white;
         }
         // As tall as its content: the spare height of the panel area goes to a FlexibleSpace under the box.
-        GUILayout.BeginVertical(GUILayout.Width(WindowWidth));
+        GUILayout.BeginVertical(GUILayout.Width(BoxWidth(title))); // (#CHEAT-SCROLL1) wider by the bar when it shows
+        bool scroll = BeginBoxScroll(title); // (#CHEAT-SCROLL1) a bar only when the box is taller than the screen
         GUILayout.BeginVertical(_boxStyle, GUILayout.Width(WindowWidth));
         GUILayout.Label(title, _titleStyle);
         firstHeader = true;   // no extra space between the title and the first section
         body();
         GUILayout.EndVertical();
+        EndBoxScroll(title, scroll);
         if (Event.current.type == EventType.Repaint)
             _panelRects.Add(GUILayoutUtility.GetLastRect()); // (#CHEAT-CLOSE1) the box, for "click outside"
         GUILayout.FlexibleSpace();
         GUILayout.EndVertical();
+    }
+
+    // (2026-12-12 #CHEAT-SCROLL1) Leo: "No se puede ver el resto... tendrias qe poner scrollers o algo." A box that is
+    // taller than the screen (a long language, a small Game view) gets a vertical scroll bar: mouse wheel over the box,
+    // or drag the bar. A box that fits looks exactly as before, with no bar. Each box (by title) keeps its own place.
+    const float ScrollBarRoom = 18f;
+    readonly Dictionary<string, float> _boxHeights = new Dictionary<string, float>();
+    readonly Dictionary<string, bool> _boxScrolls = new Dictionary<string, bool>();
+    readonly Dictionary<string, Vector2> _boxScrollPositions = new Dictionary<string, Vector2>();
+
+    /// <summary>(#CHEAT-SCROLL1) The height there is for a box, from its top to the bottom of the screen.</summary>
+    float BoxRoomHeight()
+    {
+        float scale = Mathf.Max(0.5f, Screen.height / VirtualHeight);
+        return Mathf.Max(80f, Mathf.Min(Screen.height / scale, VirtualHeight) - window.y - 4f);
+    }
+
+    /// <summary>(#CHEAT-SCROLL1) The box's width: wider by the bar when its last measured height does not fit. Decided on
+    /// the Layout pass, so every event of one frame sees the same layout.</summary>
+    float BoxWidth(string key)
+    {
+        if (Event.current.type == EventType.Layout)
+        {
+            float measured;
+            _boxHeights.TryGetValue(key, out measured);
+            _boxScrolls[key] = measured > BoxRoomHeight() + 0.5f;
+        }
+        bool scroll;
+        _boxScrolls.TryGetValue(key, out scroll);
+        return scroll ? WindowWidth + ScrollBarRoom : WindowWidth;
+    }
+
+    /// <summary>(#CHEAT-SCROLL1) Opens the scroll view around the box when BoxWidth decided it does not fit.</summary>
+    bool BeginBoxScroll(string key)
+    {
+        bool scroll;
+        _boxScrolls.TryGetValue(key, out scroll);
+        if (!scroll)
+            return false;
+        Vector2 position;
+        _boxScrollPositions.TryGetValue(key, out position);
+        _boxScrollPositions[key] = GUILayout.BeginScrollView(position, false, false, GUIStyle.none, GUI.skin.verticalScrollbar,
+            GUIStyle.none, GUILayout.Width(WindowWidth + ScrollBarRoom), GUILayout.Height(BoxRoomHeight()));
+        return true;
+    }
+
+    /// <summary>(#CHEAT-SCROLL1) Measures the box just drawn (its whole height, also inside a scroll view) and closes the
+    /// scroll view if one was opened.</summary>
+    void EndBoxScroll(string key, bool scroll)
+    {
+        if (Event.current.type == EventType.Repaint)
+            _boxHeights[key] = GUILayoutUtility.GetLastRect().height;
+        if (scroll)
+            GUILayout.EndScrollView();
     }
 
     private void DrawWindow()
