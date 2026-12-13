@@ -27,11 +27,11 @@ MonoBehaviour:
   saveAssetReferencesWithAddressables: 0
   saveLabels:
     defaultSaveLabel: "Partida"
-    saveLabelID: -1
+    saveLabelID: 491
     defaultImportLabel: Import
-    importLabelID: -1
+    importLabelID: 492
     defaultAutosaveLabel: "Autoguardado"
-    autosaveLabelID: -1
+    autosaveLabelID: 493
   referenceScenesInSave: 1
   sceneAttributes: []
   actionListOnStart: {fileID: 0}

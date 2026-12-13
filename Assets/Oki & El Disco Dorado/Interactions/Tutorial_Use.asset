@@ -106,7 +106,7 @@ MonoBehaviour:
   isPlayer: 1
   playerID: -1
   speaker: {fileID: 0}
-  messageText: Para cambiar entre acciones, "click derecho".
+  messageText: Para cambiar entre acciones, "clic derecho".
   lineID: 537
   multiLineIDs: 
   isBackground: 0
@@ -287,8 +287,7 @@ MonoBehaviour:
   isPlayer: 1
   playerID: -1
   speaker: {fileID: 0}
-  messageText: Para caminar, utilizar "click izquierdo". Para correr, "doble click
-    izquierdo".
+  messageText: Para caminar, utilizar "clic izquierdo". Para correr, "doble clic izquierdo".
   lineID: 536
   multiLineIDs: 
   isBackground: 0
@@ -381,8 +380,7 @@ MonoBehaviour:
   isPlayer: 1
   playerID: -1
   speaker: {fileID: 0}
-  messageText: "\"Am\xEDguese con su inventario. Obs\xE9rvelo con click derecho o
-    selecci\xF3nelo con el izquierdo\"."
+  messageText: "\"Am\xEDguese con su inventario. Obs\xE9rvelo con clic derecho o selecci\xF3nelo con el izquierdo\"."
   lineID: 543
   multiLineIDs: 
   isBackground: 0
@@ -564,8 +562,7 @@ MonoBehaviour:
   isPlayer: 1
   playerID: -1
   speaker: {fileID: 0}
-  messageText: "\"Combinar objetos del inventario es tan f\xE1cil como seleccionar
-    uno y clickear sobre otro.\""
+  messageText: "\"Combinar objetos del inventario es tan f\xE1cil como seleccionar uno y hacer clic sobre otro.\""
   lineID: 541
   multiLineIDs: 
   isBackground: 0
@@ -625,8 +622,7 @@ MonoBehaviour:
   isPlayer: 1
   playerID: -1
   speaker: {fileID: 0}
-  messageText: "Si quiero adelantar di\xE1logos, \"click izquierdo\". Si quiero pasar
-    de escena r\xE1pido, \"doble click izquierdo\"."
+  messageText: "Si quiero adelantar di\xE1logos, \"clic izquierdo\". Si quiero pasar de escena r\xE1pido, \"doble clic izquierdo\"."
   lineID: 538
   multiLineIDs: 
   isBackground: 0

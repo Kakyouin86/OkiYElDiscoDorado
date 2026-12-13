@@ -70,7 +70,7 @@ MonoBehaviour:
   isPlayer: 1
   playerID: -1
   speaker: {fileID: 0}
-  messageText: "Es un disco limpio y liviano.\n\xA1Ea! \xA1Mira c\xF3mo se mueve!"
+  messageText: "Es un disco limpio y liviano.\n\xA1Epa! \xA1Mir\xE1 c\xF3mo se mueve!"
   lineID: 553
   multiLineIDs: 
   isBackground: 0

@@ -192,8 +192,7 @@ MonoBehaviour:
   isPlayer: 1
   playerID: -1
   speaker: {fileID: 0}
-  messageText: "Insiste en apretar \"click derecho\" para cambiar entre acciones.
-    No s\xE9 a qu\xE9 se refiere..."
+  messageText: "Insiste en hacer \"clic derecho\" para cambiar entre acciones. No s\xE9 a qu\xE9 se refiere..."
   lineID: 546
   multiLineIDs: 
   isBackground: 0

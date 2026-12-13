@@ -650,7 +650,7 @@ MonoBehaviour:
     lineID: 136
     scene: 04 - Interior De La Nave
     owner: Oki
-    text: "Estos cables me van a venir bien para reparar la nave. \xA1Venga!"
+    text: "Estos cables me van a venir bien para reparar la nave. \xA1Vengan con pap\xE1!"
     description: 'From: Cables: Usar/Agarrar'
     textType: 0
     translationText:
@@ -1400,7 +1400,7 @@ MonoBehaviour:
     description: 'From: Palanca: Usar/Agarrar'
     textType: 0
     translationText:
-    - Who's PEACE?
+    - Who's this PEACE guy?
     customAudioClip: {fileID: 0}
     customLipsyncFile: {fileID: 0}
     customTranslationAudioClips: []
@@ -1638,8 +1638,7 @@ MonoBehaviour:
     lineID: 186
     scene: 04 - Interior De La Nave
     owner: Oki
-    text: "Pero... antes debo reparar la nave. Tendr\xEDa que haber escuchado a mi
-      madre cuando me dec\xEDa que no deje las cosas para el final."
+    text: "Pero... antes debo reparar la nave. Tendr\xEDa que haber escuchado a mi madre cuando me dec\xEDa que no dejara las cosas para el final."
     description: 'From: On Start'
     textType: 0
     translationText:
@@ -1794,7 +1793,7 @@ MonoBehaviour:
     lineID: 194
     scene: 04 - Interior De La Nave
     owner: Oki
-    text: "\xA1NAVE, marca las coordenadas de la Tierra!"
+    text: "\xA1NAVE, marc\xE1 las coordenadas de la Tierra!"
     description: 'From: On Start'
     textType: 0
     translationText:
@@ -1889,7 +1888,7 @@ MonoBehaviour:
     lineID: 199
     scene: 04 - Interior De La Nave
     owner: Oki
-    text: Para caminar, utilizar "click izquierdo". Para correr, "doble click izquierdo".
+    text: Para caminar, utilizar "clic izquierdo". Para correr, "doble clic izquierdo".
     description: 'From: Tutorial Trigger'
     textType: 0
     translationText:
@@ -1908,7 +1907,7 @@ MonoBehaviour:
     lineID: 200
     scene: 04 - Interior De La Nave
     owner: Oki
-    text: Para cambiar entre acciones, "click derecho".
+    text: Para cambiar entre acciones, "clic derecho".
     description: 'From: Tutorial Trigger'
     textType: 0
     translationText:
@@ -1927,8 +1926,7 @@ MonoBehaviour:
     lineID: 201
     scene: 04 - Interior De La Nave
     owner: Oki
-    text: "Si quiero adelantar di\xE1logos, \"click izquierdo\". Si quiero pasar
-      de escena r\xE1pido, \"doble click izquierdo\"."
+    text: "Si quiero adelantar di\xE1logos, \"clic izquierdo\". Si quiero pasar de escena r\xE1pido, \"doble clic izquierdo\"."
     description: 'From: Tutorial Trigger'
     textType: 0
     translationText:
@@ -1989,8 +1987,7 @@ MonoBehaviour:
     lineID: 204
     scene: 04 - Interior De La Nave
     owner: Oki
-    text: "\"Combinar objetos del inventario es tan f\xE1cil como seleccionar uno
-      y clickear sobre otro.\""
+    text: "\"Combinar objetos del inventario es tan f\xE1cil como seleccionar uno y hacer clic sobre otro.\""
     description: 'From: Tutorial Trigger'
     textType: 0
     translationText:
@@ -2030,8 +2027,7 @@ MonoBehaviour:
     lineID: 206
     scene: 04 - Interior De La Nave
     owner: Oki
-    text: "\"Am\xEDguese con su inventario. Obs\xE9rvelo con click derecho o selecci\xF3nelo
-      con el izquierdo\"."
+    text: "\"Am\xEDguese con su inventario. Obs\xE9rvelo con clic derecho o selecci\xF3nelo con el izquierdo\"."
     description: 'From: Tutorial Trigger'
     textType: 0
     translationText:
@@ -2418,11 +2414,11 @@ MonoBehaviour:
     lineID: 226
     scene: 05 - Exterior De La Nave
     owner: Oki
-    text: Bien. Ahora tengo una antena con unos cables colgando. Y una rama.
+    text: Bien. Ahora tengo una antena con unos cables colgando. Y una ramita.
     description: 'From: Antena Hotspot2D: Antena Con Cables Colgando'
     textType: 0
     translationText:
-    - Good. Now I've got an antenna with some cables hanging off it. And a branch.
+    - Good. Now I've got an antenna with some cables hanging off it. And a twig.
     customAudioClip: {fileID: 0}
     customLipsyncFile: {fileID: 0}
     customTranslationAudioClips: []
@@ -3130,7 +3126,7 @@ MonoBehaviour:
     lineID: 262
     scene: 05 - Exterior De La Nave
     owner: Oki
-    text: Venga, morroncito.
+    text: "Ven\xED, morroncito."
     description: 'From: Planta De Morrones Hotspot2D: Usar/Agarrar'
     textType: 0
     translationText:
@@ -3303,8 +3299,7 @@ MonoBehaviour:
     lineID: 271
     scene: 05 - Exterior De La Nave
     owner: Oki
-    text: "Mi planta de morrones. Qui\xE9n iba a creer que logr\xE9 ingeni\xE1rmelas
-      para sacar una planta sin arreglar la nave."
+    text: "Mi planta de morrones. \xBFQui\xE9n iba a creer que lograr\xEDa ingeni\xE1rmelas para sacar una planta sin arreglar la nave?"
     description: "From: M\xE1stil: Cables Tirantes"
     textType: 0
     translationText:
@@ -3362,8 +3357,7 @@ MonoBehaviour:
     lineID: 274
     scene: 05 - Exterior De La Nave
     owner: Oki
-    text: "\xBFQu\xE9 me cuentas? Ahora tengo un disco roto... pero limpio. Esto
-      ya tiene otro color."
+    text: "\xBFQu\xE9 me cont\xE1s? Ahora tengo un disco roto... pero limpio. Esto ya tiene otro color."
     description: 'From: Lago: Disco Roto Y Sucio'
     textType: 0
     translationText:
@@ -3480,8 +3474,7 @@ MonoBehaviour:
     lineID: 280
     scene: 05 - Exterior De La Nave
     owner: Oki
-    text: "Mi planta de morrones. Qui\xE9n iba a creer que logr\xE9 ingeni\xE1rmelas
-      para sacar una planta sin arreglar la nave."
+    text: "Mi planta de morrones. \xBFQui\xE9n iba a creer que lograr\xEDa ingeni\xE1rmelas para sacar una planta sin arreglar la nave?"
     description: 'From: Agujeritos: Bebedero Lleno De Agua'
     textType: 0
     translationText:
@@ -3969,8 +3962,7 @@ MonoBehaviour:
     lineID: 305
     scene: 05 - Exterior De La Nave
     owner: Oki
-    text: "Mi planta de morrones. Qui\xE9n iba a creer que logr\xE9 ingeni\xE1rmelas
-      para sacar una planta sin arreglar la nave."
+    text: "Mi planta de morrones. \xBFQui\xE9n iba a creer que lograr\xEDa ingeni\xE1rmelas para sacar una planta sin arreglar la nave?"
     description: 'From: Antena: Cables Tirantes'
     textType: 0
     translationText:
@@ -4070,8 +4062,7 @@ MonoBehaviour:
     lineID: 310
     scene: 05 - Exterior De La Nave
     owner: Oki
-    text: "Mi planta de morrones. Qui\xE9n iba a creer que logr\xE9 ingeni\xE1rmelas
-      para sacar una planta sin arreglar la nave."
+    text: "Mi planta de morrones. \xBFQui\xE9n iba a creer que lograr\xEDa ingeni\xE1rmelas para sacar una planta sin arreglar la nave?"
     description: 'From: Agujeritos: Semillas De Morrones'
     textType: 0
     translationText:
@@ -4703,7 +4694,7 @@ MonoBehaviour:
     lineID: 343
     scene: "06 - Chatarrer\xEDa"
     owner: Oki
-    text: "\xBFPor qu\xE9 no sales a correr o jugar?"
+    text: "\xBFPor qu\xE9 no sal\xEDs a correr o jugar?"
     description: 'From: Tobby: Hablar'
     textType: 0
     translationText:
@@ -4783,7 +4774,7 @@ MonoBehaviour:
     lineID: 347
     scene: "06 - Chatarrer\xEDa"
     owner: Oki
-    text: "\xBFCrees que tu amo tiene lo que necesito para que mi nave vuelva a funcionar?"
+    text: "\xBFCre\xE9s que tu amo tiene lo que necesito para que mi nave vuelva a funcionar?"
     description: 'From: Tobby: Hablar'
     textType: 0
     translationText:
@@ -4862,7 +4853,7 @@ MonoBehaviour:
     lineID: 351
     scene: "06 - Chatarrer\xEDa"
     owner: Oki
-    text: "\xBFY con esa edad no tienes otros pasatiempos?"
+    text: "\xBFY con esa edad no ten\xE9s otros pasatiempos?"
     description: 'From: Tobby: Hablar'
     textType: 0
     translationText:
@@ -4881,7 +4872,7 @@ MonoBehaviour:
     lineID: 352
     scene: "06 - Chatarrer\xEDa"
     owner: Tobby
-    text: "Mira, lo m\xE1s emocionante que me pas\xF3 en estos \xFAltimos milenios fue contar las pulgas en este bebedero."
+    text: "Mir\xE1, lo m\xE1s emocionante que me pas\xF3 en estos \xFAltimos milenios fue contar las pulgas en este bebedero."
     description: 'From: Tobby: Hablar'
     textType: 0
     translationText:
@@ -4900,8 +4891,7 @@ MonoBehaviour:
     lineID: 353
     scene: "06 - Chatarrer\xEDa"
     owner: Tobby
-    text: "Oh, s\xED lo hice. \xBFLo hice? Siempre sol\xEDa pensar que soy indeciso,
-      pero ahora no estoy seguro..."
+    text: "Oh, s\xED lo hice. \xBFLo hice? Siempre sol\xEDa pensar que era indeciso, pero ahora no estoy seguro..."
     description: 'From: Tobby: Hablar'
     textType: 0
     translationText:
@@ -4940,7 +4930,7 @@ MonoBehaviour:
     lineID: 355
     scene: "06 - Chatarrer\xEDa"
     owner: Oki
-    text: "Ese bebedero se ve guay, y sirve para transportar agua. \xBFMe lo das?"
+    text: "Ese bebedero se ve b\xE1rbaro, y sirve para transportar agua. \xBFMe lo das?"
     description: 'From: Tobby: Hablar'
     textType: 0
     translationText:
@@ -4979,7 +4969,7 @@ MonoBehaviour:
     lineID: 357
     scene: "06 - Chatarrer\xEDa"
     owner: Oki
-    text: "\xBFMe lo prestas?"
+    text: "\xBFMe lo prest\xE1s?"
     description: 'From: Tobby: Hablar'
     textType: 0
     translationText:
@@ -5017,7 +5007,7 @@ MonoBehaviour:
     lineID: 359
     scene: "06 - Chatarrer\xEDa"
     owner: Oki
-    text: "Debes tener muchos a\xF1os encima para hablar as\xED."
+    text: "Deb\xE9s tener muchos a\xF1os encima para hablar as\xED."
     description: 'From: Tobby: Hablar'
     textType: 0
     translationText:
@@ -5060,8 +5050,7 @@ MonoBehaviour:
     description: 'From: Tobby: Hablar'
     textType: 0
     translationText:
-    - Today I'm just living in the moment and trying to get Morley to give me something
-      good to eat.
+    - These days I just take it one day at a time and try to get Morley to give me something good to eat.
     customAudioClip: {fileID: 0}
     customLipsyncFile: {fileID: 0}
     customTranslationAudioClips: []
@@ -5076,7 +5065,7 @@ MonoBehaviour:
     lineID: 362
     scene: "06 - Chatarrer\xEDa"
     owner: Oki
-    text: "No haces actividad f\xEDsica, \xBFverdad?"
+    text: "No hac\xE9s actividad f\xEDsica, \xBFverdad?"
     description: 'From: Tobby: Hablar'
     textType: 0
     translationText:
@@ -5229,7 +5218,7 @@ MonoBehaviour:
     lineID: 370
     scene: "06 - Chatarrer\xEDa"
     owner: Oki
-    text: "\xBFMe lo prestas un momento?"
+    text: "\xBFMe lo prest\xE1s un momento?"
     description: 'From: Bebedero: Usar/Agarrar'
     textType: 0
     translationText:
@@ -5267,7 +5256,7 @@ MonoBehaviour:
     lineID: 372
     scene: "06 - Chatarrer\xEDa"
     owner: Oki
-    text: "Tobby, ve por \xE9l."
+    text: "Tobby, and\xE1 a buscarlo."
     description: 'From: Tobby: Disco Limpio'
     textType: 0
     translationText:
@@ -5496,8 +5485,7 @@ MonoBehaviour:
     lineID: 384
     scene: "06 - Chatarrer\xEDa"
     owner: Oki
-    text: "No tengo idea lo que es eso ni si habla, pero al estar al lado del \xE1cido
-      tengo miedo de que sea o peligroso o adictivo."
+    text: "No tengo idea de lo que es eso ni si habla, pero al estar al lado del \xE1cido tengo miedo de que sea o peligroso o adictivo."
     description: 'From: Arcade: Hablar'
     textType: 0
     translationText:
@@ -5517,7 +5505,7 @@ MonoBehaviour:
     lineID: 385
     scene: "06 - Chatarrer\xEDa"
     owner: Oki
-    text: "Morley, \xBFtienes algo parecido a esto?"
+    text: "Morley, \xBFten\xE9s algo parecido a esto?"
     description: 'From: Morley: Disco Limpio'
     textType: 0
     translationText:
@@ -5633,7 +5621,7 @@ MonoBehaviour:
     lineID: 391
     scene: "06 - Chatarrer\xEDa"
     owner: Oki
-    text: "Morley, \xBFtienes algo parecido a esto?"
+    text: "Morley, \xBFten\xE9s algo parecido a esto?"
     description: 'From: Morley: Disco Roto Y Sucio'
     textType: 0
     translationText:
@@ -5808,8 +5796,7 @@ MonoBehaviour:
     lineID: 400
     scene: "06 - Chatarrer\xEDa"
     owner: Oki
-    text: Se ve bastante guay, pero en la nave entra la cabeza del mono, o entro
-      yo.
+    text: Se ve bastante copado, pero en la nave entra la cabeza del mono, o entro yo.
     description: 'From: Cabeza De Mono: Usar/Agarrar'
     textType: 0
     translationText:
@@ -5961,8 +5948,7 @@ MonoBehaviour:
     lineID: 408
     scene: "06 - Chatarrer\xEDa"
     owner: Morley
-    text: "Bueno, mejor. Igual no las vendo. Son las \xFAnicas prendas que tengo.
-      \xBFQuieres ver detalles de costura y dem\xE1s?"
+    text: "Bueno, mejor. Igual no las vendo. Son las \xFAnicas prendas que tengo. \xBFQuer\xE9s ver detalles de costura y dem\xE1s?"
     description: 'From: Morley: Hablar'
     textType: 0
     translationText:
@@ -5986,7 +5972,7 @@ MonoBehaviour:
     description: 'From: Morley: Hablar'
     textType: 0
     translationText:
-    - No, it's fine like this, thanks.
+    - No, I'm good, thanks.
     customAudioClip: {fileID: 0}
     customLipsyncFile: {fileID: 0}
     customTranslationAudioClips: []
@@ -6020,7 +6006,7 @@ MonoBehaviour:
     lineID: 411
     scene: "06 - Chatarrer\xEDa"
     owner: Morley
-    text: "Buen d\xEDa ser\xE1 para ti o el perro."
+    text: "Buen d\xEDa ser\xE1 para vos o el perro."
     description: 'From: Morley: Hablar'
     textType: 0
     translationText:
@@ -6058,8 +6044,7 @@ MonoBehaviour:
     lineID: 413
     scene: "06 - Chatarrer\xEDa"
     owner: Tobby
-    text: "R\xEDe y el mundo r\xEDe contigo, ronca y dormir\xE1s solo. El que roncaba
-      era yo."
+    text: "Re\xED y el mundo r\xEDe con vos, ronc\xE1 y dormir\xE1s solo. El que roncaba era yo."
     description: 'From: Morley: Hablar'
     textType: 0
     translationText:
@@ -6117,8 +6102,7 @@ MonoBehaviour:
     lineID: 416
     scene: "06 - Chatarrer\xEDa"
     owner: Oki
-    text: "Se te ve cansado. \xBFEntre toda la chatarra no tienes unos tapones o
-      algo para las orejas?"
+    text: "Se te ve cansado. \xBFEntre toda la chatarra no ten\xE9s unos tapones o algo para las orejas?"
     description: 'From: Morley: Hablar'
     textType: 0
     translationText:
@@ -6157,7 +6141,7 @@ MonoBehaviour:
     lineID: 418
     scene: "06 - Chatarrer\xEDa"
     owner: Oki
-    text: "Tobby parece aburrido. \xBFNo lo sacas a correr?"
+    text: "Tobby parece aburrido. \xBFNo lo sac\xE1s a correr?"
     description: 'From: Morley: Hablar'
     textType: 0
     translationText:
@@ -6237,7 +6221,7 @@ MonoBehaviour:
     lineID: 422
     scene: "06 - Chatarrer\xEDa"
     owner: Morley
-    text: "\xBFVienes a llevarte algo o a darme lecciones de vida?"
+    text: "\xBFVen\xEDs a llevarte algo o a darme lecciones de vida?"
     description: 'From: Morley: Hablar'
     textType: 0
     translationText:
@@ -6316,8 +6300,7 @@ MonoBehaviour:
     lineID: 426
     scene: "06 - Chatarrer\xEDa"
     owner: Morley
-    text: "S\xED, tengo de los que me dices, pero ac\xE1 yo no regalo las cosas,
-      ni\xF1o. \xBFQu\xE9 tienes para m\xED?"
+    text: "S\xED, tengo de los que me dec\xEDs, pero ac\xE1 yo no regalo las cosas, ni\xF1o. \xBFQu\xE9 ten\xE9s para m\xED?"
     description: 'From: Morley: Hablar'
     textType: 0
     translationText:
@@ -6337,8 +6320,7 @@ MonoBehaviour:
     lineID: 427
     scene: "06 - Chatarrer\xEDa"
     owner: Oki
-    text: Bueno, tengo unos cables. Son muy buenos, puedes usarlos para lo que sea.
-      Enchufar cosas, dar electricidad, usarlos como soga, para todo...
+    text: "Bueno, tengo unos cables. Son muy buenos, pod\xE9s usarlos para lo que sea. Enchufar cosas, dar electricidad, usarlos como soga, para todo..."
     description: 'From: Morley: Hablar'
     textType: 0
     translationText:
@@ -6358,8 +6340,7 @@ MonoBehaviour:
     lineID: 428
     scene: "06 - Chatarrer\xEDa"
     owner: Morley
-    text: "Mira, yo solo acepto morrones como medio de pago. Si no tienes eso, anda
-      saliendo, porque de ac\xE1 no te llevas nada."
+    text: "Mir\xE1, yo solo acepto morrones como medio de pago. Si no ten\xE9s eso, and\xE1 saliendo, porque de ac\xE1 no te llev\xE1s nada."
     description: 'From: Morley: Hablar'
     textType: 0
     translationText:
@@ -6438,7 +6419,7 @@ MonoBehaviour:
     lineID: 432
     scene: "06 - Chatarrer\xEDa"
     owner: Oki
-    text: "Tengo unos cables pelados que son un peligro. \xBFTienes algo?"
+    text: "Tengo unos cables pelados que son un peligro. \xBFTen\xE9s algo?"
     description: 'From: Morley: Hablar'
     textType: 0
     translationText:
@@ -6593,7 +6574,7 @@ MonoBehaviour:
     lineID: 440
     scene: "06 - Chatarrer\xEDa"
     owner: Morley
-    text: "Est\xE1 bien, aqu\xED tienes un disco de repuesto."
+    text: "Est\xE1 bien, ac\xE1 ten\xE9s un disco de repuesto."
     description: 'From: Morley: Hablar'
     textType: 0
     translationText:
@@ -6766,7 +6747,7 @@ MonoBehaviour:
     lineID: 449
     scene: "06 - Chatarrer\xEDa"
     owner: Morley
-    text: "Est\xE1 bien, aqu\xED tienes un disco de repuesto."
+    text: "Est\xE1 bien, ac\xE1 ten\xE9s un disco de repuesto."
     description: "From: Morley: Morr\xF3n"
     textType: 0
     translationText:
@@ -7076,7 +7057,7 @@ MonoBehaviour:
     description: 'From: Morley Conversation 03'
     textType: 2
     translationText:
-    - Bare cables.
+    - Bare wires.
     customAudioClip: {fileID: 0}
     customLipsyncFile: {fileID: 0}
     customTranslationAudioClips: []
@@ -8326,7 +8307,7 @@ MonoBehaviour:
     lineID: 520
     scene: 
     owner: SubtitlesToggle
-    text: On
+    text: "S\xED"
     description: 
     textType: 5
     translationText:
@@ -8345,11 +8326,11 @@ MonoBehaviour:
     lineID: 521
     scene: 
     owner: SubtitlesToggle
-    text: On
+    text: No
     description: 
     textType: 5
     translationText:
-    - On
+    - Off
     customAudioClip: {fileID: 0}
     customLipsyncFile: {fileID: 0}
     customTranslationAudioClips: []
@@ -9031,7 +9012,7 @@ MonoBehaviour:
     lineID: 536
     scene: 
     owner: Oki
-    text: Para caminar, utilizar "click izquierdo". Para correr, "doble click izquierdo".
+    text: Para caminar, utilizar "clic izquierdo". Para correr, "doble clic izquierdo".
     description: 'From: Tutorial_Use'
     textType: 0
     translationText:
@@ -9050,7 +9031,7 @@ MonoBehaviour:
     lineID: 537
     scene: 
     owner: Oki
-    text: Para cambiar entre acciones, "click derecho".
+    text: Para cambiar entre acciones, "clic derecho".
     description: 'From: Tutorial_Use'
     textType: 0
     translationText:
@@ -9069,8 +9050,7 @@ MonoBehaviour:
     lineID: 538
     scene: 
     owner: Oki
-    text: "Si quiero adelantar di\xE1logos, \"click izquierdo\". Si quiero pasar
-      de escena r\xE1pido, \"doble click izquierdo\"."
+    text: "Si quiero adelantar di\xE1logos, \"clic izquierdo\". Si quiero pasar de escena r\xE1pido, \"doble clic izquierdo\"."
     description: 'From: Tutorial_Use'
     textType: 0
     translationText:
@@ -9131,8 +9111,7 @@ MonoBehaviour:
     lineID: 541
     scene: 
     owner: Oki
-    text: "\"Combinar objetos del inventario es tan f\xE1cil como seleccionar uno
-      y clickear sobre otro.\""
+    text: "\"Combinar objetos del inventario es tan f\xE1cil como seleccionar uno y hacer clic sobre otro.\""
     description: 'From: Tutorial_Use'
     textType: 0
     translationText:
@@ -9172,8 +9151,7 @@ MonoBehaviour:
     lineID: 543
     scene: 
     owner: Oki
-    text: "\"Am\xEDguese con su inventario. Obs\xE9rvelo con click derecho o selecci\xF3nelo
-      con el izquierdo\"."
+    text: "\"Am\xEDguese con su inventario. Obs\xE9rvelo con clic derecho o selecci\xF3nelo con el izquierdo\"."
     description: 'From: Tutorial_Use'
     textType: 0
     translationText:
@@ -9231,8 +9209,7 @@ MonoBehaviour:
     lineID: 546
     scene: 
     owner: Oki
-    text: "Insiste en apretar \"click derecho\" para cambiar entre acciones. No s\xE9
-      a qu\xE9 se refiere..."
+    text: "Insiste en hacer \"clic derecho\" para cambiar entre acciones. No s\xE9 a qu\xE9 se refiere..."
     description: 'From: Tutorial_Examine'
     textType: 0
     translationText:
@@ -9252,7 +9229,7 @@ MonoBehaviour:
     lineID: 547
     scene: 
     owner: Oki
-    text: "El mero uso de este libro es ense\xF1arme cosas."
+    text: "La \xFAnica funci\xF3n de este libro es ense\xF1arme cosas."
     description: 'From: Tutorial_Unhandled_Hotspot'
     textType: 0
     translationText:
@@ -9271,7 +9248,7 @@ MonoBehaviour:
     lineID: 548
     scene: 
     owner: Oki
-    text: "El mero uso de este libro es ense\xF1arme cosas."
+    text: "La \xFAnica funci\xF3n de este libro es ense\xF1arme cosas."
     description: 'From: Tutorial_Unhandled_Combine'
     textType: 0
     translationText:
@@ -9369,7 +9346,7 @@ MonoBehaviour:
     lineID: 553
     scene: 
     owner: Oki
-    text: "Es un disco limpio y liviano.\n\xA1Ea! \xA1Mira c\xF3mo se mueve!"
+    text: "Es un disco limpio y liviano.\n\xA1Epa! \xA1Mir\xE1 c\xF3mo se mueve!"
     description: 'From: DiscoRotoPeroLimpio_Examine'
     textType: 0
     translationText:
@@ -9506,11 +9483,11 @@ MonoBehaviour:
     lineID: 560
     scene: 
     owner: Oki
-    text: "Es una rama con cables. S\xFAper \xFAtil... si la quiero usar de t\xE9nder..."
+    text: "Es una ramita con cables. S\xFAper \xFAtil... si la quiero usar de tender..."
     description: 'From: RamitaConCables_Examine'
     textType: 0
     translationText:
-    - It's a branch with cables. Super useful... if I want to use it as a clothesline...
+    - It's a twig with cables. Super useful... if I want to use it as a clothesline...
     customAudioClip: {fileID: 0}
     customLipsyncFile: {fileID: 0}
     customTranslationAudioClips: []
@@ -9837,7 +9814,7 @@ MonoBehaviour:
     lineID: 577
     scene: 
     owner: Oki
-    text: Hay mejores usos para los morrones que ese que le quieres dar...
+    text: "Hay mejores usos para los morrones que ese que le quer\xE9s dar..."
     description: "From: Morr\xF3n_Unhandled_Hotspot"
     textType: 0
     translationText:
@@ -9990,11 +9967,11 @@ MonoBehaviour:
     lineID: 585
     scene: 04 - Interior De La Nave
     owner: 
-    text: Caramelo Mentol
+    text: Tik Tak
     description: 'From: Tik Tak Hotspot2D'
     textType: 1
     translationText:
-    - Mint Candy
+    - Tik Tak
     customAudioClip: {fileID: 0}
     customLipsyncFile: {fileID: 0}
     customTranslationAudioClips: []

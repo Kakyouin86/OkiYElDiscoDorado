@@ -70,7 +70,7 @@ MonoBehaviour:
   isPlayer: 1
   playerID: -1
   speaker: {fileID: 0}
-  messageText: "El mero uso de este libro es ense\xF1arme cosas."
+  messageText: "La \xFAnica funci\xF3n de este libro es ense\xF1arme cosas."
   lineID: 547
   multiLineIDs: 
   isBackground: 0

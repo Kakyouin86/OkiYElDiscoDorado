@@ -132,8 +132,7 @@ MonoBehaviour:
   isPlayer: 1
   playerID: -1
   speaker: {fileID: 0}
-  messageText: "Es una rama con cables. S\xFAper \xFAtil... si la quiero usar de
-    t\xE9nder..."
+  messageText: "Es una ramita con cables. S\xFAper \xFAtil... si la quiero usar de tender..."
   lineID: 560
   multiLineIDs: 
   isBackground: 0

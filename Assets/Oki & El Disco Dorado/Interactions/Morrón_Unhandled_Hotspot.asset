@@ -70,7 +70,7 @@ MonoBehaviour:
   isPlayer: 1
   playerID: -1
   speaker: {fileID: 0}
-  messageText: Hay mejores usos para los morrones que ese que le quieres dar...
+  messageText: "Hay mejores usos para los morrones que ese que le quer\xE9s dar..."
   lineID: 577
   multiLineIDs: 
   isBackground: 0
