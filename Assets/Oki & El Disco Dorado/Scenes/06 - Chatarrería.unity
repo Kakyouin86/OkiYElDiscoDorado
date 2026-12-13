@@ -169,8 +169,7 @@ MonoBehaviour:
   isPlayer: 0
   playerID: -1
   speaker: {fileID: 606722479}
-  messageText: "Oh, s\xED lo hice. \xBFLo hice? Siempre sol\xEDa pensar que soy indeciso,
-    pero ahora no estoy seguro..."
+  messageText: "Oh, s\xED lo hice. \xBFLo hice? Siempre sol\xEDa pensar que era indeciso, pero ahora no estoy seguro..."
   lineID: 353
   multiLineIDs: 
   isBackground: 0
@@ -1329,7 +1328,7 @@ MonoBehaviour:
   isPlayer: 1
   playerID: -1
   speaker: {fileID: 0}
-  messageText: "Tobby parece aburrido. \xBFNo lo sacas a correr?"
+  messageText: "Tobby parece aburrido. \xBFNo lo sac\xE1s a correr?"
   lineID: 418
   multiLineIDs: 
   isBackground: 0
@@ -1933,8 +1932,7 @@ MonoBehaviour:
   isPlayer: 1
   playerID: -1
   speaker: {fileID: 0}
-  messageText: "Ese bebedero se ve guay, y sirve para transportar agua. \xBFMe lo
-    das?"
+  messageText: "Ese bebedero se ve b\xE1rbaro, y sirve para transportar agua. \xBFMe lo das?"
   lineID: 355
   multiLineIDs: 
   isBackground: 0
@@ -2088,8 +2086,7 @@ MonoBehaviour:
   isPlayer: 0
   playerID: -1
   speaker: {fileID: 661708621}
-  messageText: "Bueno, mejor. Igual no las vendo. Son las \xFAnicas prendas que tengo.
-    \xBFQuieres ver detalles de costura y dem\xE1s?"
+  messageText: "Bueno, mejor. Igual no las vendo. Son las \xFAnicas prendas que tengo. \xBFQuer\xE9s ver detalles de costura y dem\xE1s?"
   lineID: 408
   multiLineIDs: 
   isBackground: 0
@@ -2691,7 +2688,7 @@ MonoBehaviour:
   isPlayer: 1
   playerID: -1
   speaker: {fileID: 0}
-  messageText: "\xBFY con esa edad no tienes otros pasatiempos?"
+  messageText: "\xBFY con esa edad no ten\xE9s otros pasatiempos?"
   lineID: 351
   multiLineIDs: 
   isBackground: 0
@@ -3404,7 +3401,7 @@ MonoBehaviour:
   isPlayer: 1
   playerID: -1
   speaker: {fileID: 0}
-  messageText: "Morley, \xBFtienes algo parecido a esto?"
+  messageText: "Morley, \xBFten\xE9s algo parecido a esto?"
   lineID: 391
   multiLineIDs: 
   isBackground: 0
@@ -4693,8 +4690,7 @@ MonoBehaviour:
   isPlayer: 0
   playerID: -1
   speaker: {fileID: 661708621}
-  messageText: "Mira, yo solo acepto morrones como medio de pago. Si no tienes eso,
-    anda saliendo, porque de ac\xE1 no te llevas nada."
+  messageText: "Mir\xE1, yo solo acepto morrones como medio de pago. Si no ten\xE9s eso, and\xE1 saliendo, porque de ac\xE1 no te llev\xE1s nada."
   lineID: 428
   multiLineIDs: 
   isBackground: 0
@@ -5584,7 +5580,7 @@ MonoBehaviour:
   isPlayer: 0
   playerID: -1
   speaker: {fileID: 661708621}
-  messageText: "Est\xE1 bien, aqu\xED tienes un disco de repuesto."
+  messageText: "Est\xE1 bien, ac\xE1 ten\xE9s un disco de repuesto."
   lineID: 449
   multiLineIDs: 
   isBackground: 0
@@ -7038,7 +7034,7 @@ MonoBehaviour:
   isPlayer: 0
   playerID: -1
   speaker: {fileID: 606722479}
-  messageText: "Mira, lo m\xE1s emocionante que me pas\xF3 en estos \xFAltimos milenios fue contar las pulgas en este bebedero."
+  messageText: "Mir\xE1, lo m\xE1s emocionante que me pas\xF3 en estos \xFAltimos milenios fue contar las pulgas en este bebedero."
   lineID: 352
   multiLineIDs: 
   isBackground: 0
@@ -8140,8 +8136,7 @@ MonoBehaviour:
   isPlayer: 1
   playerID: -1
   speaker: {fileID: 0}
-  messageText: Bueno, tengo unos cables. Son muy buenos, puedes usarlos para lo que
-    sea. Enchufar cosas, dar electricidad, usarlos como soga, para todo...
+  messageText: "Bueno, tengo unos cables. Son muy buenos, pod\xE9s usarlos para lo que sea. Enchufar cosas, dar electricidad, usarlos como soga, para todo..."
   lineID: 427
   multiLineIDs: 
   isBackground: 0
@@ -9887,7 +9882,7 @@ MonoBehaviour:
   isPlayer: 1
   playerID: -1
   speaker: {fileID: 0}
-  messageText: "\xBFMe lo prestas?"
+  messageText: "\xBFMe lo prest\xE1s?"
   lineID: 357
   multiLineIDs: 
   isBackground: 0
@@ -9947,8 +9942,7 @@ MonoBehaviour:
   isPlayer: 0
   playerID: -1
   speaker: {fileID: 661708621}
-  messageText: "S\xED, tengo de los que me dices, pero ac\xE1 yo no regalo las cosas,
-    ni\xF1o. \xBFQu\xE9 tienes para m\xED?"
+  messageText: "S\xED, tengo de los que me dec\xEDs, pero ac\xE1 yo no regalo las cosas, ni\xF1o. \xBFQu\xE9 ten\xE9s para m\xED?"
   lineID: 426
   multiLineIDs: 
   isBackground: 0
@@ -10239,8 +10233,7 @@ MonoBehaviour:
   isPlayer: 1
   playerID: -1
   speaker: {fileID: 0}
-  messageText: "Se te ve cansado. \xBFEntre toda la chatarra no tienes unos tapones
-    o algo para las orejas?"
+  messageText: "Se te ve cansado. \xBFEntre toda la chatarra no ten\xE9s unos tapones o algo para las orejas?"
   lineID: 416
   multiLineIDs: 
   isBackground: 0
@@ -11581,7 +11574,7 @@ MonoBehaviour:
   isPlayer: 0
   playerID: -1
   speaker: {fileID: 661708621}
-  messageText: "\xBFVienes a llevarte algo o a darme lecciones de vida?"
+  messageText: "\xBFVen\xEDs a llevarte algo o a darme lecciones de vida?"
   lineID: 422
   multiLineIDs: 
   isBackground: 0
@@ -11867,7 +11860,7 @@ MonoBehaviour:
   isPlayer: 1
   playerID: -1
   speaker: {fileID: 0}
-  messageText: "Morley, \xBFtienes algo parecido a esto?"
+  messageText: "Morley, \xBFten\xE9s algo parecido a esto?"
   lineID: 385
   multiLineIDs: 
   isBackground: 0
@@ -12848,8 +12841,7 @@ MonoBehaviour:
   isPlayer: 1
   playerID: -1
   speaker: {fileID: 0}
-  messageText: "No tengo idea lo que es eso ni si habla, pero al estar al lado del
-    \xE1cido tengo miedo de que sea o peligroso o adictivo."
+  messageText: "No tengo idea de lo que es eso ni si habla, pero al estar al lado del \xE1cido tengo miedo de que sea o peligroso o adictivo."
   lineID: 384
   multiLineIDs: 
   isBackground: 0
@@ -13070,8 +13062,7 @@ MonoBehaviour:
   isPlayer: 1
   playerID: -1
   speaker: {fileID: 0}
-  messageText: Se ve bastante guay, pero en la nave entra la cabeza del mono, o entro
-    yo.
+  messageText: Se ve bastante copado, pero en la nave entra la cabeza del mono, o entro yo.
   lineID: 400
   multiLineIDs: 
   isBackground: 0
@@ -13192,7 +13183,7 @@ MonoBehaviour:
   isPlayer: 1
   playerID: -1
   speaker: {fileID: 0}
-  messageText: "Tengo unos cables pelados que son un peligro. \xBFTienes algo?"
+  messageText: "Tengo unos cables pelados que son un peligro. \xBFTen\xE9s algo?"
   lineID: 432
   multiLineIDs: 
   isBackground: 0
@@ -13937,7 +13928,7 @@ MonoBehaviour:
   isPlayer: 0
   playerID: -1
   speaker: {fileID: 661708621}
-  messageText: "Buen d\xEDa ser\xE1 para ti o el perro."
+  messageText: "Buen d\xEDa ser\xE1 para vos o el perro."
   lineID: 411
   multiLineIDs: 
   isBackground: 0
@@ -15704,7 +15695,7 @@ MonoBehaviour:
   isPlayer: 1
   playerID: -1
   speaker: {fileID: 0}
-  messageText: "Debes tener muchos a\xF1os encima para hablar as\xED."
+  messageText: "Deb\xE9s tener muchos a\xF1os encima para hablar as\xED."
   lineID: 359
   multiLineIDs: 
   isBackground: 0
@@ -16494,7 +16485,7 @@ MonoBehaviour:
   isPlayer: 1
   playerID: -1
   speaker: {fileID: 0}
-  messageText: "No haces actividad f\xEDsica, \xBFverdad?"
+  messageText: "No hac\xE9s actividad f\xEDsica, \xBFverdad?"
   lineID: 362
   multiLineIDs: 
   isBackground: 0
@@ -16974,7 +16965,7 @@ MonoBehaviour:
   isPlayer: 1
   playerID: -1
   speaker: {fileID: 0}
-  messageText: "Tobby, ve por \xE9l."
+  messageText: "Tobby, and\xE1 a buscarlo."
   lineID: 372
   multiLineIDs: 
   isBackground: 0
@@ -17278,8 +17269,7 @@ MonoBehaviour:
   isPlayer: 0
   playerID: -1
   speaker: {fileID: 606722479}
-  messageText: "R\xEDe y el mundo r\xEDe contigo, ronca y dormir\xE1s solo. El que
-    roncaba era yo."
+  messageText: "Re\xED y el mundo r\xEDe con vos, ronc\xE1 y dormir\xE1s solo. El que roncaba era yo."
   lineID: 413
   multiLineIDs: 
   isBackground: 0
@@ -19153,7 +19143,7 @@ MonoBehaviour:
   isPlayer: 1
   playerID: -1
   speaker: {fileID: 0}
-  messageText: "\xBFPor qu\xE9 no sales a correr o jugar?"
+  messageText: "\xBFPor qu\xE9 no sal\xEDs a correr o jugar?"
   lineID: 343
   multiLineIDs: 
   isBackground: 0
@@ -20245,7 +20235,7 @@ MonoBehaviour:
   isPlayer: 1
   playerID: -1
   speaker: {fileID: 0}
-  messageText: "\xBFMe lo prestas un momento?"
+  messageText: "\xBFMe lo prest\xE1s un momento?"
   lineID: 370
   multiLineIDs: 
   isBackground: 0
@@ -20365,8 +20355,7 @@ MonoBehaviour:
   isPlayer: 1
   playerID: -1
   speaker: {fileID: 0}
-  messageText: "\xBFCrees que tu amo tiene lo que necesito para que mi nave vuelva
-    a funcionar?"
+  messageText: "\xBFCre\xE9s que tu amo tiene lo que necesito para que mi nave vuelva a funcionar?"
   lineID: 347
   multiLineIDs: 
   isBackground: 0
@@ -21166,7 +21155,7 @@ MonoBehaviour:
   isPlayer: 0
   playerID: -1
   speaker: {fileID: 661708621}
-  messageText: "Est\xE1 bien, aqu\xED tienes un disco de repuesto."
+  messageText: "Est\xE1 bien, ac\xE1 ten\xE9s un disco de repuesto."
   lineID: 440
   multiLineIDs: 
   isBackground: 0

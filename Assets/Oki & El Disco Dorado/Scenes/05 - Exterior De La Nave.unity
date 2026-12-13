@@ -169,8 +169,7 @@ MonoBehaviour:
   isPlayer: 1
   playerID: -1
   speaker: {fileID: 0}
-  messageText: "Mi planta de morrones. Qui\xE9n iba a creer que logr\xE9 ingeni\xE1rmelas
-    para sacar una planta sin arreglar la nave."
+  messageText: "Mi planta de morrones. \xBFQui\xE9n iba a creer que lograr\xEDa ingeni\xE1rmelas para sacar una planta sin arreglar la nave?"
   lineID: 305
   multiLineIDs: 
   isBackground: 0
@@ -4995,7 +4994,7 @@ MonoBehaviour:
   isPlayer: 1
   playerID: -1
   speaker: {fileID: 0}
-  messageText: Bien. Ahora tengo una antena con unos cables colgando. Y una rama.
+  messageText: Bien. Ahora tengo una antena con unos cables colgando. Y una ramita.
   lineID: 226
   multiLineIDs: 
   isBackground: 0
@@ -6099,8 +6098,7 @@ MonoBehaviour:
   isPlayer: 1
   playerID: -1
   speaker: {fileID: 0}
-  messageText: "Mi planta de morrones. Qui\xE9n iba a creer que logr\xE9 ingeni\xE1rmelas
-    para sacar una planta sin arreglar la nave."
+  messageText: "Mi planta de morrones. \xBFQui\xE9n iba a creer que lograr\xEDa ingeni\xE1rmelas para sacar una planta sin arreglar la nave?"
   lineID: 310
   multiLineIDs: 
   isBackground: 0
@@ -8442,8 +8440,7 @@ MonoBehaviour:
   isPlayer: 1
   playerID: -1
   speaker: {fileID: 0}
-  messageText: "Mi planta de morrones. Qui\xE9n iba a creer que logr\xE9 ingeni\xE1rmelas
-    para sacar una planta sin arreglar la nave."
+  messageText: "Mi planta de morrones. \xBFQui\xE9n iba a creer que lograr\xEDa ingeni\xE1rmelas para sacar una planta sin arreglar la nave?"
   lineID: 280
   multiLineIDs: 
   isBackground: 0
@@ -8850,8 +8847,7 @@ MonoBehaviour:
   isPlayer: 1
   playerID: -1
   speaker: {fileID: 0}
-  messageText: "Mi planta de morrones. Qui\xE9n iba a creer que logr\xE9 ingeni\xE1rmelas
-    para sacar una planta sin arreglar la nave."
+  messageText: "Mi planta de morrones. \xBFQui\xE9n iba a creer que lograr\xEDa ingeni\xE1rmelas para sacar una planta sin arreglar la nave?"
   lineID: 271
   multiLineIDs: 
   isBackground: 0
@@ -9669,8 +9665,7 @@ MonoBehaviour:
   isPlayer: 1
   playerID: -1
   speaker: {fileID: 0}
-  messageText: "Mi planta de morrones. Qui\xE9n iba a creer que logr\xE9 ingeni\xE1rmelas
-    para sacar una planta sin arreglar la nave."
+  messageText: "Mi planta de morrones. \xBFQui\xE9n iba a creer que lograr\xEDa ingeni\xE1rmelas para sacar una planta sin arreglar la nave?"
   lineID: -1
   multiLineIDs: 
   isBackground: 0
@@ -23164,8 +23159,7 @@ MonoBehaviour:
   isPlayer: 1
   playerID: -1
   speaker: {fileID: 0}
-  messageText: "\xBFQu\xE9 me cuentas? Ahora tengo un disco roto... pero limpio.
-    Esto ya tiene otro color."
+  messageText: "\xBFQu\xE9 me cont\xE1s? Ahora tengo un disco roto... pero limpio. Esto ya tiene otro color."
   lineID: 274
   multiLineIDs: 
   isBackground: 0
@@ -26016,7 +26010,7 @@ MonoBehaviour:
   isPlayer: 1
   playerID: -1
   speaker: {fileID: 0}
-  messageText: Venga, morroncito.
+  messageText: "Ven\xED, morroncito."
   lineID: 262
   multiLineIDs: 
   isBackground: 0

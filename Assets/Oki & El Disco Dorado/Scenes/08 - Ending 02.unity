@@ -626,12 +626,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "Mientras tanto, en el centro de radares del \"\xC1rea 51\".\r\n\n- \xA1Supervisor,
-    supervisoooooor, tengo algo, tengo algo!\n\n- \u201CGe faso, gue so, je es brost
-    aje gog\u201D\r\n\n- No entiendo nada.\r\n\n- \xBFQu\xE9 pas\xF3? \xBFA d\xF3nde
-    se dirige el objeto?\n\n- \xBFSon los rusos? \xBFlos japoneses?, o... \xBFes
-    un ovni...?\n\n\n\nEl supervisor 24 levanta la bocina de tel\xE9fono que est\xE1
-    en la mesa:\n\n- Se\xF1or, hemos encontrado ALGO."
+  m_Text: "Mientras tanto, en el centro de radares del \"\xC1rea 51\".\r\n\n- \xA1Supervisor, supervisoooooor, tengo algo, tengo algo!\n\n- \u201CGe faso, gue so, je es brost aje gog\u201D\r\n\n- No entiendo nada.\r\n\n- \xBFQu\xE9 pas\xF3? \xBFA d\xF3nde se dirige el objeto?\n\n- \xBFSon los rusos? \xBFLos japoneses? \xBFO... es un ovni...?\n\n\n\nEl supervisor 24 levanta la bocina de tel\xE9fono que est\xE1 en la mesa:\n\n- Se\xF1or, hemos encontrado ALGO."
 --- !u!222 &1587484656
 CanvasRenderer:
   m_ObjectHideFlags: 0

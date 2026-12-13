@@ -4259,9 +4259,9 @@ MonoBehaviour:
   onTexture: {fileID: 0}
   offTexture: {fileID: 0}
   uiSelectableHideStyle: 0
-  onText: On
+  onText: "S\xED"
   onTextLineID: 520
-  offText: On
+  offText: No
   offTextLineID: 521
 --- !u!114 &936922780603478195
 MonoBehaviour:

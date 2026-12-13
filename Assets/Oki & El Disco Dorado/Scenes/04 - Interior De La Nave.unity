@@ -10696,8 +10696,7 @@ MonoBehaviour:
   isPlayer: 1
   playerID: -1
   speaker: {fileID: 0}
-  messageText: "Pero... antes debo reparar la nave. Tendr\xEDa que haber escuchado
-    a mi madre cuando me dec\xEDa que no deje las cosas para el final."
+  messageText: "Pero... antes debo reparar la nave. Tendr\xEDa que haber escuchado a mi madre cuando me dec\xEDa que no dejara las cosas para el final."
   lineID: 186
   multiLineIDs: 
   isBackground: 0
@@ -12291,7 +12290,7 @@ MonoBehaviour:
   isPlayer: 1
   playerID: -1
   speaker: {fileID: 0}
-  messageText: "\xA1NAVE, marca las coordenadas de la Tierra!"
+  messageText: "\xA1NAVE, marc\xE1 las coordenadas de la Tierra!"
   lineID: 194
   multiLineIDs: 
   isBackground: 0
@@ -13192,7 +13191,7 @@ MonoBehaviour:
   isPlayer: 1
   playerID: -1
   speaker: {fileID: 0}
-  messageText: Para cambiar entre acciones, "click derecho".
+  messageText: Para cambiar entre acciones, "clic derecho".
   lineID: 200
   multiLineIDs: 
   isBackground: 0
@@ -14245,8 +14244,7 @@ MonoBehaviour:
   isPlayer: 1
   playerID: -1
   speaker: {fileID: 0}
-  messageText: "Si quiero adelantar di\xE1logos, \"click izquierdo\". Si quiero pasar
-    de escena r\xE1pido, \"doble click izquierdo\"."
+  messageText: "Si quiero adelantar di\xE1logos, \"clic izquierdo\". Si quiero pasar de escena r\xE1pido, \"doble clic izquierdo\"."
   lineID: 201
   multiLineIDs: 
   isBackground: 0
@@ -16024,8 +16022,7 @@ MonoBehaviour:
   isPlayer: 1
   playerID: -1
   speaker: {fileID: 0}
-  messageText: "\"Am\xEDguese con su inventario. Obs\xE9rvelo con click derecho o
-    selecci\xF3nelo con el izquierdo\"."
+  messageText: "\"Am\xEDguese con su inventario. Obs\xE9rvelo con clic derecho o selecci\xF3nelo con el izquierdo\"."
   lineID: 206
   multiLineIDs: 
   isBackground: 0
@@ -16260,8 +16257,7 @@ MonoBehaviour:
   isPlayer: 1
   playerID: -1
   speaker: {fileID: 0}
-  messageText: Para caminar, utilizar "click izquierdo". Para correr, "doble click
-    izquierdo".
+  messageText: Para caminar, utilizar "clic izquierdo". Para correr, "doble clic izquierdo".
   lineID: 199
   multiLineIDs: 
   isBackground: 0
@@ -16381,7 +16377,7 @@ MonoBehaviour:
   isPlayer: 1
   playerID: -1
   speaker: {fileID: 0}
-  messageText: "Estos cables me van a venir bien para reparar la nave. \xA1Venga!"
+  messageText: "Estos cables me van a venir bien para reparar la nave. \xA1Vengan con pap\xE1!"
   lineID: 136
   multiLineIDs: 
   isBackground: 0
@@ -20537,7 +20533,7 @@ MonoBehaviour:
   interactionSource: 0
   limitToCamera: {fileID: 0}
   interactiveBoundary: {fileID: 0}
-  hotspotName: Caramelo Mentol
+  hotspotName: Tik Tak
   lineID: 585
   highlight: {fileID: 0}
   walkToMarker: {fileID: 1434765653}
@@ -22493,8 +22489,7 @@ MonoBehaviour:
   isPlayer: 1
   playerID: -1
   speaker: {fileID: 0}
-  messageText: "\"Combinar objetos del inventario es tan f\xE1cil como seleccionar
-    uno y clickear sobre otro.\""
+  messageText: "\"Combinar objetos del inventario es tan f\xE1cil como seleccionar uno y hacer clic sobre otro.\""
   lineID: 204
   multiLineIDs: 
   isBackground: 0

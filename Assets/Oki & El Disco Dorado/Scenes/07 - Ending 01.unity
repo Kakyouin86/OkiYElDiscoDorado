@@ -632,15 +632,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 616309c71b154a3dbcb97b1412140a72, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  english: 'The words of peace, love and happiness have left Oki baffled.
-
-
-
-    With
-    his ship repaired, and no longer needing fertilizer, he resets his course for
-    Earth, because his obsession is hopeless...
-
-
-
-    ...curiosity and excitement
-    overwhelm him.'
+  english: "The words of peace, love and happiness have left Oki baffled.\n\n\nWith his ship repaired, and no longer needing fertilizer, he resets his course for Earth, because his obsession is incurable...\n\n\n...curiosity and excitement overwhelm him."
