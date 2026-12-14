@@ -13,5 +13,6 @@ MonoBehaviour:
   m_Name: OkiSettings
   m_EditorClassIdentifier: 
   cheatPanel: 1
+  cheatPanelKey: 283
   openingSkip: 0
   socialIcons: 0
