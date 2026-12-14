@@ -72,7 +72,7 @@ public class UnusedAssetAnalyzerWindow : EditorWindow
     private static void Open()
     {
         var w = GetWindow<UnusedAssetAnalyzerWindow>("Unused Asset Analyzer");
-        var main = EditorGUIUtility.GetMainWindowPosition();
+        var main = SharedToolsStyles.MainWindowPosition();   // (2026-12-13 #TOOLS-PORT19) also Unity 2019
         w.position = new Rect(
             main.x + (main.width - 560) * 0.5f,
             main.y + (main.height - 640) * 0.5f,

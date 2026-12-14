@@ -27,6 +27,32 @@ public static class SharedToolsProject
     /// <summary>(Rev-2026-12-11 #TOOLS-SYNC2) Tools ▸ Diagnostics (GameDiagnosticsMenu); Diagnostics Settings is the next
     /// number. This game: the top of Tools, above the Checkers block.</summary>
     public const int DiagnosticsMenuPriority = -2;
+    // ── Tools ▸ Build (BuildAllPlatformsTools, Rev-2026-12-13 #BUILD-ALL1 / #BUILD-ALL2) ────────────────────────
+    /// <summary>Tools ▸ Build items: their own section at the end of Tools (2000). Every item opens the Build window first.</summary>
+    // (#BUILD-ALL6) Leo: "yo creo que los build deben tener su PROPIA SECCION separadas por barra, en todos los proyectos".
+    // 2000 = the last section of Tools, after the line Unity draws when two neighbours differ by more than 10 (items with no
+    // number, e.g. plugins, sit at 1000). Same number in every project.
+    public const int BuildMenuPriority = 2000;
+    public const string BuildMenuAll = "Tools/Build: All Platforms (Windows, Mac, Linux, Web)";
+    public const string BuildMenuWindows = "Tools/Build: for Windows";
+    public const string BuildMenuMac = "Tools/Build: for Mac";
+    public const string BuildMenuLinux = "Tools/Build: for Linux";
+    public const string BuildMenuWeb = "Tools/Build: for Web (WebGL)";
+    /// <summary>The Build window's default Name ("" = Player Settings ▸ Product Name): "Oki Y El Disco Dorado v1.0 (Windows).zip". The
+    /// window remembers what was typed last; its Defaults button goes back to this and Player Settings ▸ Version.</summary>
+    public const string BuildFileName = "Oki Y El Disco Dorado";
+    /// <summary>Default output folder, under the project (git ignores Builds/).</summary>
+    public const string BuildOutputFolder = "Builds";
+    /// <summary>Spanish of the Mac readme that goes in the Mac build: voseo, like the game's Spanish.</summary>
+    public const bool BuildReadmeVoseo = true;
+    /// <summary>Extra line at the top of the Build window ("" = none).</summary>
+    public const string BuildNote = "";
+    /// <summary>The scenes of the build; null = the enabled scenes of Build Settings (as File ▸ Build).</summary>
+    public static string[] BuildScenes() { return null; }
+    /// <summary>Runs once before the first platform; false = do not build. This game: nothing to set.</summary>
+    public static bool BeforeBuilds() { return true; }
+    /// <summary>Runs once after the last platform (also when a build failed). This game: nothing to put back.</summary>
+    public static void AfterBuilds() { }
 
     // ── Trailer Tools (GameTrailerTools) ─────────────────────────────────────────────────────
     /// <summary>Drift Speed in world units per second. Oki's gameplay cameras are about 10 units tall (orthographic

@@ -23,7 +23,7 @@ public class MissingScriptsCleanerWindow : EditorWindow
     public static void ShowWindow()
     {
         var w = GetWindow<MissingScriptsCleanerWindow>("Missing Scripts Cleaner");
-        var main = EditorGUIUtility.GetMainWindowPosition();
+        var main = SharedToolsStyles.MainWindowPosition();   // (2026-12-13 #TOOLS-PORT19) also Unity 2019
         w.position = new Rect(
             main.x + (main.width  - 520) * 0.5f,
             main.y + (main.height - 540) * 0.5f,

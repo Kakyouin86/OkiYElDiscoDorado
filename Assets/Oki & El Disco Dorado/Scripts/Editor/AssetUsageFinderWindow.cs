@@ -14,7 +14,7 @@ public class AssetUsageFinderWindow : EditorWindow
     static void Open()
     {
         var w = GetWindow<AssetUsageFinderWindow>("Find Asset References");
-        var main = EditorGUIUtility.GetMainWindowPosition();
+        var main = SharedToolsStyles.MainWindowPosition();   // (2026-12-13 #TOOLS-PORT19) also Unity 2019
         w.position = new Rect(
             main.x + (main.width  - 820) * 0.5f,
             main.y + (main.height - 560) * 0.5f,

@@ -247,32 +247,35 @@ public static class MissingReferenceCheckerTools
 
             // (Rev-2026-11-06 #NC-FIX-NC9-7) Disposed right after the walk (was one undisposed native object per
             // component of every prefab, freed only by the finalizer).
-            using SerializedObject so = new SerializedObject(comp);
-            SerializedProperty prop = so.GetIterator();
-            // (Rev-2026-09-01 #AT-1 / Rev-2026-10-03 #OCE-3) Walk INTO arrays, lists and nested
-            // [Serializable] classes (e.g. HitPoint entries). It used to call NextVisible(false) after
-            // the first step, so references inside them were never checked and Play printed "all
-            // clear" anyway. Arrays of plain values (float[], Vector3[]...) are skipped: they can't
-            // hold a reference and can be huge. (Rev-2026-11-05 #TOOLS-SYNC) One older copy used to enter
-            // every non-reference property, plain-value arrays included; now ShouldEnter everywhere.
-            // (Rev-2026-11-06 #NC-FIX-NC9-7) Next, not NextVisible: [HideInInspector] serialized fields (e.g.
-            // a menu screen's hidden material field) were never visited, so a missing reference there was never
-            // reported. The prefab-link fields every object has are skipped (a broken prefab link is not a field).
-            bool enterChildren = true;
-            while (prop.Next(enterChildren))
+            // (2026-12-13 #TOOLS-PORT19) C# 7.3 syntax, so the same file also compiles in Unity 2019. (a using block, not a using declaration)
+            using (SerializedObject so = new SerializedObject(comp))
             {
-                enterChildren = ShouldEnter(prop);
-                if (prop.propertyType != SerializedPropertyType.ObjectReference)
-                    continue;
-                if (s_prefabLinkPaths.Contains(prop.propertyPath))
-                    continue;
-
-                if (prop.objectReferenceValue == null && prop.objectReferenceInstanceIDValue != 0)
+                SerializedProperty prop = so.GetIterator();
+                // (Rev-2026-09-01 #AT-1 / Rev-2026-10-03 #OCE-3) Walk INTO arrays, lists and nested
+                // [Serializable] classes (e.g. HitPoint entries). It used to call NextVisible(false) after
+                // the first step, so references inside them were never checked and Play printed "all
+                // clear" anyway. Arrays of plain values (float[], Vector3[]...) are skipped: they can't
+                // hold a reference and can be huge. (Rev-2026-11-05 #TOOLS-SYNC) One older copy used to enter
+                // every non-reference property, plain-value arrays included; now ShouldEnter everywhere.
+                // (Rev-2026-11-06 #NC-FIX-NC9-7) Next, not NextVisible: [HideInInspector] serialized fields (e.g.
+                // a menu screen's hidden material field) were never visited, so a missing reference there was never
+                // reported. The prefab-link fields every object has are skipped (a broken prefab link is not a field).
+                bool enterChildren = true;
+                while (prop.Next(enterChildren))
                 {
-                    missingReferences++;
-                    Debug.LogWarning($"<color=yellow><b>[MissingReferenceChecker]</b></color> Missing reference: " +
-                                     $"<b>{comp.GetType().Name}.{prop.propertyPath}</b> on <b>{GetHierarchyPath(go)}</b> ({context})", go);
-                    reportLines.Add($"Missing reference: {comp.GetType().Name}.{prop.propertyPath} on {GetHierarchyPath(go)} ({context})");
+                    enterChildren = ShouldEnter(prop);
+                    if (prop.propertyType != SerializedPropertyType.ObjectReference)
+                        continue;
+                    if (s_prefabLinkPaths.Contains(prop.propertyPath))
+                        continue;
+
+                    if (prop.objectReferenceValue == null && prop.objectReferenceInstanceIDValue != 0)
+                    {
+                        missingReferences++;
+                        Debug.LogWarning($"<color=yellow><b>[MissingReferenceChecker]</b></color> Missing reference: " +
+                                         $"<b>{comp.GetType().Name}.{prop.propertyPath}</b> on <b>{GetHierarchyPath(go)}</b> ({context})", go);
+                        reportLines.Add($"Missing reference: {comp.GetType().Name}.{prop.propertyPath} on {GetHierarchyPath(go)} ({context})");
+                    }
                 }
             }
         }
