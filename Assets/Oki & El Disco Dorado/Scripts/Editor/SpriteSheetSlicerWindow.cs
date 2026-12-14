@@ -38,7 +38,7 @@ public class SpriteSheetSlicerWindow : EditorWindow
     {
         var w = GetWindow<SpriteSheetSlicerWindow>("Sprite Sheet Slicer");
         const float ww = 500f, wh = 660f;
-        var main = EditorGUIUtility.GetMainWindowPosition();
+        var main = SharedToolsStyles.MainWindowPosition();   // (2026-12-13 #TOOLS-PORT19) also Unity 2019
         w.position = new Rect(main.x + (main.width - ww) * 0.5f, main.y + (main.height - wh) * 0.5f, ww, wh);
         w.minSize = new Vector2(380f, 400f);
         w.Show();
@@ -473,19 +473,23 @@ public class SpriteSheetSlicerWindow : EditorWindow
         return string.Join("\n", parts);
     }
 
-    private static Vector2 PivotFromAlignment(SpriteAlignment a) => a switch
+    // (2026-12-13 #TOOLS-PORT19) C# 7.3 syntax, so the same file also compiles in Unity 2019.
+    private static Vector2 PivotFromAlignment(SpriteAlignment a)
     {
-        SpriteAlignment.TopLeft      => new Vector2(0f,   1f),
-        SpriteAlignment.TopCenter    => new Vector2(0.5f, 1f),
-        SpriteAlignment.TopRight     => new Vector2(1f,   1f),
-        SpriteAlignment.LeftCenter   => new Vector2(0f,   0.5f),
-        SpriteAlignment.Center       => new Vector2(0.5f, 0.5f),
-        SpriteAlignment.RightCenter  => new Vector2(1f,   0.5f),
-        SpriteAlignment.BottomLeft   => new Vector2(0f,   0f),
-        SpriteAlignment.BottomCenter => new Vector2(0.5f, 0f),
-        SpriteAlignment.BottomRight  => new Vector2(1f,   0f),
-        _                            => new Vector2(0.5f, 0.5f)
-    };
+        switch (a)
+        {
+            case SpriteAlignment.TopLeft: return new Vector2(0f,   1f);
+            case SpriteAlignment.TopCenter: return new Vector2(0.5f, 1f);
+            case SpriteAlignment.TopRight: return new Vector2(1f,   1f);
+            case SpriteAlignment.LeftCenter: return new Vector2(0f,   0.5f);
+            case SpriteAlignment.Center: return new Vector2(0.5f, 0.5f);
+            case SpriteAlignment.RightCenter: return new Vector2(1f,   0.5f);
+            case SpriteAlignment.BottomLeft: return new Vector2(0f,   0f);
+            case SpriteAlignment.BottomCenter: return new Vector2(0.5f, 0f);
+            case SpriteAlignment.BottomRight: return new Vector2(1f,   0f);
+            default: return new Vector2(0.5f, 0.5f);
+        }
+    }
 }
 
 /// <summary>

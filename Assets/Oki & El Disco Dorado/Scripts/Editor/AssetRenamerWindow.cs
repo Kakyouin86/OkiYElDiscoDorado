@@ -60,7 +60,7 @@ public class AssetRenamerWindow : EditorWindow
     public static void ShowWindow()
     {
         var w = GetWindow<AssetRenamerWindow>("Asset Renamer");
-        var main = EditorGUIUtility.GetMainWindowPosition();
+        var main = SharedToolsStyles.MainWindowPosition();   // (2026-12-13 #TOOLS-PORT19) also Unity 2019
         w.position = new Rect(
             main.x + (main.width  - 520) * 0.5f,
             main.y + (main.height - 620) * 0.5f,
@@ -220,13 +220,17 @@ public class AssetRenamerWindow : EditorWindow
         }
     }
 
-    private static string KindLabel(AssetKind kind) => kind switch
+    // (2026-12-13 #TOOLS-PORT19) C# 7.3 syntax, so the same file also compiles in Unity 2019.
+    private static string KindLabel(AssetKind kind)
     {
-        AssetKind.Animator => "[ctrl]",
-        AssetKind.AnimClip => "[anim]",
-        AssetKind.Prefab   => "[pfb]",
-        _                  => "[file]"
-    };
+        switch (kind)
+        {
+            case AssetKind.Animator: return "[ctrl]";
+            case AssetKind.AnimClip: return "[anim]";
+            case AssetKind.Prefab:   return "[pfb]";
+            default:                 return "[file]";
+        }
+    }
 
     // ── Options ───────────────────────────────────────────────────────────────
 
@@ -678,7 +682,7 @@ public class AssetRenamerWindow : EditorWindow
             foreach (Object o in dirtied)   // (Rev-2026-11-05 #FULL-FIX-R5-7 / A5-4) was AssetDatabase.SaveAssets()
             {
                 if (o != null)
-                    AssetDatabase.SaveAssetIfDirty(o);
+                    SharedToolsStyles.SaveAssetIfDirty(o);   // (2026-12-13 #TOOLS-PORT19)
             }
         }
         finally

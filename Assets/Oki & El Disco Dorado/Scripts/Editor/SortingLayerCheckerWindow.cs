@@ -63,7 +63,7 @@ public class SortingLayerCheckerWindow : EditorWindow
     {
         var w = GetWindow<SortingLayerCheckerWindow>("Sorting Layer Checker");
         w.minSize = new Vector2(420, 280);
-        var main = EditorGUIUtility.GetMainWindowPosition();
+        var main = SharedToolsStyles.MainWindowPosition();   // (2026-12-13 #TOOLS-PORT19) also Unity 2019
         w.position = new Rect(
             main.x + (main.width  - 580) * 0.5f,
             main.y + (main.height - 480) * 0.5f,
