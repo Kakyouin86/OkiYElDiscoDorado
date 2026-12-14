@@ -462,3 +462,13 @@ Leo: "Necesito en TOOLS que me habilites lo de buildear en los 4 tipos ... Cosa 
 - **Checked:** batch import + compile with 2020.3.49f1, 0 errors; Tools shows the five items after Asset Renamer; the Windows, Mac, Linux and WebGL modules are installed. Not built in this project yet (the same file built all four platforms end to end elsewhere the same day, and the window version built from the command line).
 - **To test (Leo):** Tools ▸ Build: All Platforms: the window shows "Oki Y El Disco Dorado" and 2.0; Build 4 platforms; at the end four zips in `Builds/`; unzip Windows and play to the main menu; open the window again: it shows what you typed.
 - **To undo:** delete `Scripts/Editor/BuildAllPlatformsTools.cs` (+ `.meta`) and the Build* members of `SharedToolsProject.cs`.
+
+## 33. The cheat panel key is F2 by default, not F1 (#CHEAT-KEY2, 2026-12-14)
+
+Leo, 2026-12-14: "El f1 colisiona con Chrome....... deberiamos poner alguna tecla que no joda con los browsers", then "Dale, F2 para TODOS los juegos. TODOS!!!"
+
+- **OkiSettings ▸ Cheat Panel Key** now defaults to **F2** (was F1). F1 opens the browser's help page on the web build (Chrome, Edge, Firefox). F2 does nothing in Chrome, Firefox, Edge or Safari, and it is a plain key on a Spanish keyboard.
+- Only the default changed: the panel, Esc / a click outside, and the places that ignore the key (Press Start, logo, skip screens) work as in #CHEAT-KEY1 with whatever key the setting holds. The panel title and "Close the panel with …" show F2.
+- Files: Assets/Oki & El Disco Dorado/Scripts/OkiSettings.cs (default, tooltip, fallback key), OkiCheatPanel.cs (comments). Assets/Resources/OkiSettings.asset (now saves cheatPanelKey 283 = F2; see the note below).
+- To test: Play: F2 opens and closes the panel, F1 does nothing. In the web build on itch, F2 opens the panel and Chrome does not open its help page.
+- **Why the settings asset now stores the key (2026-12-14):** a batch build made right after this change can still use F1 (F2 then counts as an ordinary key). The settings asset had never saved Cheat Panel Key, and a batch build loads the asset with the previous scripts (F1) before they recompile; that value survived the reload and went into the build. Writing the key into the asset (Unity saved it: cheatPanelKey 283) makes every build read F2.

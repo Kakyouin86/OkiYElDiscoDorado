@@ -73,7 +73,7 @@ public class OkiCheatPanel : MonoBehaviour
 
     public static bool IsOpen { get { return open; } }
 
-    /// <summary>(2026-12-12 #CHEAT-KEY1) The key that opens / closes the panel (OkiSettings > Cheat Panel Key, F1 by default).</summary>
+    /// <summary>(2026-12-12 #CHEAT-KEY1) The key that opens / closes the panel (OkiSettings > Cheat Panel Key, F2 by default).</summary>
     public static KeyCode CheatKey { get { return OkiSettings.CheatPanelKey; } }
 
     /// <summary>The key's name for the panel's texts ("F1").</summary>
@@ -155,7 +155,7 @@ public class OkiCheatPanel : MonoBehaviour
         KeepWalk();
         AutoSkip();
 
-        if (Input.GetKeyDown(CheatKey))   // (#CHEAT-KEY1) Cheat Panel Key in OkiSettings (F1 by default)
+        if (Input.GetKeyDown(CheatKey))   // (#CHEAT-KEY1) Cheat Panel Key in OkiSettings (F2 by default)
             SetOpen(!open);
 
         if (open)
