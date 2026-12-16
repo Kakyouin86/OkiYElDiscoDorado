@@ -49,6 +49,8 @@ using UnityEngine;
 /// a <see cref="Profile"/> it registers from an [InitializeOnLoad] class (RegisterProfile), with its own Tools items that call
 /// <see cref="BuildAllPlatformsWindow.Open(bool[], string)"/> with the profile's Id. A profile has its own scenes, steps
 /// before and after, name, output folder, window note and remembered values. Command line: -buildProfile &lt;Id&gt;.</para>
+/// <para>(#BUILD-ALL10) A set with TickOf has no Tools items: it is a tick box in the Build window of the set it names ("" =
+/// the project's own). Ticked, the window builds that set, with its own name and folder; it opens unticked every time.</para>
 /// </summary>
 public static class BuildAllPlatformsTools
 {
@@ -108,6 +110,12 @@ public static class BuildAllPlatformsTools
         public Func<bool> Before;
         /// <summary>After the last platform, also when one failed. Null = nothing.</summary>
         public Action After;
+        /// <summary>(#BUILD-ALL10) The Id of the set whose Build window shows this one as a tick box; null = not a tick box.</summary>
+        public string TickOf;
+        /// <summary>(#BUILD-ALL10) The tick box's text and tooltip.</summary>
+        public string TickLabel = "", TickTip = "";
+        /// <summary>(#BUILD-ALL10) The set's own fields, drawn under its tick box while it is ticked (EditorGUILayout). Null = none.</summary>
+        public Action TickOptions;
     }
 
     private static readonly Dictionary<string, Profile> s_profiles = new Dictionary<string, Profile>();
@@ -132,6 +140,15 @@ public static class BuildAllPlatformsTools
             };
         Profile p;
         return s_profiles.TryGetValue(id, out p) ? p : null;
+    }
+
+    /// <summary>(#BUILD-ALL10) The sets shown as tick boxes in the Build window of this set.</summary>
+    internal static List<Profile> TicksOf(string id)
+    {
+        List<Profile> ticks = new List<Profile>();
+        foreach (Profile p in s_profiles.Values) if (p.TickOf != null && p.TickOf == id) ticks.Add(p);
+        ticks.Sort((a, b) => string.CompareOrdinal(a.Id, b.Id));
+        return ticks;
     }
 
     // Alphabetical block of Tools (#TOOLS-ALPHA1); names and number per game in SharedToolsProject.
@@ -637,6 +654,20 @@ public class BuildAllPlatformsWindow : EditorWindow
         w.Focus();
     }
 
+    /// <summary>(#BUILD-ALL10) The tick box: from here on the window builds this set, with that set's name and folder. The
+    /// version, the platforms and the zip stay as they are.</summary>
+    private void SwitchTo(string id)
+    {
+        BuildAllPlatformsTools.Profile set = BuildAllPlatformsTools.GetProfile(id);
+        if (set == null) return;
+        profile = set.Id;
+        titleContent = new GUIContent(string.IsNullOrEmpty(set.Title) ? "Build" : "Build: " + set.Title);
+        buildName = EditorPrefs.GetString(BuildAllPlatformsTools.PrefKey("Name", profile), BuildAllPlatformsTools.DefaultName(set));
+        output = EditorPrefs.GetString(BuildAllPlatformsTools.PrefKey("Output", profile), BuildAllPlatformsTools.DefaultOutput(set));
+        GUI.FocusControl(null);
+        Repaint();
+    }
+
     private void OnGUI()
     {
         if (ticked == null || ticked.Length != 4) ticked = new bool[4];
@@ -647,6 +678,18 @@ public class BuildAllPlatformsWindow : EditorWindow
 
         scroll = EditorGUILayout.BeginScrollView(scroll);
         if (!string.IsNullOrEmpty(set.Note)) EditorGUILayout.HelpBox(set.Note, MessageType.Info);
+        string baseId = set.TickOf ?? set.Id;   // (#BUILD-ALL10)
+        foreach (BuildAllPlatformsTools.Profile tick in BuildAllPlatformsTools.TicksOf(baseId))
+        {
+            bool on = set.Id == tick.Id;
+            if (EditorGUILayout.ToggleLeft(new GUIContent(tick.TickLabel, tick.TickTip), on) == on)
+            {
+                if (on && tick.TickOptions != null) tick.TickOptions();
+                continue;
+            }
+            SwitchTo(on ? baseId : tick.Id);
+            GUIUtility.ExitGUI();   // the rest of the window is drawn again, for the other set
+        }
 
         EditorGUILayout.LabelField("File names", EditorStyles.boldLabel);
         buildName = EditorGUILayout.TextField(new GUIContent("Name", "The game's name in the folders, zips and executables, e.g. \"" + defaultName + "\". & # % ? + are converted for the files (& becomes Y): they break the web build."), buildName);
