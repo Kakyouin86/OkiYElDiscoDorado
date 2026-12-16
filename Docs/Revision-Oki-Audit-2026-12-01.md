@@ -472,3 +472,20 @@ Leo, 2026-12-14: "El f1 colisiona con Chrome....... deberiamos poner alguna tecl
 - Files: Assets/Oki & El Disco Dorado/Scripts/OkiSettings.cs (default, tooltip, fallback key), OkiCheatPanel.cs (comments). Assets/Resources/OkiSettings.asset (now saves cheatPanelKey 283 = F2; see the note below).
 - To test: Play: F2 opens and closes the panel, F1 does nothing. In the web build on itch, F2 opens the panel and Chrome does not open its help page.
 - **Why the settings asset now stores the key (2026-12-14):** a batch build made right after this change can still use F1 (F2 then counts as an ordinary key). The settings asset had never saved Cheat Panel Key, and a batch build loads the asset with the previous scripts (F1) before they recompile; that value survived the reload and went into the build. Writing the key into the asset (Unity saved it: cheatPanelKey 283) makes every build read F2.
+
+## 34. itch.io: builds of December 15 (#OKI-ITCH7, 2026-12-15)
+
+Leo: "subir las nuevas builds [...] y editá el Last Updated. NO RENOMBRES los zip."
+
+- **Uploaded** with the web uploader from `Builds/`, names untouched; itch swapped each same-name file:
+  - `Oki Y El Disco Dorado v2.0 (Windows).zip`: 219,134,919 bytes, SHA-256 `21340b80…8b6a`, upload 21473137
+  - `Oki Y El Disco Dorado v2.0 (Mac).zip`: 228,974,360 bytes, SHA-256 `bb6eae87…af0a`, upload 21473204
+  - `Oki Y El Disco Dorado v2.0 (Linux).zip`: 233,626,277 bytes, SHA-256 `5293182e…dac4`, upload 21473253
+  - `Oki Y El Disco Dorado v2.0 (Web).zip`: 197,012,918 bytes, SHA-256 `a2833da8…6988`, upload 21473305
+- "Played in the browser" ticked again on the Web zip (itch drops it). $5.00 suggested, 960x600, autostart and fullscreen button unchanged.
+- **"Mobile friendly" turned off** (Leo: "marcalos como tal si NO lo son"): it was on, but the game is set up for mouse and keyboard, the page text already says it does not run on phones, and Unity's web page shows "WebGL builds are not supported on mobile devices" there. To undo: Edit game > Frame options > Mobile friendly.
+- **Last update:** December 14 became **15 de diciembre de 2026 / December 15, 2026**. The only other text change is below.
+- **Development time** (Leo), new line under Last update: "Tiempo de desarrollo: 3 meses." / "Development time: 3 months." (Leo: "Oki poné 3 meses") = July 2021 (start, from the GitHub repo description; the first commit, 2021-09-01, is later) to release (2021-10-22). Later updates do not count.
+- **Checked live:** three downloads with Leo's names, the new date, and the web game starts by itself and reaches the main menu. The desktop zips passed a zip integrity test. Leo tested (2026-12-15): F2 opens the cheat panel on the web; a second copy of the Windows build does not stay open (Force Single Instance). Mac and Linux not run.
+- **Saved copies:** `Marketing/Itch.io Page/Description (itch).html` and `Description.html` have the same text as the live page (compared 2026-12-15).
+- **To undo:** the replaced files are gone from itch; upload an older zip with the same name and set the date back.
