@@ -210,5 +210,16 @@ public static class SharedToolsProject
     /// asset; Adventure Creator's managers and ActionList assets are third-party and excluded by namespace).
     /// </summary>
     public static bool IsContentAsset(System.Type type) => false;
+
+    /// <summary>(2026-12-16 #SOCIAL-LIVE1) SocialIconsPreview: the row of icons of the settings asset; null = hidden.</summary>
+    public static SocialIconsSettings SocialIconsShown() => OkiSettings.SocialRow;
+    /// <summary>SocialIconsPreview: start of the name of an icon that is never moved ("" = none).</summary>
+    public const string SocialIconThatStays = "";
+    /// <summary>SocialIconsPreview: the social icons of the open scenes (one object per icon).</summary>
+    public static System.Collections.Generic.IEnumerable<UnityEngine.GameObject> SocialIcons()
+    {
+        foreach (MenuSocialLink icon in UnityEngine.Resources.FindObjectsOfTypeAll<MenuSocialLink>())
+            if (icon.gameObject.scene.IsValid()) yield return icon.gameObject;
+    }
 }
 #endif

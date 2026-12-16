@@ -132,7 +132,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ID: 0
   title: TitleLabel
-  slotSize: {x: 30, y: 5}
+  slotSize: {x: 44, y: 6}
   sizeType: 1
   positionType: 0
   slotSpacing: 0
@@ -1445,7 +1445,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ID: 1
   title: SavesList
-  slotSize: {x: 30, y: 5}
+  slotSize: {x: 44, y: 6}
   sizeType: 1
   positionType: 0
   slotSpacing: 0
@@ -1600,7 +1600,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ID: 1
   title: SavesList
-  slotSize: {x: 30, y: 5}
+  slotSize: {x: 44, y: 6}
   sizeType: 1
   positionType: 0
   slotSpacing: 0
@@ -5058,7 +5058,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ID: 3
   title: BackButton
-  slotSize: {x: 30, y: 5}
+  slotSize: {x: 44, y: 6}
   sizeType: 1
   positionType: 0
   slotSpacing: 0
@@ -5704,7 +5704,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ID: 0
   title: TitleLabel
-  slotSize: {x: 30, y: 5}
+  slotSize: {x: 44, y: 6}
   sizeType: 1
   positionType: 0
   slotSpacing: 0
@@ -6648,7 +6648,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ID: 1
   title: SavesList
-  slotSize: {x: 30, y: 5}
+  slotSize: {x: 44, y: 6}
   sizeType: 1
   positionType: 0
   slotSpacing: 0
@@ -6730,7 +6730,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ID: 3
   title: BackButton
-  slotSize: {x: 30, y: 5}
+  slotSize: {x: 44, y: 6}
   sizeType: 1
   positionType: 0
   slotSpacing: 0
@@ -7062,7 +7062,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ID: 3
   title: BackButton
-  slotSize: {x: 30, y: 5}
+  slotSize: {x: 44, y: 6}
   sizeType: 1
   positionType: 0
   slotSpacing: 0
@@ -7132,7 +7132,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ID: 0
   title: TitleLabel
-  slotSize: {x: 30, y: 5}
+  slotSize: {x: 44, y: 6}
   sizeType: 1
   positionType: 0
   slotSpacing: 0

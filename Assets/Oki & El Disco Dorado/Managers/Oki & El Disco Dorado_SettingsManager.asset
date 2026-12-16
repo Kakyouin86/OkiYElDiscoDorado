@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Oki & El Disco Dorado_SettingsManager
   m_EditorClassIdentifier: 
   separateEditorSaveFiles: 1
-  saveFileName: Oki & El Disco Dorado
+  saveFileName: Oki Y El Disco Dorado
   saveTimeDisplay: 1
   customSaveFormat: MMMM dd, yyyy
   takeSaveScreenshots: 0
