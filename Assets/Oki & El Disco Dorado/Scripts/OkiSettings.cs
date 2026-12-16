@@ -49,9 +49,27 @@ public class OkiSettings : ScriptableObject
     public OnOff openingSkip = OnOff.Off;
 
     [Header("Main menu")]
-    [Tooltip("The itch.io, Instagram and YouTube icons at the bottom right of the main menu. Hidden (default) or Shown. "
-        + "Only the icons: the version below them is always shown. Applied live, also during Play. (#OKI-SOCIAL2)")]
-    public SocialIconsMode socialIcons = SocialIconsMode.Hidden;
+    [Tooltip("The social icons at the bottom right of the main menu. Hidden or Shown (default). "
+        + "Which ones, their order and their links: the list below. Applied live, in Play and outside Play.")]
+    public SocialIconsMode socialIcons = SocialIconsMode.Shown;   // (2026-12-16 #SOCIAL-ON2) Leo: "Oki show"
+
+    // (2026-12-16 #SOCIAL-ROW1) Leo: "sacas totalmente cosas rigidas de codigo y pasa todo a settings. Todos los proyectos, con todos los iconos".
+    [Tooltip("The icons from left to right: shown or hidden, the page each one opens, and arrows to change the order. They sit "
+        + "together at the right, with no gap. An icon with no link is not shown. Only while the option above shows them. "
+        + "Live, in Play and outside Play.")]
+    public SocialIconsSettings socialIconRow = new SocialIconsSettings(
+        new SocialIconEntry(SocialIcon.Itch, "https://osakastudios.itch.io/"),
+        new SocialIconEntry(SocialIcon.Instagram, "https://www.instagram.com/leomonge1986/"),
+        new SocialIconEntry(SocialIcon.YouTube, "https://www.youtube.com/@leomonge2626"),
+        new SocialIconEntry(SocialIcon.Facebook),
+        new SocialIconEntry(SocialIcon.Twitter),
+        new SocialIconEntry(SocialIcon.Steam));
+
+    /// <summary>The row of icons while it is shown; null = hidden.</summary>
+    public static SocialIconsSettings SocialRow
+    {
+        get { return Current.socialIcons == SocialIconsMode.Shown ? Current.socialIconRow : null; }
+    }
 
     /// <summary>The F10 cheat panel is allowed (no asset: on).</summary>
     public static bool CheatPanelOn { get { return Current == null || Current.cheatPanel == OnOff.On; } }

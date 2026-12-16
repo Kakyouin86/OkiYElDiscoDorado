@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
@@ -9,23 +10,20 @@ using UnityEngine;
 [DisallowMultipleComponent]
 public class MenuSocialLinksVisibility : MonoBehaviour
 {
-    private MenuSocialLink[] _icons;
+    private SocialIconsRow _row;
 
     private void Awake()
     {
-        _icons = GetComponentsInChildren<MenuSocialLink>(true);
-        if (_icons.Length == 0)
+        List<GameObject> icons = new List<GameObject>();
+        foreach (MenuSocialLink icon in GetComponentsInChildren<MenuSocialLink>(true)) icons.Add(icon.gameObject);
+        _row = new SocialIconsRow(icons);
+        if (_row.Count == 0)
             Debug.LogWarning("[MenuSocialLinksVisibility] No MenuSocialLink under '" + name + "': nothing to show or hide.", this);
         Apply();
     }
 
     private void LateUpdate() => Apply();
 
-    private void Apply()
-    {
-        bool show = OkiSettings.Current.socialIcons == OkiSettings.SocialIconsMode.Shown;
-        foreach (MenuSocialLink icon in _icons)
-            if (icon != null && icon.gameObject.activeSelf != show)
-                icon.gameObject.SetActive(show);
-    }
+    // (2026-12-16 #SOCIAL-ROW1) Which icons and in which order: the settings asset too.
+    private void Apply() => _row.Apply(OkiSettings.SocialRow);
 }
