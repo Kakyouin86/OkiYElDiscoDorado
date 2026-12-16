@@ -9,8 +9,8 @@ Build tool: a build set can be a tick box in the Build window (#BUILD-ALL10)
 
 ### Description
 ```
-BUILD TOOL (#BUILD-ALL10) — a build set registered with BuildAllPlatformsTools.RegisterProfile can now be a tick box in another set's Build window (TickOf, TickLabel, TickTip), with its own fields under it while ticked (TickOptions), instead of having its own Tools items. This project registers none, so Tools ▸ Build and its window look and work as before. Shared file, the same in every project that has it. Compiles without errors; the window not opened in Unity yet.
+BUILD TOOL (#BUILD-ALL10) — a build set registered with BuildAllPlatformsTools.RegisterProfile can now be a tick box in another set's Build window (TickOf, TickLabel, TickTip), with its own fields under it while ticked (TickOptions), instead of having its own Tools items. This project registers none, so Tools ▸ Build and its window look and work as before. Shared file, the same in every project that has it. Compiles without errors; window checked by Leo.
 ```
 
 ### To test (Leo)
-- [ ] Tools ▸ Build: ... ▸ the Build window opens as always, with no tick box on top and no red in the Console.
+- [x] OK (Leo, 2026-12-15: "anda todo joya") Tools ▸ Build: ... ▸ the Build window opens as always, with no tick box on top and no red in the Console.
