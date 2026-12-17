@@ -50,7 +50,7 @@ Speech Manager = `Managers/Oki & El Disco Dorado_SpeechManager.asset` (SM below;
 Outside Adventure Creator:
 - `Scripts/Subs Cinemática.txt` block 7: "quienes quiera que sean" → "quienesquiera que sean" (UTF-8, CRLF kept).
 - `Scenes/08 - Ending 02.unity`: "¿Son los rusos? ¿los japoneses?, o... ¿es un ovni...?" → "¿Son los rusos? ¿Los japoneses? ¿O... es un ovni...?" (English already "Is it the Russians? The Japanese? Or... is it a UFO...?").
-- `Scenes/11 - Credits.unity`: "guión" → "guion" (2×); "Leonardo Jorge Monge" → "Leonardo J. Monge (OsakaStudios.Itch.Io)" in the Spanish text and in the English text. Order still by surname (Galindo, Mastrandea, Monge, Vercelli). Same number of lines; the name line (40 characters) is shorter than the role lines, so Best Fit keeps the same size.
+- `Scenes/11 - Credits.unity`: "guión" → "guion" (2×); "Leonardo Jorge Monge" → "Leonardo J. Monge (OsakaStudios.Itch.Io)" in the Spanish text and in the English text. Order still by surname (Galindo, Mastrandrea, Monge, Vercelli). Same number of lines; the name line (40 characters) is shorter than the role lines, so Best Fit keeps the same size.
 
 **Checked, not changed:** SM 230 / 231 (Mástil CCC) "La agarro... Es corta, no puedo moverme mucho con ella encima." The feminine is right: Oki does not take the mast, he picks the twig with the cables up from the ground (OkiTakeGround animation, then he gets "Cables Tirantes"). Same lines on the Antena side (220 / 221). 229 "con él" is about the mast.
 
