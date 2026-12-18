@@ -2,12 +2,12 @@
  *  OkiCheatPanel.cs  (runtime, Rev-2026-12-02 #OKI-CHEATS1, Docs/Revision-Oki-Audit-2026-12-01.md section 16)
  *
  *  Leo, 2026-12-02: F10 cheats to speed testing up, game speed and walk included, "con lo que se pueda poner."
- *  Same panel and look as the other games' F10 panels: top-left,
+ *  Same panel and look as the other games' F2 panels: top-left,
  *  solid dark background, bold centered yellow titles, buttons share the row, ON switches green with white bold text, no
  *  scroll bar, the scene list in its own box to the right. What Oki can use: Give all items, game Speed, Walk speed,
  *  Auto-skip cutscenes, Hide UI, Go to scene.
  *
- *  F10 opens / closes it in every build, release too (a demo build). OkiSettings > Cheat Panel = Off turns it off for a
+ *  The Cheat Panel Key (F2 by default) opens / closes it in every build, release too (a demo build). OkiSettings > Cheat Panel = Off turns it off for a
  *  build without cheats. Nothing to place in a scene: it spawns itself once (DontDestroyOnLoad) after the first scene loads.
  *
  *  While it is open:
@@ -76,7 +76,7 @@ public class OkiCheatPanel : MonoBehaviour
     /// <summary>(2026-12-12 #CHEAT-KEY1) The key that opens / closes the panel (OkiSettings > Cheat Panel Key, F2 by default).</summary>
     public static KeyCode CheatKey { get { return OkiSettings.CheatPanelKey; } }
 
-    /// <summary>The key's name for the panel's texts ("F1").</summary>
+    /// <summary>The key's name for the panel's texts ("F2").</summary>
     public static string CheatKeyName { get { return CheatKey.ToString(); } }
 
     /// <summary>The cheat key went down this frame: never a game press (opening skip, scene skip).</summary>
@@ -527,7 +527,7 @@ public class OkiCheatPanel : MonoBehaviour
 
     // ── shared with Tools ▸ Oki Y El Disco Dorado Settings (2026-12-12 #OKI-SETTINGS3) ─────────────────────────────
     // Leo: "Todo CONCENTRADO en Settings, que es lo de F10". The OkiSettings Inspector (OkiSettingsEditor) draws every
-    // button of this panel except Go to scene, as its "QA cheats (Play only)" rows. The F10 buttons and those rows both
+    // button of this panel except Go to scene, as its "QA cheats (Play only)" rows. The panel's buttons and those rows both
     // call these, so a cheat does, says and logs exactly the same from either place, and the two can never drift.
 
     public enum Cheat

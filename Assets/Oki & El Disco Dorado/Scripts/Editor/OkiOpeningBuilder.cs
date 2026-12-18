@@ -262,8 +262,7 @@ public static class OkiOpeningBuilder
         CanvasScaler scaler = canvasGo.AddComponent<CanvasScaler>();
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         scaler.referenceResolution = new Vector2(1920f, 1080f);
-        scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
-        scaler.matchWidthOrHeight = 1f;      // sized by the screen height: the whole logo fits on any width
+        scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;   // (2026-12-18 #UI-EXPAND2) every canvas of every game: 1920x1080 + Expand; the whole logo still fits on any width
 
         Image back = FullScreen("Background", canvasGo.transform, bg);
         back.raycastTarget = false;
