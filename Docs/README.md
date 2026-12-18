@@ -1,0 +1,42 @@
+# Oki Y El Disco Dorado: documentation
+
+Unity 2020.3.49f1 + Adventure Creator. The project is at the root of the repo. Every change has a changelog here, with its tag (#TAG), what to test and how to undo.
+
+| Document | What it is |
+|---|---|
+| [Changelog-2026-12-01.md](Changelog-2026-12-01.md) | Full audit before the itch.io build, English translation, web build ready (#OKI-AUDIT) |
+| [Changelog-2026-12-02.md](Changelog-2026-12-02.md) | Tooltips on the game's own scripts (#OKI-TIPS1) |
+| [Changelog-2026-12-05.md](Changelog-2026-12-05.md) | WebGL template "Itch Embed": web builds come out ready for itch (#OKI-WEB3) |
+| [Changelog-2026-12-07.md](Changelog-2026-12-07.md) | Main menu: version and social icons; new OkiSettings asset with "Social Icons" (#OKI-VERSION1, #OKI-SOCIAL1, #OKI-SOCIAL2, #OKI-SETTINGS1) |
+| [Changelog-2026-12-11.md](Changelog-2026-12-11.md) | Fonts and shared tools equal to the other projects; F10 panel also closes with Esc or a click outside (#FONTS-SYNC1, #TOOLS-SYNC2, #CHEAT-CLOSE1) |
+| [Changelog-2026-12-13.md](Changelog-2026-12-13.md) | Translations: Argentine Spanish, English fixes, save names and subtitles toggle follow the language (#OKI-LANG1) |
+| [Changelog-2026-12-13b.md](Changelog-2026-12-13b.md) | Tools ▸ Build: All Platforms: a Build window (name, version, platforms, zip, folder), then Windows, Mac, Linux and Web built and zipped in one go; one item per platform too (#BUILD-ALL1 #BUILD-ALL2 #BUILD-ALL3 #BUILD-ALL4 #BUILD-ALL5 #BUILD-ALL6) |
+| [Changelog-2026-12-14-Devlog.md](Changelog-2026-12-14-Devlog.md) | itch.io devlog 01 written in Spanish and English, not posted: version 2.0 (English, Argentine Spanish, faster scenes, browser cutscenes and saves, new opening) (#OKI-DEVLOG1) |
+| [Changelog-2026-12-15.md](Changelog-2026-12-15.md) | Force Single Instance on: a second copy of the game closes and the first comes to the front (#OKI-SINGLE1) |
+| [Changelog-2026-12-15b.md](Changelog-2026-12-15b.md) | itch.io: Windows, Mac, Linux and Web replaced with the December 15 builds (#OKI-ITCH7) |
+| [Changelog-2026-12-15c.md](Changelog-2026-12-15c.md) | Build tool: a build set can be a tick box in the Build window (#BUILD-ALL10) |
+| [Changelog-2026-12-16.md](Changelog-2026-12-16.md) | Fonts: three new ones of the shared set (#FONTS-SYNC2); marketing up to date |
+| [Changelog-2026-12-16b.md](Changelog-2026-12-16b.md) | Fonts: five more in the shared set, as "(Not Used)" (#FONTS-SYNC3) |
+| [Changelog-2026-12-16c.md](Changelog-2026-12-16c.md) | Product name: "Oki Y El Disco Dorado" (#OKI-NAME1) |
+| [Changelog-2026-12-16d.md](Changelog-2026-12-16d.md) | Save files: "Oki Y El Disco Dorado", and the old ones are kept (#OKI-SAVES1) |
+| [Changelog-2026-12-16e.md](Changelog-2026-12-16e.md) | Icons of the menu chosen in the settings, wider save and load boxes (#SOCIAL-ROW1, #SOCIAL-LIVE1, #CREDITS-LEO3, #OKI-SAVEBOX1) |
+| [Changelog-2026-12-16f.md](Changelog-2026-12-16f.md) | itch.io: tonight's v2.0 builds uploaded, Last update December 16 (#OKI-ITCH7) |
+| [Changelog-2026-12-17.md](Changelog-2026-12-17.md) | Credits: the surname is Mastrandrea, with R (#CREDITS-NAME1) |
+| [Changelog-2026-12-17b.md](Changelog-2026-12-17b.md) | itch.io: today's v2.0 builds uploaded, Last update December 17 (#OKI-ITCH8) |
+| [Changelog-2026-12-18.md](Changelog-2026-12-18.md) | Opening canvases on Expand like every game (#UI-EXPAND2); web size 960 x 540 (#WEB-SIZE1); cheat key comments say F2 (#CHEAT-KEY3) |
+| [Changelog-2026-12-18b.md](Changelog-2026-12-18b.md) | Identifier com.LosMannyCalavera.OkiYElDiscoDorado (#OKI-APP-ID1); Docs/README.md with the Marketing section like every game (#MARKETING-README1) |
+| [Revision-Oki-Audit-2026-12-01.md](Revision-Oki-Audit-2026-12-01.md) | Oki & El Disco Dorado: full audit before the itch.io build (2026-12-01) |
+| [Revision-Oki-Translations-2026-12-13.md](Revision-Oki-Translations-2026-12-13.md) | Oki & El Disco Dorado: translation fixes, Spanish and English (2026-12-13) |
+
+## Marketing
+
+The itch.io page: https://osakastudios.itch.io/okiyeldiscodorado. `Marketing/` holds this game's material and is the source of truth (a backup of every page lives in the studio's marketing backup):
+
+- `Itch.io Covers`: the 630 x 500 cover itch.io shows, its 1260 x 1000 master and the original art
+- `Itch.io Devlogs`: the devlog posts, ES then EN
+- `Itch.io Page`: the page texts (`Description (itch).html` = what is live, `Description.html` = the older text), header, background, theme and section headers
+- `Itch.io Screenshots`: the page screenshots, 16:9; old ones kept as "(Not Used)"
+- `Mac Fix (Unsigned Apps).txt`: what to answer a player whose Mac says the app is damaged
+- `Tools`: the scripts that made the pictures
+
+When the page changes on itch.io, change it here too (and the backup).
