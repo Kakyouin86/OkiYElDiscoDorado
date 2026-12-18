@@ -25,6 +25,7 @@ Unity 2020.3.49f1 + Adventure Creator. The project is at the root of the repo. E
 | [Changelog-2026-12-17b.md](Changelog-2026-12-17b.md) | itch.io: today's v2.0 builds uploaded, Last update December 17 (#OKI-ITCH8) |
 | [Changelog-2026-12-18.md](Changelog-2026-12-18.md) | Opening canvases on Expand like every game (#UI-EXPAND2); web size 960 x 540 (#WEB-SIZE1); cheat key comments say F2 (#CHEAT-KEY3) |
 | [Changelog-2026-12-18b.md](Changelog-2026-12-18b.md) | Identifier com.LosMannyCalavera.OkiYElDiscoDorado (#OKI-APP-ID1); Docs/README.md with the Marketing section like every game (#MARKETING-README1) |
+| [Changelog-2026-12-18c.md](Changelog-2026-12-18c.md) | itch.io: today's v2.0 builds, frame 960 x 540, Last update December 18 (#ITCH-UP5) |
 | [Revision-Oki-Audit-2026-12-01.md](Revision-Oki-Audit-2026-12-01.md) | Oki & El Disco Dorado: full audit before the itch.io build (2026-12-01) |
 | [Revision-Oki-Translations-2026-12-13.md](Revision-Oki-Translations-2026-12-13.md) | Oki & El Disco Dorado: translation fixes, Spanish and English (2026-12-13) |
 
