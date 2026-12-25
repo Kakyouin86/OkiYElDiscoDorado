@@ -69,15 +69,21 @@ public class OkiOpening : MonoBehaviour
     public RectTransform head;
     [Tooltip("CanvasGroup on Head (its fade in).")]
     public CanvasGroup headGroup;
+    [Tooltip("The hat: drops on the skull, then it is tipped.")]
     public RectTransform hat;
+    [Tooltip("The jaw: chatters.")]
     public RectTransform jaw;
 
     [Header("Layers (Opening 02 - Sello)")]
     [Tooltip("Parent of every layer of the badge (shakes when the medallion is stamped).")]
     public RectTransform badge;
+    [Tooltip("The ring of the badge: spins in.")]
     public RectTransform ring;
+    [Tooltip("The round picture in the middle: stamped on the ring.")]
     public RectTransform medallion;
+    [Tooltip("The little skull at the left of the badge: pops in after the letters.")]
     public RectTransform skullLeft;
+    [Tooltip("The little skull at the right of the badge: pops in after the letters.")]
     public RectTransform skullRight;
 
     [Header("Layers (both)")]
@@ -184,7 +190,7 @@ public class OkiOpening : MonoBehaviour
 
     private static bool SkipPressed()
     {
-        if (OkiCheatPanel.IsOpen || OkiCheatPanel.CheatKeyDownThisFrame)
+        if (OkiCheatPanel.BlocksGameInput || OkiCheatPanel.CheatKeyDownThisFrame)
             return false;
         return Input.anyKeyDown;   // keyboard, mouse buttons and joystick buttons
     }
@@ -221,7 +227,7 @@ public class OkiOpening : MonoBehaviour
         {
             string path = SceneUtility.GetScenePathByBuildIndex(i);
             string name = System.IO.Path.GetFileNameWithoutExtension(path);
-            if (!name.StartsWith("Opening"))
+            if (!name.Contains("Opening"))   // the scenes are "00 - Opening 01", "01 - Opening 02"
             {
                 Debug.LogError("[OkiOpening] Next Scene '" + nextScene + "' is not in Build Settings; loading '" + name + "'.", this);
                 SceneManager.LoadScene(i);

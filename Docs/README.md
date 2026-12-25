@@ -28,6 +28,8 @@ Unity 2020.3.49f1 + Adventure Creator. The project is at the root of the repo. E
 | [Changelog-2026-12-18c.md](Changelog-2026-12-18c.md) | itch.io: today's v2.0 builds, frame 960 x 540, Last update December 18 (#ITCH-UP5) |
 | [Changelog-2026-12-18-Arcade-Tall-Font.md](Changelog-2026-12-18-Arcade-Tall-Font.md) | Arcade Tall 6x11: an original tall, outlined arcade bitmap font (TextMeshPro) in the Fonts folder, plus its generator `Tools/arcade_tall_font.py`; nothing uses it yet; the Bitmap Colored shader it needs added (#ARCADE-TALL-FONT1) |
 | [Changelog-2026-12-19-Itch.md](Changelog-2026-12-19-Itch.md) | itch.io: tonight's builds uploaded in place, no devlog (#ITCH-UP9) |
+| [Changelog-2026-12-24.md](Changelog-2026-12-24.md) | F2 panel: clicks, language, clean saves; menu click; one line of Spanish; shared tools, fonts, Not Used, no black screens while editing (#CHEAT-CLICK1, #CHEAT-LANGUAGE1, #CHEAT-SAVE1, #CHEAT-SAVE2, #OKI-SUBMIT1, #OKI-LANG2, #TOOLS-FIX24, #FONTS-EVEN1, #OKI-NOTUSED1, #EDIT-BLACK1, #SETTINGS-HIDE1) |
+| [Curation-2026-12-24.md](Curation-2026-12-24.md) | What was done in 2026, checked today, and what was missing |
 | [Revision-Oki-Audit-2026-12-01.md](Revision-Oki-Audit-2026-12-01.md) | Oki & El Disco Dorado: full audit before the itch.io build (2026-12-01) |
 | [Revision-Oki-Translations-2026-12-13.md](Revision-Oki-Translations-2026-12-13.md) | Oki & El Disco Dorado: translation fixes, Spanish and English (2026-12-13) |
 

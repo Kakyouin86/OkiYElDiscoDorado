@@ -4608,7 +4608,7 @@ MonoBehaviour:
   isPlayer: 1
   playerID: -1
   speaker: {fileID: 0}
-  messageText: "Aqu\xED es donde nacen las plantas que cultivo. Debo darles buen
+  messageText: "Ac\xE1 es donde nacen las plantas que cultivo. Debo darles buen
     uso ya que son escasos."
   lineID: 286
   multiLineIDs: 
@@ -27758,7 +27758,7 @@ GameObject:
   - component: {fileID: 2048648032}
   - component: {fileID: 2048648031}
   m_Layer: 0
-  m_Name: "M\xE1stil Con Cables Colgando Hotspot2D (1)"
+  m_Name: "M\xE1stil Con Cables Colgando Hotspot2D - 02"
   m_TagString: Untagged
   m_Icon: {fileID: 5721338939258241955, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0

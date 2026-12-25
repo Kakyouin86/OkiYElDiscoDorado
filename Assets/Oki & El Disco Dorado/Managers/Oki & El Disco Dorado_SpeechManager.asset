@@ -3592,7 +3592,7 @@ MonoBehaviour:
     lineID: 286
     scene: 05 - Exterior De La Nave
     owner: Oki
-    text: "Aqu\xED es donde nacen las plantas que cultivo. Debo darles buen uso ya
+    text: "Ac\xE1 es donde nacen las plantas que cultivo. Debo darles buen uso ya
       que son escasos."
     description: 'From: Agujeritos Hotspot2D: Usar/Agarrar'
     textType: 0
@@ -4330,7 +4330,7 @@ MonoBehaviour:
     scene: 05 - Exterior De La Nave
     owner: 
     text: "M\xE1stil Con Cables Colgando"
-    description: "From: M\xE1stil Con Cables Colgando Hotspot2D (1)"
+    description: "From: M\xE1stil Con Cables Colgando Hotspot2D - 02"
     textType: 1
     translationText:
     - Mast With Hanging Cables

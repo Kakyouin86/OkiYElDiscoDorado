@@ -26,11 +26,11 @@ public class OkiSettings : ScriptableObject
         On = 1,
     }
 
-    // (2026-12-12 #OKI-SETTINGS2) Leo: "Settings, Cheats y logos, todo parejo": the F10 switch and the opening's skip
+    // (2026-12-12 #OKI-SETTINGS2) Leo: "Settings, Cheats y logos, todo parejo": the cheat panel's switch and the opening's skip
     // live here (were a constant in OkiCheatPanel and a field on each opening scene). Values kept.
     [Header("Cheat panel (every build, release too)")]
     [Tooltip("The Cheat Panel Key (F2 by default) opens the cheat panel in EVERY build, release too (a demo build): Give all items, game / walk speed, "
-        + "auto-skip cutscenes, hide UI, go to scene. Off = no cheat panel (nothing opens, every cheat back to normal). The Cheat Panel Key again, Esc or a click "
+        + "auto-skip cutscenes, hide UI, language, go to scene. Off = no cheat panel (nothing opens, every cheat back to normal). The Cheat Panel Key again, Esc or a click "
         + "outside the panel closes it.")]
     public OnOff cheatPanel = OnOff.On;
 
@@ -65,16 +65,41 @@ public class OkiSettings : ScriptableObject
         new SocialIconEntry(SocialIcon.Twitter),
         new SocialIconEntry(SocialIcon.Steam));
 
+    /// <summary>The black fade screens while you edit. (2026-12-24 #EDIT-BLACK1)</summary>
+    public enum BlackScreensMode
+    {
+        [Tooltip("Not drawn while you edit; a click goes through them.")]
+        Hidden = 0,
+        [Tooltip("Drawn over everything, as in the scene.")]
+        Shown = 1,
+    }
+
+    [Header("Editor")]
+    [Tooltip("The black fade screens (Fade Screen, in the openings, the main menu and the story screens) while you edit. Hidden "
+        + "(default) = they do not cover the Scene view nor the Game view, and a click goes through them. Shown = drawn over "
+        + "everything. In Play and in builds they are always there, and nothing in the scenes changes.")]
+    public BlackScreensMode editModeBlackScreens = BlackScreensMode.Hidden;
+
+#if UNITY_EDITOR
+    /// <summary>Raised after any change in the Inspector of this asset (editor only).</summary>
+    public static event System.Action EditorSettingsChanged;
+
+    private void OnValidate()
+    {
+        UnityEditor.EditorApplication.delayCall += () => EditorSettingsChanged?.Invoke();
+    }
+#endif
+
     /// <summary>The row of icons while it is shown; null = hidden.</summary>
     public static SocialIconsSettings SocialRow
     {
         get { return Current.socialIcons == SocialIconsMode.Shown ? Current.socialIconRow : null; }
     }
 
-    /// <summary>The F10 cheat panel is allowed (no asset: on).</summary>
+    /// <summary>The cheat panel is allowed (no asset: on).</summary>
     public static bool CheatPanelOn { get { return Current == null || Current.cheatPanel == OnOff.On; } }
 
-    /// <summary>The key that opens / closes the cheat panel (no asset: F1).</summary>
+    /// <summary>The key that opens / closes the cheat panel (no asset: F2).</summary>
     public static KeyCode CheatPanelKey { get { return Current != null ? Current.cheatPanelKey : KeyCode.F2; } }
 
     /// <summary>A key, click or joystick button skips the studio opening (no asset: off, #OKI-SKIP-OFF1).</summary>

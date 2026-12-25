@@ -1,21 +1,23 @@
 /*
  *  OkiCheatPanel.cs  (runtime, Rev-2026-12-02 #OKI-CHEATS1, Docs/Revision-Oki-Audit-2026-12-01.md section 16)
  *
- *  Leo, 2026-12-02: F10 cheats to speed testing up, game speed and walk included, "con lo que se pueda poner."
+ *  Leo, 2026-12-02: cheats to speed testing up, game speed and walk included, "con lo que se pueda poner."
  *  Same panel and look as the other games' F2 panels: top-left,
  *  solid dark background, bold centered yellow titles, buttons share the row, ON switches green with white bold text, no
  *  scroll bar, the scene list in its own box to the right. What Oki can use: Give all items, game Speed, Walk speed,
- *  Auto-skip cutscenes, Hide UI, Go to scene.
+ *  Auto-skip cutscenes, Hide UI, Language, Go to scene.
  *
  *  The Cheat Panel Key (F2 by default) opens / closes it in every build, release too (a demo build). OkiSettings > Cheat Panel = Off turns it off for a
  *  build without cheats. Nothing to place in a scene: it spawns itself once (DontDestroyOnLoad) after the first scene loads.
  *
  *  While it is open:
  *    - AC's Input, Interaction and Movement systems are off, so a click on the panel does not also click a hotspot or
- *      walk Oki; the EventSystem input module is off too (the Unity UI menus). Each one goes back to what it was, and
- *      only if it is still off, when the panel closes.
+ *      walk Oki; the Unity UI menus read from a mouse and keys that do nothing (NoInput). Each one goes back to what it
+ *      was, and only if it is still off, once the click or key that closed the panel is up (ReturnGameInput).
+ *    - Anything in the game that reads Input by itself asks BlocksGameInput first.
  *    - The mouse pointer is forced visible after AC's own Update (AC may hide the hardware cursor).
- *  AC keeps its system flags in the save data: Hide UI is lifted while a save is written.
+ *  AC keeps its system flags, the game speed and Oki's walking speed in the save data: what the panel changed is put back
+ *  to normal while a save is written (OnBeforeSaving).
  *
  *  (2026-12-12 #OKI-SETTINGS3) Every button except Go to scene is also in Tools ▸ Oki Y El Disco Dorado Settings
  *  ("QA cheats (Play only)"): both call the shared Do / PickSpeed / PickWalk below DrawWindow.
@@ -73,6 +75,13 @@ public class OkiCheatPanel : MonoBehaviour
 
     public static bool IsOpen { get { return open; } }
 
+    // (2026-12-24 #CHEAT-CLOSE2) A click outside that closed the panel also pressed the button under it: Unity can deliver
+    // that click to OnGUI before the menus read the mouse. So the menus and the controls stay off until the click or key
+    // that closed the panel is let go. Every script that reads Input by itself asks BlocksGameInput.
+    private static bool returning;
+    private static int closedFrame = -10;
+    public static bool BlocksGameInput { get { return open || returning; } }
+
     /// <summary>(2026-12-12 #CHEAT-KEY1) The key that opens / closes the panel (OkiSettings > Cheat Panel Key, F2 by default).</summary>
     public static KeyCode CheatKey { get { return OkiSettings.CheatPanelKey; } }
 
@@ -104,6 +113,8 @@ public class OkiCheatPanel : MonoBehaviour
         movedCanvases.Clear();
         walkBase.Clear();
         acSaving = false;
+        returning = false;
+        closedFrame = -10;
     }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -114,10 +125,11 @@ public class OkiCheatPanel : MonoBehaviour
         GameObject go = new GameObject("Oki Cheat Panel");
         DontDestroyOnLoad(go);
         instance = go.AddComponent<OkiCheatPanel>();
-        // AC writes its Menu / Cursor system flags into every save: Hide UI is lifted while a save is written.
+        // AC writes its system flags and speeds into every save: what the panel changed is lifted while a save is written.
         AC.EventManager.OnBeforeSaving += OnBeforeSaving;
         AC.EventManager.OnFinishSaving += OnFinishSaving;
         AC.EventManager.OnFailSaving += OnFailSaving;
+        AC.EventManager.OnFinishLoading += HealOldSave;
     }
 
     private void OnDestroy()
@@ -125,11 +137,13 @@ public class OkiCheatPanel : MonoBehaviour
         if (instance == this)
         {
             SetOpen(false);
+            ReturnGameInput(true);
             SetHideUi(false);
             instance = null;
             AC.EventManager.OnBeforeSaving -= OnBeforeSaving;
             AC.EventManager.OnFinishSaving -= OnFinishSaving;
             AC.EventManager.OnFailSaving -= OnFailSaving;
+            AC.EventManager.OnFinishLoading -= HealOldSave;
             acSaving = false;
         }
         if (windowBackground != null)
@@ -144,6 +158,7 @@ public class OkiCheatPanel : MonoBehaviour
         if (!Allowed)
         {
             if (open) SetOpen(false);
+            ReturnGameInput(false);
             if (speed != 1f) SetSpeed(1f);
             if (hideUi) SetHideUi(false);
             if (walkFactor != 1f) SetWalk(1f);
@@ -163,6 +178,8 @@ public class OkiCheatPanel : MonoBehaviour
             MuteInputModules();   // a scene change brings a new EventSystem
             MuteAc();             // an ActionList may have turned a system back on
         }
+        else
+            ReturnGameInput(false);
 
         if (hideUi)
         {
@@ -191,6 +208,7 @@ public class OkiCheatPanel : MonoBehaviour
     {
         bool wasOpen = open;
         open = value;
+        returning = !value;       // (#CHEAT-CLOSE2) ReturnGameInput ends it
         if (value)
         {
             status = "";
@@ -199,13 +217,26 @@ public class OkiCheatPanel : MonoBehaviour
             MuteAc();
             Log("Panel open (" + CheatKeyName + ").");
         }
-        else
+        else if (wasOpen)
         {
-            RestoreInputModules();
-            RestoreAc();
-            if (wasOpen)
-                Log("Panel closed (game input back).");
+            closedFrame = Time.frameCount;
+            Log("Panel closed (game input back).");
         }
+    }
+
+    // (2026-12-24 #CHEAT-CLICK1) A click on the panel also clicked the screen behind. Switching the module off was not
+    // enough: the EventSystem keeps its current module and goes on calling Process. It now reads from a mouse and keys that
+    // do nothing, so nothing behind the panel is clicked, and what was selected stays selected.
+    private sealed class NoInput : BaseInput
+    {
+        public override bool mousePresent { get { return false; } }
+        public override bool GetMouseButtonDown(int button) { return false; }
+        public override bool GetMouseButtonUp(int button) { return false; }
+        public override bool GetMouseButton(int button) { return false; }
+        public override Vector2 mouseScrollDelta { get { return Vector2.zero; } }
+        public override int touchCount { get { return 0; } }
+        public override float GetAxisRaw(string axisName) { return 0f; }
+        public override bool GetButtonDown(string buttonName) { return false; }
     }
 
     private static void MuteInputModules()
@@ -214,23 +245,40 @@ public class OkiCheatPanel : MonoBehaviour
         if (es == null)
             return;
         BaseInputModule module = es.GetComponent<BaseInputModule>();
-        if (module != null && module.enabled)
-        {
-            module.enabled = false;
+        if (module == null || module.inputOverride is NoInput)
+            return;
+        NoInput none = es.GetComponent<NoInput>();
+        module.inputOverride = none != null ? none : es.gameObject.AddComponent<NoInput>();
+        if (!mutedModules.Contains(module))
             mutedModules.Add(module);
-        }
     }
 
     private static void RestoreInputModules()
     {
         for (int i = 0; i < mutedModules.Count; i++)
             if (mutedModules[i] != null)
-                mutedModules[i].enabled = true;
+                mutedModules[i].inputOverride = null;
         mutedModules.Clear();
+    }
+
+    /// <summary>(2026-12-24 #CHEAT-CLOSE2) The menus and AC listen again once the click or key that closed the panel is up.</summary>
+    private static void ReturnGameInput(bool now)
+    {
+        if (!returning)
+            return;
+        if (!now && (Time.frameCount - closedFrame <= 1 || Input.GetMouseButtonUp(0) || Input.GetMouseButtonUp(1) || Input.GetMouseButtonUp(2)
+            || Input.GetMouseButton(0) || Input.GetMouseButton(1) || Input.GetMouseButton(2)
+            || Input.GetKey(KeyCode.Escape) || Input.GetKey(CheatKey)))
+            return;
+        returning = false;
+        RestoreInputModules();
+        RestoreAc();
     }
 
     private static void MuteAc()
     {
+        if (AcSaving)
+            return;   // (#CHEAT-SAVE1) a save is being written: the flags stay as the game has them; muted again right after it
         AC.StateHandler handler = AC.KickStarter.stateHandler;
         if (handler == null || InputIsOff == null || InteractionIsOff == null || MovementIsOff == null)
             return;
@@ -244,7 +292,14 @@ public class OkiCheatPanel : MonoBehaviour
         // A system found ON was turned on meanwhile (an ActionList: "Engine: Manage systems"): it must come back ON when
         // the panel closes, so the "was off" record follows it before it is muted again.
         if (!(bool)InputIsOff.GetValue(handler)) { inputWasOff = false; handler.SetInputSystem(false); }
-        if (!(bool)InteractionIsOff.GetValue(handler)) { interactionWasOff = false; handler.SetInteractionSystem(false); }
+        if (!(bool)InteractionIsOff.GetValue(handler))
+        {
+            interactionWasOff = false;
+            // (2026-12-24 #CHEAT-SCENE1) After playing, AC's StateHandler is still there in scenes with no hotspots (openings,
+            // endings), and SetInteractionSystem(false) gave a NullReferenceException there: only the flag is needed.
+            if (AC.KickStarter.playerInteraction != null) handler.SetInteractionSystem(false);
+            else InteractionIsOff.SetValue(handler, true);
+        }
         if (!(bool)MovementIsOff.GetValue(handler)) { movementWasOff = false; handler.SetMovementSystem(false); }
     }
 
@@ -287,8 +342,7 @@ public class OkiCheatPanel : MonoBehaviour
 
     // (Rev-2026-12-11 #CHEAT-CLOSE1) Leo: "aparte de F10, que sea también Esc o click afuera". The boxes drawn in the
     // last Repaint (the panel, the scene list...), in the panel area's coordinates: a mouse press outside all of them,
-    // or Esc, closes the panel. The game read that same press earlier this frame, while the panel was still open, so
-    // it ignores it like every press made while the panel is open (IsOpen is checked where the game reads Esc/clicks).
+    // or Esc, closes the panel. The game ignores that same press (BlocksGameInput, #CHEAT-CLOSE2).
     readonly List<Rect> _panelRects = new List<Rect>();
 
     string CloseRequest()
@@ -508,6 +562,8 @@ public class OkiCheatPanel : MonoBehaviour
         GUI.backgroundColor = prevUiBg;
         GUILayout.EndHorizontal();
 
+        DrawLanguageRow();
+
         Header("Go to scene");
         _nextTip = ListTip; // (#CHEAT-HINT1)
         if (Button(T(showScenes ? "Hide the list" : "Show the list  (opens on the right)")))
@@ -607,7 +663,7 @@ public class OkiCheatPanel : MonoBehaviour
             case Cheat.HideUi:
                 p.SetHideUi(!hideUi);
                 p.Say(hideUi
-                    ? "UI hidden. Close the panel with {0} for a clean shot. Do not save meanwhile."
+                    ? "UI hidden. Close the panel with {0} for a clean shot."
                     : "UI back.", CheatKeyName);
                 break;
         }
@@ -631,6 +687,52 @@ public class OkiCheatPanel : MonoBehaviour
             return;
         SetWalk(value);
         p.Say(value == 1f ? "Walk speed {0} (normal)." : "Walk speed {0} (Oki's walk and run; x1 = normal).", SpeedLabel(value));
+    }
+
+    // (2026-12-24 #CHEAT-LANGUAGE1) One button per language of the Speech Manager, the one in use in the same teal as the
+    // chosen speed.
+    private void DrawLanguageRow()
+    {
+        string[] names = LanguageNames;
+        if (names.Length < 2)
+            return;
+        Header("Language");
+        GUILayout.BeginHorizontal();
+        Color prevBg = GUI.backgroundColor;
+        _rowTip = LanguageTip;
+        for (int i = 0; i < names.Length; i++)
+        {
+            bool now = CurrentLanguage == i;
+            GUI.backgroundColor = now ? Selected : prevBg;
+            if (Button(names[i], now))
+                PickLanguage(i);
+        }
+        GUI.backgroundColor = prevBg;
+        _rowTip = null;
+        GUILayout.EndHorizontal();
+    }
+
+    /// <summary>The languages of the Speech Manager, in its order (their names are not translated).</summary>
+    public static string[] LanguageNames
+    {
+        get
+        {
+            if (AC.KickStarter.runtimeLanguages == null)
+                return new string[0];
+            return AC.KickStarter.runtimeLanguages.Languages.ToArray();
+        }
+    }
+
+    public static int CurrentLanguage { get { return AC.Options.GetLanguage(); } }
+
+    /// <summary>Language row: the whole game's language, now, the same call as the Options menu.</summary>
+    public static void PickLanguage(int index)
+    {
+        OkiCheatPanel p = instance;
+        if (p == null || !Ready || index < 0 || index >= LanguageNames.Length)
+            return;
+        AC.Options.SetLanguage(index);
+        p.Say("Language: {0}.", LanguageNames[index]);
     }
 
     private void DrawScenesWindow()
@@ -708,6 +810,12 @@ public class OkiCheatPanel : MonoBehaviour
     private const string WalkTip = "Oki's walking and running speed only (the game speed above is apart).";
     private const string ListTip = "Opens or closes the list of scenes on the right; a click on a scene loads it.";
     private const string SceneTip = "Loads this scene now.";
+    private const string LanguageTip = "Changes the language of the whole game now, as in Options.";
+
+    /// <summary>The hover texts of the rows, for the Settings Inspector.</summary>
+    public static string SpeedHint { get { return SpeedTip; } }
+    public static string WalkHint { get { return WalkTip; } }
+    public static string LanguageHint { get { return LanguageTip; } }
 
     /// <summary>(#CHEAT-HINT1) What a cheat does, in one or two short lines (the panel's hover box).</summary>
     public static string Explain(Cheat cheat)
@@ -716,7 +824,7 @@ public class OkiCheatPanel : MonoBehaviour
         {
             case Cheat.GiveAllItems: return "Gives Oki one of every item he does not carry yet.";
             case Cheat.AutoSkipCutscenes: return "ON: skippable cutscenes are skipped at once (dialogues and choices stay). This Play only.";
-            case Cheat.HideUi: return "Hides the game's UI for clean shots. Do not save while it is hidden. Click again to show it.";
+            case Cheat.HideUi: return "Hides the game's UI for clean shots. Click again to show it.";
         }
         return "";
     }
@@ -928,6 +1036,7 @@ public class OkiCheatPanel : MonoBehaviour
         { "Speed", new[] { "Velocidad" } },
         { "Walk", new[] { "Caminar" } },
         { "Cutscenes / Screen", new[] { "Cinemáticas / Pantalla" } },
+        { "Language", new[] { "Idioma" } },
         { "Go to scene", new[] { "Ir a escena" } },
         // Buttons
         { "Give all items", new[] { "Dar todos los objetos" } },
@@ -942,11 +1051,12 @@ public class OkiCheatPanel : MonoBehaviour
         { WalkTip, new[] { "Solo la velocidad al caminar y correr de Oki (la del juego, arriba, es aparte)." } },
         { ListTip, new[] { "Abre o cierra la lista de escenas a la derecha; un clic en una escena la carga." } },
         { SceneTip, new[] { "Carga esta escena ahora." } },
+        { LanguageTip, new[] { "Cambia el idioma de todo el juego ahora, igual que en Opciones." } },
         { "Gives Oki one of every item he does not carry yet.", new[] { "Le da a Oki uno de cada objeto que todavía no tiene." } },
         { "ON: skippable cutscenes are skipped at once (dialogues and choices stay). This Play only.",
             new[] { "SÍ: las cinemáticas que se pueden saltar se saltan al instante (diálogos y elecciones quedan). Solo en este Play." } },
-        { "Hides the game's UI for clean shots. Do not save while it is hidden. Click again to show it.",
-            new[] { "Oculta la interfaz del juego para capturas limpias. No guardar mientras está oculta. Otro clic la muestra." } },
+        { "Hides the game's UI for clean shots. Click again to show it.",
+            new[] { "Oculta la interfaz del juego para capturas limpias. Otro clic la muestra." } },
         // Status line
         { "No AC inventory here.", new[] { "No hay inventario de AC aquí." } },
         { "Gave {0} item(s).", new[] { "Se dieron {0} objeto(s)." } },
@@ -954,12 +1064,13 @@ public class OkiCheatPanel : MonoBehaviour
         { "Auto-skip ON: skippable cutscenes are skipped at once (choices and dialogues stay). This Play only.",
             new[] { "Saltar cinemáticas SÍ: las que se pueden saltar se saltan al instante (elecciones y diálogos quedan). Solo en este Play." } },
         { "Auto-skip cutscenes off.", new[] { "Saltar cinemáticas: no." } },
-        { "UI hidden. Close the panel with {0} for a clean shot. Do not save meanwhile.",
-            new[] { "Interfaz oculta. Cerrar el panel con {0} para una captura limpia. No guardar mientras tanto." } },
+        { "UI hidden. Close the panel with {0} for a clean shot.",
+            new[] { "Interfaz oculta. Cerrar el panel con {0} para una captura limpia." } },
         { "UI back.", new[] { "Interfaz visible de nuevo." } },
         { "Game speed {0}.", new[] { "Velocidad del juego {0}." } },
         { "Walk speed {0} (normal).", new[] { "Velocidad al caminar {0} (normal)." } },
         { "Walk speed {0} (Oki's walk and run; x1 = normal).", new[] { "Velocidad al caminar {0} (caminar y correr de Oki; x1 = normal)." } },
+        { "Language: {0}.", new[] { "Idioma: {0}." } },
         { "Loading {0}.", new[] { "Cargando {0}." } },
         { "AC refused to change scene now ({0}).", new[] { "AC no permitió cambiar de escena ahora ({0})." } },
         { "Loading {0} (no AC SceneChanger).", new[] { "Cargando {0} (sin SceneChanger de AC)." } },
@@ -1005,7 +1116,7 @@ public class OkiCheatPanel : MonoBehaviour
     /// <summary>Something set time back to exactly 1 (a scene change, an ActionList): put the picked speed back.</summary>
     private static void KeepSpeed()
     {
-        if (speed != 1f && Time.timeScale == 1f)
+        if (speed != 1f && Time.timeScale == 1f && !AcSaving)
             SetSpeed(speed);
     }
 
@@ -1025,7 +1136,7 @@ public class OkiCheatPanel : MonoBehaviour
     private static void KeepWalk()
     {
         AC.Player p = AC.KickStarter.player;
-        if (p == null)
+        if (p == null || AcSaving)
             return;
         Vector3 b;
         if (!walkBase.TryGetValue(p, out b))
@@ -1039,6 +1150,41 @@ public class OkiCheatPanel : MonoBehaviour
         p.walkSpeedScale = b.x * walkFactor;
         p.runSpeedScale = b.y * walkFactor;
         walkBase[p] = new Vector3(b.x, b.y, walkFactor);
+    }
+
+    /// <summary>(2026-12-24 #CHEAT-SAVE2) Oki's own walk / run speed while a save is written: AC saves both.</summary>
+    private static void PlainWalk()
+    {
+        AC.Player p = AC.KickStarter.player;
+        Vector3 b;
+        if (p == null || !walkBase.TryGetValue(p, out b))
+            return;
+        p.walkSpeedScale = b.x;
+        p.runSpeedScale = b.y;
+        walkBase[p] = new Vector3(b.x, b.y, 1f);
+    }
+
+    /// <summary>(2026-12-24 #CHEAT-SAVE2) A load wrote Oki's walk / run speed again: what it brought is his own speed now. A
+    /// save made with a Walk cheat on before that fix brings the prefab's speed times that cheat: taken back to the prefab's.</summary>
+    private static void HealWalk()
+    {
+        walkBase.Clear();
+        AC.Player p = AC.KickStarter.player;
+        AC.Player prefab = AC.KickStarter.settingsManager != null ? AC.KickStarter.settingsManager.GetDefaultPlayer(false) : null;
+        if (p == null || prefab == null)
+            return;
+        for (int i = 0; i < WalkSpeeds.Length; i++)
+        {
+            float w = WalkSpeeds[i];
+            if (w != 1f && Mathf.Approximately(p.walkSpeedScale, prefab.walkSpeedScale * w)
+                && Mathf.Approximately(p.runSpeedScale, prefab.runSpeedScale * w))
+            {
+                p.walkSpeedScale = prefab.walkSpeedScale;
+                p.runSpeedScale = prefab.runSpeedScale;
+                Log("This save was made with Walk " + SpeedLabel(w) + ": Oki walks at his own speed again.");
+                break;
+            }
+        }
     }
 
     // ── Auto-skip ───────────────────────────────────────────────────────────────────────
@@ -1082,7 +1228,7 @@ public class OkiCheatPanel : MonoBehaviour
     /// systems" switch), same as Trailer Tools.</summary>
     private static void HideAcUi()
     {
-        if (acSaving)
+        if (AcSaving)
             return;   // a save is being written: the flags stay as the game has them; hidden again on the next frame
         AC.StateHandler handler = AC.KickStarter.stateHandler;
         if (handler == null || MenuIsOff == null || CursorIsOff == null)
@@ -1098,17 +1244,71 @@ public class OkiCheatPanel : MonoBehaviour
         if (!(bool)CursorIsOff.GetValue(handler)) { cursorWasOff = false; handler.SetCursorSystem(false); }
     }
 
-    // The save file carries StateHandler.menuIsOff / cursorIsOff: a save made with Hide UI on would come back with no
-    // menus and no cursor. From OnBeforeSaving until the save is written or fails, the two systems are put back.
+    // The save file carries StateHandler's flags (menus, cursor, input, interaction, movement), PlayerInput.timeScale and the
+    // player's walk / run speed: a save made with Hide UI on would come back with no menus and no cursor. From OnBeforeSaving
+    // until the save is written or fails, everything is as the game has it.
+    // (2026-12-24 #CHEAT-SAVE1) The same for Input / Interaction / Movement, off while the panel is open and in the frames after
+    // it closes: that save came back with no hotspots and no walking. The menus behind the panel stay deaf meanwhile (NoInput).
+    // AC can give up on a save without telling anyone, so after SavingLimit seconds the panel stops waiting.
+    private const float SavingLimit = 5f;
     private static bool acSaving;
+    private static float acSavingSince;
+    private static bool AcSaving { get { return acSaving && Time.realtimeSinceStartup - acSavingSince < SavingLimit; } }
     private static void OnBeforeSaving(int saveID)
     {
-        if (!uiAcHidden) return;
-        acSaving = true;
+        acSaving = true;   // always: the panel can be opened between this and the moment AC reads the flags
+        acSavingSince = Time.realtimeSinceStartup;
+        RestoreAc();
         RestoreAcUi();
+        PlainWalk();
+        if (AC.KickStarter.playerInput != null)
+            AC.KickStarter.playerInput.timeScale = 1f;   // (2026-12-24 #CHEAT-SAVE2) the F2 speed went into the save
     }
-    private static void OnFinishSaving(AC.SaveFile saveFile) { acSaving = false; }
-    private static void OnFailSaving(int saveID) { acSaving = false; }
+    private static void OnFinishSaving(AC.SaveFile saveFile) { SavingEnded(); }
+    private static void OnFailSaving(int saveID) { SavingEnded(); }
+    private static void SavingEnded()
+    {
+        acSaving = false;
+        KeepOwnSpeed();
+        KeepWalk();
+    }
+
+    /// <summary>(2026-12-24 #CHEAT-SAVE2) AC keeps the speed picked here, not the one a save brought: a save made at x2 ran at x2
+    /// with the panel saying x1. It also heals the saves made before (nothing else in this game changes the speed).</summary>
+    private static void KeepOwnSpeed()
+    {
+        if (AC.KickStarter.playerInput == null || AC.KickStarter.playerInput.timeScale == speed)
+            return;
+        AC.KickStarter.playerInput.timeScale = speed;
+        if (Time.timeScale > 0f)
+            Time.timeScale = speed;
+    }
+
+    /// <summary>(2026-12-24 #CHEAT-SAVE1) A save made with the panel open before that fix has Input, Interaction and Movement off,
+    /// and nothing in the game turns them on again. The game never switches AC's systems off by itself, so after a load they
+    /// come back on.</summary>
+    private static void HealOldSave()
+    {
+        KeepOwnSpeed();
+        HealWalk();
+        AC.StateHandler handler = AC.KickStarter.stateHandler;
+        if (handler == null || InputIsOff == null || InteractionIsOff == null || MovementIsOff == null)
+            return;
+        // With the panel open the flags are the panel's: what the save brought is in the "was off" record.
+        bool interactionOff = acMuted ? interactionWasOff : (bool)InteractionIsOff.GetValue(handler);
+        bool movementOff = acMuted ? movementWasOff : (bool)MovementIsOff.GetValue(handler);
+        if (!interactionOff || !movementOff)
+            return;
+        if (acMuted)
+            inputWasOff = interactionWasOff = movementWasOff = false;   // on when the panel closes
+        else
+        {
+            handler.SetInputSystem(true);
+            handler.SetInteractionSystem(true);
+            handler.SetMovementSystem(true);
+        }
+        Log("This save was made with the cheat panel open: hotspots and walking are on again.");
+    }
 
     private static void RestoreAcUi()
     {
