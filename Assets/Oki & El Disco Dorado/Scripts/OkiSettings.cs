@@ -47,6 +47,10 @@ public class OkiSettings : ScriptableObject
         + "one for the pause, and the tutorial speaks of fingers. With a mouse nothing changes: it starts with the first finger on the "
         + "screen. Off = only what a finger does as a left click. The buttons and the lines: Assets/Resources/Oki Touch Controls. Live in Play.")]
     public OnOff touchControls = OnOff.On;
+    [Tooltip("(2026-12-26 #AUTO-PAUSE1) On (default) = on a phone or tablet the game pauses by itself when its page is hidden: a "
+        + "call, another app or tab, a locked screen. The pause is open when the player comes back. A click outside the game does not "
+        + "pause it. Off = the game goes on as soon as the page is seen again. Computers do not use it. Live in Play.")]
+    public OnOff pauseWhenHidden = OnOff.On;
 
     [Header("Studio opening")]
     // (2026-12-12 #OKI-SKIP-OFF1) Leo: "Por defecto dijimos que NO se puede skippear". Was On.
@@ -111,6 +115,9 @@ public class OkiSettings : ScriptableObject
 
     /// <summary>The buttons and lines for fingers (no asset: on).</summary>
     public static bool TouchControlsOn { get { return Current == null || Current.touchControls == OnOff.On; } }
+
+    /// <summary>The pause opens by itself when the web page is hidden, on a phone or tablet (no asset: on).</summary>
+    public static bool PauseWhenHiddenOn { get { return Current == null || Current.pauseWhenHidden == OnOff.On; } }
 
     /// <summary>A key, click or joystick button skips the studio opening (no asset: off, #OKI-SKIP-OFF1).</summary>
     public static bool OpeningSkips { get { return Current != null && Current.openingSkip == OnOff.On; } }

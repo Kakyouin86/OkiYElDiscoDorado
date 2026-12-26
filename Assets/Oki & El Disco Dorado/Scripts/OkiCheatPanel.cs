@@ -148,6 +148,8 @@ public class OkiCheatPanel : MonoBehaviour
         }
         if (windowBackground != null)
             Destroy(windowBackground);
+        if (_hintBackground != null)
+            Destroy(_hintBackground);
         for (int i = 0; i < _onTextures.Count; i++)
             if (_onTextures[i] != null)
                 Destroy(_onTextures[i]);
@@ -239,8 +241,16 @@ public class OkiCheatPanel : MonoBehaviour
         public override bool GetButtonDown(string buttonName) { return false; }
     }
 
+    // (2026-12-26 #CHEAT-ESC1) The Esc that closed the panel also opened or closed AC's pause: AC reads its menu keys in its Menu
+    // system, which stays on behind the panel (switching it off would hide the menus). Its buttons answer "no" meanwhile.
+    private static readonly AC.PlayerInput.InputButtonDelegate NoButton = button => false;
+
     private static void MuteInputModules()
     {
+        AC.PlayerInput input = AC.KickStarter.playerInput;   // each scene has its own
+        if (input != null && input.InputGetButtonDownDelegate == null)
+            input.InputGetButtonDownDelegate = NoButton;
+
         EventSystem es = EventSystem.current;
         if (es == null)
             return;
@@ -255,6 +265,10 @@ public class OkiCheatPanel : MonoBehaviour
 
     private static void RestoreInputModules()
     {
+        AC.PlayerInput input = AC.KickStarter.playerInput;
+        if (input != null && input.InputGetButtonDownDelegate == NoButton)
+            input.InputGetButtonDownDelegate = null;
+
         for (int i = 0; i < mutedModules.Count; i++)
             if (mutedModules[i] != null)
                 mutedModules[i].inputOverride = null;
@@ -355,8 +369,9 @@ public class OkiCheatPanel : MonoBehaviour
         }
         if (e.type == EventType.MouseDown && _panelRects.Count > 0)
         {
+            Vector2 mouse = e.mousePosition - window.position;   // the boxes were measured inside the panel's area
             for (int i = 0; i < _panelRects.Count; i++)
-                if (_panelRects[i].Contains(e.mousePosition))
+                if (_panelRects[i].Contains(mouse))
                     return null;
             e.Use();
             return "a click outside the panel";
@@ -407,8 +422,10 @@ public class OkiCheatPanel : MonoBehaviour
             DrawPanelBox(T("GO TO SCENE"), DrawScenesWindow);
         }
         GUILayout.EndHorizontal();
-        string closeBy = CloseRequest(); // (#CHEAT-CLOSE1) after the boxes: their buttons take their own clicks first
         GUILayout.EndArea();
+        // After the boxes: their buttons take their own clicks first. (2026-12-26 #CHEAT-CLOSE3) And after the area: inside it Unity
+        // hides the clicks that fall beyond its edge, so on the right part of the screen a click did not close the panel.
+        string closeBy = CloseRequest();
         DrawHintBox(scale); // (#CHEAT-HINT1) the hovered button's explanation, by the mouse
         GUI.matrix = prev;
         GUI.color = prevColor;
@@ -1058,7 +1075,7 @@ public class OkiCheatPanel : MonoBehaviour
         { "Hides the game's UI for clean shots. Click again to show it.",
             new[] { "Oculta la interfaz del juego para capturas limpias. Otro clic la muestra." } },
         // Status line
-        { "No AC inventory here.", new[] { "No hay inventario de AC aquí." } },
+        { "No AC inventory here.", new[] { "No hay inventario de AC acá." } },
         { "Gave {0} item(s).", new[] { "Se dieron {0} objeto(s)." } },
         { "Oki already carries every item.", new[] { "Oki ya tiene todos los objetos." } },
         { "Auto-skip ON: skippable cutscenes are skipped at once (choices and dialogues stay). This Play only.",
@@ -1382,6 +1399,17 @@ public class OkiCheatPanel : MonoBehaviour
             HideAcUi();    // same for Hide UI's Menus / Cursor
     }
 
+    /// <summary>(2026-12-26 #CHEAT-PAUSE1) A jump made from the pause left the new scene with the pause open, no time and no sound. AC
+    /// starts them again when it sees the pause end, and a new scene never sees that: done here.</summary>
+    private static void LeavePause()
+    {
+        if (AC.KickStarter.playerMenus == null || !AC.KickStarter.playerMenus.ArePauseMenusOn())
+            return;
+        AC.PlayerMenus.ForceOffAllMenus(true);
+        AudioListener.pause = false;
+        Time.timeScale = speed;
+    }
+
     /// <summary>Through AC's SceneChanger (same as the "Scene: Switch" Action), so AC keeps its own state right; plain
     /// SceneManager only when AC is not there. Items and variables stay as they are now (a QA jump, not the route).
     /// The panel closes after the jump, so the scene can be played at once.</summary>
@@ -1390,6 +1418,7 @@ public class OkiCheatPanel : MonoBehaviour
         if (AC.KickStarter.sceneChanger != null)
         {
             OpenAcSystemsForJump();
+            LeavePause();
             bool same = buildIndex == AC.SceneChanger.CurrentSceneIndex;
             bool ok = AC.KickStarter.sceneChanger.ChangeScene(buildIndex, true, same);
             Say(ok ? "Loading {0}." : "AC refused to change scene now ({0}).", sceneName);

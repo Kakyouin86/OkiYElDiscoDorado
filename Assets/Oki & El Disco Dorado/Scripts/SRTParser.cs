@@ -101,7 +101,9 @@ public class SRTParser
     {
       var subtitle = _subtitles[0];
 
-      if (time >= subtitle.To)
+      // (2026-12-26 #SUBS-LATE1) "while", not "if": after a jump of the video (a phone that comes back to the page) the lines already
+      // past were shown one by one, late.
+      while (time >= subtitle.To)
       {
         _subtitles.RemoveAt(0);
 

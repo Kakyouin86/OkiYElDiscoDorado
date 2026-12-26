@@ -33,9 +33,11 @@ Unity 2020.3.49f1 + Adventure Creator. The project is at the root of the repo. E
 | [Changelog-2026-12-24.md](Changelog-2026-12-24.md) | F2 panel: clicks, language, clean saves; menu click; one line of Spanish; shared tools, fonts, Not Used, no black screens while editing (#CHEAT-CLICK1, #CHEAT-LANGUAGE1, #CHEAT-SAVE1, #CHEAT-SAVE2, #OKI-SUBMIT1, #OKI-LANG2, #TOOLS-FIX24, #FONTS-EVEN1, #OKI-NOTUSED1, #EDIT-BLACK1, #SETTINGS-HIDE1) |
 | [Changelog-2026-12-25.md](Changelog-2026-12-25.md) | The game with fingers on a phone or tablet: buttons for the actions and the pause, inventory, tutorial, web page; a button to skip the videos, bigger menus everywhere, sound on an iPhone (#TOUCH1, #TOUCH-SKIP1, #MENUS-BIG1, #WEB-SOUND1), full screen button, the game's own icon on the web page (#WEB-FULL1, #WEB-ICON1); VSync in the options (#VSYNC1); the cut plants outside the ship (#PLANTS-CUT1); nine pictures for the page (#SHOTS-NEW1) |
 | [Changelog-2026-12-25b.md](Changelog-2026-12-25b.md) | On a 16:10 screen the whole 16:9 picture with thin black bars, instead of losing a little of the sides (#OKI-SHAPE1) |
+| [Changelog-2026-12-26.md](Changelog-2026-12-26.md) | Final pass: the game pauses by itself when its page is hidden on a phone (#AUTO-PAUSE1), a call no longer skips a video (#MOVIE-HIDDEN1), late subtitles (#SUBS-LATE1), a sharp picture on the phone (#WEB-PHONE1), F2 closes with a click anywhere and Esc closes only the panel (#CHEAT-CLOSE3, #CHEAT-ESC1, #CHEAT-PAUSE1), the endings (#TOUCH-ENDINGS1); silence while the web page is hidden (#WEB-SOUND3) |
 | [Curation-2026-12-24.md](Curation-2026-12-24.md) | What was done in 2026, checked today, and what was missing |
 | [Revision-Oki-Audit-2026-12-01.md](Revision-Oki-Audit-2026-12-01.md) | Oki & El Disco Dorado: full audit before the itch.io build (2026-12-01) |
 | [Revision-Oki-Translations-2026-12-13.md](Revision-Oki-Translations-2026-12-13.md) | Oki & El Disco Dorado: translation fixes, Spanish and English (2026-12-13) |
+| [Transform-Scale-Audit-2026-12-18.md](Transform-Scale-Audit-2026-12-18.md) | Every object drawn at a scale that is not 1, by kind (2026-12-18) |
 
 ## Marketing
 

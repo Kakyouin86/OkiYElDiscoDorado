@@ -2,11 +2,11 @@
 
 **NOT POSTED.** It goes up with the 2.01 builds. Leo: "anda actualizando los devlogs. A TODOS los juegos les ponemos xx.01 en su version".
 
-**Before posting:** nothing left on the phone (Leo has approved it on his iPhone); the devlog 01 on itch.io says "16:9 y 16:10 sin bordes" / "with no borders", which stops being true with these builds: correct that line the same day (the new line is already in the devlog 01 file, both languages). "Mobile friendly": **yes** (Leo, 2026-12-25). Tick it on the itch.io page when these builds go up, not before (the build that is there now has no finger controls), and take out the line that says it does not run on phones.
+**Before posting:** Leo approved the finger controls on his iPhone; the automatic pause and the sharper picture of 2026-12-26 are still to be seen on a phone; the devlog 01 on itch.io says "16:9 y 16:10 sin bordes" / "with no borders", which stops being true with these builds: correct that line the same day (the new line is already in the devlog 01 file, both languages). "Mobile friendly": **yes** (Leo, 2026-12-25). Tick it on the itch.io page when these builds go up, not before (the build that is there now has no finger controls), and take out the line that says it does not run on phones.
 
 **The page, the same day:** the text of `Marketing/Itch.io Page/Description (next build).html` with its "Last update" date in both languages, and the nine screenshots of `Marketing/Itch.io Screenshots`, 01 to 09.
 
-**Where every line comes from:** `Docs/`: Changelog-2026-12-24.md, Changelog-2026-12-25.md, Changelog-2026-12-25b.md. Left out on purpose (tools, not for players): the cheat panel, the settings and the editor tools.
+**Where every line comes from:** `Docs/`: Changelog-2026-12-24.md, Changelog-2026-12-25.md, Changelog-2026-12-25b.md, Changelog-2026-12-26.md. Left out on purpose (tools, not for players): the cheat panel, the settings and the editor tools.
 
 **Post type:** Update. **Tags:** pointandclick, adventure, update.
 
@@ -22,6 +22,7 @@ En el celular
 - Tocá arriba para abrir el inventario.
 - El tutorial te habla de dedos si jugás con dedos.
 - Las cinemáticas se saltean con un botón.
+- Si te llaman o cambiás de app, el juego queda en pausa y en silencio.
 - En iPhone, tocá la pantalla una vez al empezar para que haya sonido.
 
 En todos lados
@@ -42,6 +43,7 @@ On a phone
 - Tap the top of the screen to open the inventory.
 - The tutorial talks about fingers when you play with fingers.
 - A button skips the cutscenes.
+- If you get a call or switch apps, the game waits on pause, in silence.
 - On an iPhone, tap the screen once at the start to get the sound.
 
 Everywhere

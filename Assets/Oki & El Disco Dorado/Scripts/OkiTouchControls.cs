@@ -1,4 +1,9 @@
 using System.Reflection;
+#if UNITY_WEBGL && !UNITY_EDITOR
+using System.Runtime.InteropServices;
+using UnityEngine.LowLevel;
+using UnityEngine.Video;
+#endif
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -13,6 +18,7 @@ using UnityEngine.UI;
 /// <para>- The game gets the tap one frame after the finger's place, so it acts on what is under the finger and not on what was
 /// under the last one. With an action or an object in hand, a tap just beside a thing counts as on it (Finger Reach).</para>
 /// <para>- The lines of the tutorial that say "click" or "mouse" say what a finger does (Lines).</para>
+/// <para>- (2026-12-26 #AUTO-PAUSE1) On a phone or tablet the pause opens by itself when the web page is hidden.</para>
 /// With a mouse nothing here does anything: a finger has to touch the screen first. Settings > Touch Controls turns it off.
 /// The buttons, their places, colours and the lines are in Assets/Resources/Oki Touch Controls (prefab); it is made once, by itself.
 /// No file of Adventure Creator is changed: it asks PlayerInput's own delegates for the mouse.
@@ -82,6 +88,7 @@ public class OkiTouchControls : MonoBehaviour
     private bool swallowed;       // ... and it is not for the game: a button, or the touch that opens the inventory
     private bool waiting;         // ... and the game gets it next frame, once it knows what is under it
     private bool down, held;
+    private int forgotten = -1;   // (#AUTO-PAUSE1) the finger from before the page was hidden
     private Vector2 pointer;      // where the game's mouse is
     private Vector2 start;        // where the finger came down
     private Vector2 lastMouse;
@@ -90,6 +97,13 @@ public class OkiTouchControls : MonoBehaviour
     public static bool InUse
     {
         get { return instance != null && OkiSettings.TouchControlsOn && (instance.fingerSeen || Application.isMobilePlatform); }
+    }
+
+    /// <summary>(#AUTO-PAUSE1) A phone or tablet, not a computer with a touch screen. An iPad says it is a Mac, but no Mac has
+    /// fingers on its screen.</summary>
+    private static bool OnPhoneOrTablet
+    {
+        get { return Application.isMobilePlatform || (instance != null && instance.fingerSeen && SystemInfo.operatingSystem.Contains("Mac")); }
     }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -124,7 +138,7 @@ public class OkiTouchControls : MonoBehaviour
 
     private void Update()
     {
-        if (OkiSettings.TouchControlsOn && Input.touchCount > 0)
+        if (Input.touchCount > 0)   // also with Touch Controls off: InUse asks for both
             fingerSeen = true;
 
         // Each scene has its own PlayerInput. With a mouse the delegates give what Unity gives.
@@ -191,7 +205,12 @@ public class OkiTouchControls : MonoBehaviour
             return;
         }
 
-        if (Input.GetMouseButtonDown(0))   // Unity gives the first finger as the left button too
+        if (ForgottenIsDown())
+        {
+            finger = swallowed = true;
+            waiting = false;
+        }
+        else if (Input.GetMouseButtonDown(0))   // Unity gives the first finger as the left button too
         {
             finger = Input.touchCount > 0;
             swallowed = waiting = false;
@@ -212,6 +231,28 @@ public class OkiTouchControls : MonoBehaviour
         lastMouse = Input.mousePosition;
         if (!finger || (held && !down && (lastMouse - start).sqrMagnitude > Slide * Slide * Screen.height * Screen.height))
             pointer = lastMouse;   // a mouse, or a finger that slides
+    }
+
+    /// <summary>(#AUTO-PAUSE1) The finger from before the page was hidden is still there: Unity presses the left button again for it.
+    /// Once it lifts, or any finger comes down, everything is as always.</summary>
+    private bool ForgottenIsDown()
+    {
+        if (forgotten < 0)
+            return false;
+        bool still = false;
+        for (int i = 0; i < Input.touchCount; i++)
+        {
+            Touch touch = Input.GetTouch(i);
+            if (touch.phase == TouchPhase.Began)
+            {
+                still = false;
+                break;
+            }
+            still |= touch.fingerId == forgotten && (touch.phase == TouchPhase.Moved || touch.phase == TouchPhase.Stationary);
+        }
+        if (!still)
+            forgotten = -1;
+        return still;
     }
 
     private void FingerDown(Vector2 point)
@@ -299,10 +340,17 @@ public class OkiTouchControls : MonoBehaviour
     {
         get
         {
+            // (2026-12-26 #TOUCH-ENDINGS1) The endings have no Adventure Creator engine: asking it for its state there fails, every frame.
             AC.StateHandler handler = AC.KickStarter.stateHandler;
-            return handler != null && handler.IsInGameplay() && handler.Hotspots.Count > 0 && AC.KickStarter.player != null
+            return handler != null && HasEngine && handler.IsInGameplay() && handler.Hotspots.Count > 0 && AC.KickStarter.player != null
                 && AC.KickStarter.playerCursor != null && AC.KickStarter.runtimeInventory != null && !OkiCheatPanel.BlocksGameInput;
         }
+    }
+
+    /// <summary>This scene has Adventure Creator's engine (the openings and the endings do not).</summary>
+    private static bool HasEngine
+    {
+        get { return AC.KickStarter.playerInteraction != null && AC.KickStarter.actionListManager != null && AC.KickStarter.playerInput != null; }
     }
 
     /// <summary>A video that can be skipped is on the screen (Adventure Creator > Engine: Play movie clip).</summary>
@@ -366,9 +414,7 @@ public class OkiTouchControls : MonoBehaviour
             return false;
         if (RectTransformUtility.RectangleContainsScreenPoint(menuButton, point, null))
         {
-            AC.Menu pause = AC.PlayerMenus.GetMenuWithName("Pause");
-            if (pause != null)
-                pause.TurnOn();
+            OpenPause();
             return true;
         }
         for (int i = 0; i < actions.Length; i++)
@@ -381,6 +427,69 @@ public class OkiTouchControls : MonoBehaviour
         }
         return false;
     }
+
+    private static void OpenPause()
+    {
+        AC.Menu pause = AC.PlayerMenus.GetMenuWithName("Pause");
+        if (pause != null)
+            pause.TurnOn();   // nothing while the game has it locked: the main menu, the credits, the videos
+    }
+
+    // ── The page hidden (2026-12-26 #AUTO-PAUSE1) ─────────────────────────────────────────────
+
+#if UNITY_WEBGL && !UNITY_EDITOR
+    [DllImport("__Internal")] private static extern int GamePageWasHidden();
+
+    /// <summary>Asks at the very start of each frame, in every scene: the first frame after coming back is worth up to a third of a
+    /// second of game, counted before any Update. A hide during an opening or a menu is thrown away there.</summary>
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    private static void WatchPage()
+    {
+        PlayerLoopSystem loop = PlayerLoop.GetCurrentPlayerLoop();
+        var steps = new System.Collections.Generic.List<PlayerLoopSystem>(loop.subSystemList);
+        steps.Insert(0, new PlayerLoopSystem { type = typeof(OkiTouchControls), updateDelegate = AskPage });
+        loop.subSystemList = steps.ToArray();
+        PlayerLoop.SetPlayerLoop(loop);
+    }
+
+    private static void AskPage()
+    {
+        if (GamePageWasHidden() == 0 || instance == null)
+            return;
+        instance.ForgetFinger();
+        GoOnWithMovie();
+        AC.StateHandler handler = AC.KickStarter.stateHandler;
+        if (!OnPhoneOrTablet || !OkiSettings.PauseWhenHiddenOn || handler == null || !HasEngine
+            || AC.KickStarter.sceneChanger.IsLoading() || handler.gameState == AC.GameState.Paused)
+            return;
+        OpenPause();
+        if (handler.gameState != AC.GameState.Paused)
+            return;
+        // Adventure Creator does these two at the end of the frame; its own Resume puts both back.
+        AudioListener.pause = true;
+        Time.timeScale = 0f;
+        GameDiagnostics.Event("Pause", "The page was hidden", instance);
+    }
+
+    /// <summary>(2026-12-26 #MOVIE-HIDDEN1) A phone stops the video of a hidden page. Adventure Creator took that for its end and
+    /// went to the next scene: a call in the middle of a movie skipped it. A movie that did end is left alone.</summary>
+    private static void GoOnWithMovie()
+    {
+        if (!HasEngine || string.IsNullOrEmpty(AC.KickStarter.playerInput.skipMovieKey))
+            return;
+        VideoPlayer movie = FindObjectOfType<VideoPlayer>();
+        if (movie != null && movie.isPrepared && !movie.isPlaying && movie.time > 0.0 && movie.time < movie.length - 0.2)
+            movie.Play();
+    }
+
+    /// <summary>The finger that was down counts again only when it touches again: the browser may never say that it lifted.</summary>
+    private void ForgetFinger()
+    {
+        forgotten = Input.touchCount > 0 ? Input.GetTouch(0).fingerId : -1;
+        swallowed = finger;
+        waiting = down = held = false;
+    }
+#endif
 
     // ── The lines ─────────────────────────────────────────────────────────────────────────────
 

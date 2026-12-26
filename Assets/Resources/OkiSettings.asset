@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cheatPanel: 1
   cheatPanelKey: 283
+  touchControls: 1
+  pauseWhenHidden: 1
   openingSkip: 0
   socialIcons: 1
   socialIconRow:
