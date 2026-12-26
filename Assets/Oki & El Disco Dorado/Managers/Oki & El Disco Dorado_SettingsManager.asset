@@ -131,7 +131,7 @@ MonoBehaviour:
   touchUpInteractScene: 0
   forceAspectRatio: 0
   aspectRatioEnforcement: 2
-  wantedAspectRatio: 1.6
+  wantedAspectRatio: 1.77
   maxAspectRatio: 1.79
   renderBorderCamera: 1
   landscapeModeOnly: 1

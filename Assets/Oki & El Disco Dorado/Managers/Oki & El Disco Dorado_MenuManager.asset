@@ -132,14 +132,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ID: 0
   title: TitleLabel
-  slotSize: {x: 44, y: 6}
+  slotSize: {x: 60, y: 10.5}
   sizeType: 1
   positionType: 0
   slotSpacing: 0
   lineID: 78
   alternativeInputButton: 
   font: {fileID: 12800000, guid: c6e3b07edbe7e4f62837dde56356b819, type: 3}
-  fontScaleFactor: 2
+  fontScaleFactor: 3
   fontColor: {r: 1, g: 1, b: 1, a: 1}
   fontHighlightColor: {r: 1, g: 1, b: 1, a: 1}
   isVisible: 1
@@ -263,14 +263,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ID: 3
   title: LoadButton
-  slotSize: {x: 16, y: 5}
+  slotSize: {x: 30, y: 11}
   sizeType: 1
   positionType: 0
   slotSpacing: 0
   lineID: 69
   alternativeInputButton: 
   font: {fileID: 12800000, guid: c6e3b07edbe7e4f62837dde56356b819, type: 3}
-  fontScaleFactor: 2
+  fontScaleFactor: 3.2
   fontColor: {r: 1, g: 1, b: 1, a: 1}
   fontHighlightColor: {r: 1, g: 1, b: 1, a: 1}
   isVisible: 1
@@ -1183,14 +1183,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ID: 1
   title: OptionsButton
-  slotSize: {x: 16, y: 5}
+  slotSize: {x: 30, y: 11}
   sizeType: 1
   positionType: 0
   slotSpacing: 0
   lineID: 67
   alternativeInputButton: 
   font: {fileID: 12800000, guid: c6e3b07edbe7e4f62837dde56356b819, type: 3}
-  fontScaleFactor: 2
+  fontScaleFactor: 3.2
   fontColor: {r: 1, g: 1, b: 1, a: 1}
   fontHighlightColor: {r: 1, g: 1, b: 1, a: 1}
   isVisible: 1
@@ -1323,14 +1323,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ID: 3
   title: SFXSlider
-  slotSize: {x: 36, y: 5}
+  slotSize: {x: 60, y: 10.5}
   sizeType: 1
   positionType: 0
   slotSpacing: 0
   lineID: 74
   alternativeInputButton: 
   font: {fileID: 12800000, guid: c6e3b07edbe7e4f62837dde56356b819, type: 3}
-  fontScaleFactor: 2
+  fontScaleFactor: 3
   fontColor: {r: 1, g: 1, b: 1, a: 1}
   fontHighlightColor: {r: 1, g: 1, b: 1, a: 1}
   isVisible: 1
@@ -1445,14 +1445,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ID: 1
   title: SavesList
-  slotSize: {x: 44, y: 6}
+  slotSize: {x: 60, y: 10.5}
   sizeType: 1
   positionType: 0
   slotSpacing: 0
   lineID: -1
   alternativeInputButton: 
   font: {fileID: 12800000, guid: c6e3b07edbe7e4f62837dde56356b819, type: 3}
-  fontScaleFactor: 2
+  fontScaleFactor: 3
   fontColor: {r: 1, g: 1, b: 1, a: 1}
   fontHighlightColor: {r: 1, g: 1, b: 1, a: 1}
   isVisible: 1
@@ -1600,14 +1600,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ID: 1
   title: SavesList
-  slotSize: {x: 44, y: 6}
+  slotSize: {x: 60, y: 10.5}
   sizeType: 1
   positionType: 0
   slotSpacing: 0
   lineID: -1
   alternativeInputButton: 
   font: {fileID: 12800000, guid: c6e3b07edbe7e4f62837dde56356b819, type: 3}
-  fontScaleFactor: 2
+  fontScaleFactor: 3
   fontColor: {r: 1, g: 1, b: 1, a: 1}
   fontHighlightColor: {r: 1, g: 1, b: 1, a: 1}
   isVisible: 1
@@ -2965,14 +2965,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ID: 4
   title: LanguageCycle
-  slotSize: {x: 36, y: 5}
+  slotSize: {x: 60, y: 10.5}
   sizeType: 1
   positionType: 0
   slotSpacing: 0
   lineID: 75
   alternativeInputButton: 
   font: {fileID: 12800000, guid: c6e3b07edbe7e4f62837dde56356b819, type: 3}
-  fontScaleFactor: 2
+  fontScaleFactor: 3
   fontColor: {r: 1, g: 1, b: 1, a: 1}
   fontHighlightColor: {r: 1, g: 1, b: 1, a: 1}
   isVisible: 1
@@ -3027,14 +3027,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ID: 1
   title: SpeechSlider
-  slotSize: {x: 36, y: 5}
+  slotSize: {x: 60, y: 10.5}
   sizeType: 1
   positionType: 0
   slotSpacing: 0
   lineID: 72
   alternativeInputButton: 
   font: {fileID: 12800000, guid: c6e3b07edbe7e4f62837dde56356b819, type: 3}
-  fontScaleFactor: 2
+  fontScaleFactor: 3
   fontColor: {r: 1, g: 1, b: 1, a: 1}
   fontHighlightColor: {r: 1, g: 1, b: 1, a: 1}
   isVisible: 1
@@ -4152,14 +4152,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ID: 2
   title: MusicSlider
-  slotSize: {x: 36, y: 5}
+  slotSize: {x: 60, y: 10.5}
   sizeType: 1
   positionType: 0
   slotSpacing: 0
   lineID: 73
   alternativeInputButton: 
   font: {fileID: 12800000, guid: c6e3b07edbe7e4f62837dde56356b819, type: 3}
-  fontScaleFactor: 2
+  fontScaleFactor: 3
   fontColor: {r: 1, g: 1, b: 1, a: 1}
   fontHighlightColor: {r: 1, g: 1, b: 1, a: 1}
   isVisible: 1
@@ -4215,14 +4215,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ID: 5
   title: SubtitlesToggle
-  slotSize: {x: 36, y: 5}
+  slotSize: {x: 60, y: 10.5}
   sizeType: 1
   positionType: 0
   slotSpacing: 0
   lineID: 76
   alternativeInputButton: 
   font: {fileID: 12800000, guid: c6e3b07edbe7e4f62837dde56356b819, type: 3}
-  fontScaleFactor: 2
+  fontScaleFactor: 3
   fontColor: {r: 1, g: 1, b: 1, a: 1}
   fontHighlightColor: {r: 1, g: 1, b: 1, a: 1}
   isVisible: 1
@@ -4250,6 +4250,68 @@ MonoBehaviour:
   toggleType: 0
   actionListOnClick: {fileID: 0}
   label: "Subt\xEDtulos"
+  isOn: 1
+  textEffects: 0
+  outlineSize: 2
+  anchor: 3
+  varID: 0
+  appendState: 1
+  onTexture: {fileID: 0}
+  offTexture: {fileID: 0}
+  uiSelectableHideStyle: 0
+  onText: "S\xED"
+  onTextLineID: 520
+  offText: No
+  offTextLineID: 521
+--- !u!114 &8613429449224376961
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d40ecbe0a1e5041fa8d2703183379581, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ID: 7
+  title: VSyncToggle
+  slotSize: {x: 60, y: 10.5}
+  sizeType: 1
+  positionType: 0
+  slotSpacing: 0
+  lineID: -1
+  alternativeInputButton: 
+  font: {fileID: 12800000, guid: c6e3b07edbe7e4f62837dde56356b819, type: 3}
+  fontScaleFactor: 3
+  fontColor: {r: 1, g: 1, b: 1, a: 1}
+  fontHighlightColor: {r: 1, g: 1, b: 1, a: 1}
+  isVisible: 1
+  isClickable: 1
+  orientation: 1
+  gridWidth: 3
+  backgroundTexture: {fileID: 0}
+  singleSlotBackgrounds: 0
+  highlightTexture: {fileID: 2800000, guid: ac2dde689ce194d9a81a41f09e6b56b4, type: 3}
+  hoverSound: {fileID: 0}
+  clickSound: {fileID: 0}
+  changeCursor: 0
+  cursorID: 0
+  linkedUiID: 0
+  maxAutoWidthFactor: 0.5
+  relativeRect:
+    serializedVersion: 2
+    x: 3.715
+    y: 151.405
+    width: 267.47998
+    height: 20.9
+  relativePosition: {x: 0, y: 0}
+  numSlots: 1
+  uiToggle: {fileID: 0}
+  toggleType: 1
+  actionListOnClick: {fileID: 0}
+  label: VSync
   isOn: 1
   textEffects: 0
   outlineSize: 2
@@ -4347,14 +4409,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ID: 2
   title: SaveButton
-  slotSize: {x: 16, y: 5}
+  slotSize: {x: 30, y: 11}
   sizeType: 1
   positionType: 0
   slotSpacing: 0
   lineID: 68
   alternativeInputButton: 
   font: {fileID: 12800000, guid: c6e3b07edbe7e4f62837dde56356b819, type: 3}
-  fontScaleFactor: 2
+  fontScaleFactor: 3.2
   fontColor: {r: 1, g: 1, b: 1, a: 1}
   fontHighlightColor: {r: 1, g: 1, b: 1, a: 1}
   isVisible: 1
@@ -4875,14 +4937,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ID: 5
   title: ProfilesButton
-  slotSize: {x: 16, y: 5}
+  slotSize: {x: 30, y: 11}
   sizeType: 1
   positionType: 0
   slotSpacing: 0
   lineID: 519
   alternativeInputButton: 
   font: {fileID: 12800000, guid: c6e3b07edbe7e4f62837dde56356b819, type: 3}
-  fontScaleFactor: 2
+  fontScaleFactor: 3.2
   fontColor: {r: 1, g: 1, b: 1, a: 1}
   fontHighlightColor: {r: 1, g: 1, b: 1, a: 1}
   isVisible: 0
@@ -4977,6 +5039,7 @@ MonoBehaviour:
   - {fileID: -5428784608985719842}
   - {fileID: -1093053184557995238}
   - {fileID: 681542181644005427}
+  - {fileID: 8613429449224376961}
   - {fileID: 7484743269509587567}
   transitionProgress: 0
   appearType: 0
@@ -4996,6 +5059,7 @@ MonoBehaviour:
   - {fileID: -5428784608985719842}
   - {fileID: -1093053184557995238}
   - {fileID: 681542181644005427}
+  - {fileID: 8613429449224376961}
   - {fileID: 7484743269509587567}
   spacing: 0.5
   sizeType: 0
@@ -5058,14 +5122,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ID: 3
   title: BackButton
-  slotSize: {x: 44, y: 6}
+  slotSize: {x: 60, y: 10.5}
   sizeType: 1
   positionType: 0
   slotSpacing: 0
   lineID: 79
   alternativeInputButton: 
   font: {fileID: 12800000, guid: c6e3b07edbe7e4f62837dde56356b819, type: 3}
-  fontScaleFactor: 2
+  fontScaleFactor: 3
   fontColor: {r: 1, g: 1, b: 1, a: 1}
   fontHighlightColor: {r: 1, g: 1, b: 1, a: 1}
   isVisible: 1
@@ -5524,14 +5588,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ID: 0
   title: DialogueList
-  slotSize: {x: 35, y: 5.2}
+  slotSize: {x: 46, y: 8.5}
   sizeType: 1
   positionType: 0
   slotSpacing: 0
   lineID: -1
   alternativeInputButton: 
   font: {fileID: 12800000, guid: c6e3b07edbe7e4f62837dde56356b819, type: 3}
-  fontScaleFactor: 2
+  fontScaleFactor: 2.6
   fontColor: {r: 1, g: 1, b: 1, a: 1}
   fontHighlightColor: {r: 1, g: 1, b: 1, a: 1}
   isVisible: 1
@@ -5704,14 +5768,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ID: 0
   title: TitleLabel
-  slotSize: {x: 44, y: 6}
+  slotSize: {x: 60, y: 10.5}
   sizeType: 1
   positionType: 0
   slotSpacing: 0
   lineID: 90
   alternativeInputButton: 
   font: {fileID: 12800000, guid: c6e3b07edbe7e4f62837dde56356b819, type: 3}
-  fontScaleFactor: 2
+  fontScaleFactor: 3
   fontColor: {r: 1, g: 1, b: 1, a: 1}
   fontHighlightColor: {r: 1, g: 1, b: 1, a: 1}
   isVisible: 1
@@ -5993,14 +6057,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ID: 4
   title: QuitButton
-  slotSize: {x: 16, y: 5}
+  slotSize: {x: 30, y: 11}
   sizeType: 1
   positionType: 0
   slotSpacing: 0
   lineID: 70
   alternativeInputButton: 
   font: {fileID: 12800000, guid: c6e3b07edbe7e4f62837dde56356b819, type: 3}
-  fontScaleFactor: 2
+  fontScaleFactor: 3.2
   fontColor: {r: 1, g: 1, b: 1, a: 1}
   fontHighlightColor: {r: 1, g: 1, b: 1, a: 1}
   isVisible: 1
@@ -6385,14 +6449,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ID: 0
   title: Options
-  slotSize: {x: 36, y: 5}
+  slotSize: {x: 60, y: 10.5}
   sizeType: 1
   positionType: 0
   slotSpacing: 0
   lineID: 71
   alternativeInputButton: 
   font: {fileID: 12800000, guid: c6e3b07edbe7e4f62837dde56356b819, type: 3}
-  fontScaleFactor: 2
+  fontScaleFactor: 3
   fontColor: {r: 1, g: 1, b: 1, a: 1}
   fontHighlightColor: {r: 1, g: 1, b: 1, a: 1}
   isVisible: 1
@@ -6508,14 +6572,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ID: 6
   title: BackButton
-  slotSize: {x: 36, y: 5}
+  slotSize: {x: 60, y: 10.5}
   sizeType: 1
   positionType: 0
   slotSpacing: 0
   lineID: 77
   alternativeInputButton: 
   font: {fileID: 12800000, guid: c6e3b07edbe7e4f62837dde56356b819, type: 3}
-  fontScaleFactor: 2
+  fontScaleFactor: 3
   fontColor: {r: 1, g: 1, b: 1, a: 1}
   fontHighlightColor: {r: 1, g: 1, b: 1, a: 1}
   isVisible: 1
@@ -6534,7 +6598,7 @@ MonoBehaviour:
   relativeRect:
     serializedVersion: 2
     x: 3.715
-    y: 151.405
+    y: 176.02
     width: 267.47998
     height: 20.9
   relativePosition: {x: 0, y: 0}
@@ -6648,14 +6712,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ID: 1
   title: SavesList
-  slotSize: {x: 44, y: 6}
+  slotSize: {x: 60, y: 10.5}
   sizeType: 1
   positionType: 0
   slotSpacing: 0
   lineID: 88
   alternativeInputButton: 
   font: {fileID: 12800000, guid: c6e3b07edbe7e4f62837dde56356b819, type: 3}
-  fontScaleFactor: 2
+  fontScaleFactor: 3
   fontColor: {r: 1, g: 1, b: 1, a: 1}
   fontHighlightColor: {r: 1, g: 1, b: 1, a: 1}
   isVisible: 1
@@ -6730,14 +6794,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ID: 3
   title: BackButton
-  slotSize: {x: 44, y: 6}
+  slotSize: {x: 60, y: 10.5}
   sizeType: 1
   positionType: 0
   slotSpacing: 0
   lineID: 91
   alternativeInputButton: 
   font: {fileID: 12800000, guid: c6e3b07edbe7e4f62837dde56356b819, type: 3}
-  fontScaleFactor: 2
+  fontScaleFactor: 3
   fontColor: {r: 1, g: 1, b: 1, a: 1}
   fontHighlightColor: {r: 1, g: 1, b: 1, a: 1}
   isVisible: 1
@@ -7062,14 +7126,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ID: 3
   title: BackButton
-  slotSize: {x: 44, y: 6}
+  slotSize: {x: 60, y: 10.5}
   sizeType: 1
   positionType: 0
   slotSpacing: 0
   lineID: 81
   alternativeInputButton: 
   font: {fileID: 12800000, guid: c6e3b07edbe7e4f62837dde56356b819, type: 3}
-  fontScaleFactor: 2
+  fontScaleFactor: 3
   fontColor: {r: 1, g: 1, b: 1, a: 1}
   fontHighlightColor: {r: 1, g: 1, b: 1, a: 1}
   isVisible: 1
@@ -7132,14 +7196,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ID: 0
   title: TitleLabel
-  slotSize: {x: 44, y: 6}
+  slotSize: {x: 60, y: 10.5}
   sizeType: 1
   positionType: 0
   slotSpacing: 0
   lineID: 80
   alternativeInputButton: 
   font: {fileID: 12800000, guid: c6e3b07edbe7e4f62837dde56356b819, type: 3}
-  fontScaleFactor: 2
+  fontScaleFactor: 3
   fontColor: {r: 1, g: 1, b: 1, a: 1}
   fontHighlightColor: {r: 1, g: 1, b: 1, a: 1}
   isVisible: 1
@@ -7263,14 +7327,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ID: 0
   title: ResumeButton
-  slotSize: {x: 16, y: 5}
+  slotSize: {x: 30, y: 11}
   sizeType: 1
   positionType: 0
   slotSpacing: 0
   lineID: 66
   alternativeInputButton: 
   font: {fileID: 12800000, guid: c6e3b07edbe7e4f62837dde56356b819, type: 3}
-  fontScaleFactor: 2
+  fontScaleFactor: 3.2
   fontColor: {r: 1, g: 1, b: 1, a: 1}
   fontHighlightColor: {r: 1, g: 1, b: 1, a: 1}
   isVisible: 1

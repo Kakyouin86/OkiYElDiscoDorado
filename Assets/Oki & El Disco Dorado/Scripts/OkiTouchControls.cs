@@ -1,0 +1,404 @@
+using System.Reflection;
+using UnityEngine;
+using UnityEngine.UI;
+
+/// <summary>
+/// (2026-12-25 #TOUCH1) Oki with a finger, for a phone or tablet that plays the web build. What a finger lacks is the right click
+/// (it changes the action and examines the inventory), the keyboard (the pause) and a pointer that is already on a thing before the
+/// click. This gives the game all three:
+/// <para>- Four buttons at the left, with the game's own pointer drawings: walk, hand, mouth, eye. The chosen one is lit. A menu
+/// button at the bottom right opens the pause.</para>
+/// <para>- With the eye chosen, a tap on something in the inventory examines it. Touching the top edge opens the inventory; that
+/// touch picks nothing.</para>
+/// <para>- The game gets the tap one frame after the finger's place, so it acts on what is under the finger and not on what was
+/// under the last one. With an action or an object in hand, a tap just beside a thing counts as on it (Finger Reach).</para>
+/// <para>- The lines of the tutorial that say "click" or "mouse" say what a finger does (Lines).</para>
+/// With a mouse nothing here does anything: a finger has to touch the screen first. Settings > Touch Controls turns it off.
+/// The buttons, their places, colours and the lines are in Assets/Resources/Oki Touch Controls (prefab); it is made once, by itself.
+/// No file of Adventure Creator is changed: it asks PlayerInput's own delegates for the mouse.
+/// </summary>
+[DefaultExecutionOrder(-500)]   // before Adventure Creator reads the mouse
+public class OkiTouchControls : MonoBehaviour
+{
+    public const string ResourcesName = "Oki Touch Controls";
+    private const int Walk = -1;
+    private const float FadeSeconds = 0.12f;
+    private const float Slide = 0.04f;   // a finger that moved less than this part of the screen's height stands still
+
+    /// <summary>One action button.</summary>
+    [System.Serializable]
+    public class ActionButton
+    {
+        [Tooltip("The part of the screen that a finger touches.")]
+        public RectTransform area;
+        [Tooltip("The plate behind the drawing: it takes the Chosen colour while this action is the chosen one.")]
+        public Image plate;
+        [Tooltip("The ID of the action in Adventure Creator > Cursor (0 = Usar/Agarrar, 1 = Hablar, 2 = Mirar). -1 = walk.")]
+        public int cursorID = Walk;
+    }
+
+    /// <summary>A line of the game that is said in another way when it is played with fingers.</summary>
+    [System.Serializable]
+    public class TouchLine
+    {
+        [Tooltip("The line's ID in Adventure Creator > Speech.")]
+        public int lineID;
+        [TextArea(1, 4)] public string spanish;
+        [TextArea(1, 4)] public string english;
+    }
+
+    [Tooltip("All the buttons. Seen in Play only while Oki can be controlled.")]
+    public CanvasGroup buttons;
+    [Tooltip("The action buttons.")]
+    public ActionButton[] actions;
+    [Tooltip("The button that opens the pause (there is no keyboard on a phone).")]
+    public RectTransform menuButton;
+    [Tooltip("The button that skips a video (with a keyboard: Enter or Space). Seen only while a video plays.")]
+    public RectTransform skipButton;
+    [Tooltip("The ID of Mirar in Adventure Creator > Cursor: with it chosen, a tap on something in the inventory examines it.")]
+    public int examineCursorID = 2;
+    [Tooltip("The plate of an action that is not chosen.")]
+    public Color plateColor = new Color(0.8f, 0.78f, 0.92f, 0.5f);
+    [Tooltip("The plate of the chosen action.")]
+    public Color chosenColor = new Color(1f, 0.8f, 0.2f, 0.95f);
+    [Tooltip("With an action or an object in hand, a tap this close to a thing counts as on it. In parts of the screen's height: "
+        + "0.045 = 17 pixels of a 375 high phone. 0 = only right on it.")]
+    [Range(0f, 0.12f)] public float fingerReach = 0.045f;
+    [Tooltip("What the lines about clicks say when the game is played with fingers. The same lines with a mouse do not change.")]
+    public TouchLine[] lines;
+
+    private static readonly Vector3[] corners = new Vector3[4];
+    private static OkiTouchControls instance;
+    private static readonly MethodInfo SetDisplayText = typeof(AC.Speech).GetMethod("set_displayText", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
+
+    private Graphic[] pieces;     // everything drawn in the game, back to front
+    private Graphic[] skipPieces; // the skip button, during a video
+    private float shown;          // 0 hidden, 1 seen
+    private float skipShown;
+    private bool fingerSeen;
+    private int readFrame = -1;
+    private int chosen = Walk;    // the action of the lit button
+    private bool finger;          // the press now on the screen is a finger's
+    private bool swallowed;       // ... and it is not for the game: a button, or the touch that opens the inventory
+    private bool waiting;         // ... and the game gets it next frame, once it knows what is under it
+    private bool down, held;
+    private Vector2 pointer;      // where the game's mouse is
+    private Vector2 start;        // where the finger came down
+    private Vector2 lastMouse;
+
+    /// <summary>The game is played with fingers: it runs on a phone or tablet, or a finger has touched the screen.</summary>
+    public static bool InUse
+    {
+        get { return instance != null && OkiSettings.TouchControlsOn && (instance.fingerSeen || Application.isMobilePlatform); }
+    }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics()
+    {
+        instance = null;
+    }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+    private static void Spawn()
+    {
+        OkiTouchControls prefab = Resources.Load<OkiTouchControls>(ResourcesName);
+        if (instance != null || prefab == null)
+            return;
+        instance = Instantiate(prefab);
+        instance.name = ResourcesName;
+        DontDestroyOnLoad(instance.gameObject);
+    }
+
+    private void Awake()
+    {
+        skipPieces = skipButton.GetComponentsInChildren<Graphic>(true);
+        pieces = System.Array.FindAll(buttons.GetComponentsInChildren<Graphic>(true), piece => !piece.transform.IsChildOf(skipButton));
+        buttons.alpha = 0f;   // the canvas gives the places only, OnGUI draws
+        AC.EventManager.OnStartSpeech_Alt += SayItForFingers;
+    }
+
+    private void OnDestroy()
+    {
+        AC.EventManager.OnStartSpeech_Alt -= SayItForFingers;
+    }
+
+    private void Update()
+    {
+        if (OkiSettings.TouchControlsOn && Input.touchCount > 0)
+            fingerSeen = true;
+
+        // Each scene has its own PlayerInput. With a mouse the delegates give what Unity gives.
+        AC.PlayerInput input = InUse ? AC.KickStarter.playerInput : null;
+        if (input != null && input.InputGetMouseButtonDownDelegate == null)
+        {
+            input.InputMousePositionDelegate = MousePosition;
+            input.InputGetMouseButtonDownDelegate = MouseButtonDown;
+            input.InputGetMouseButtonDelegate = MouseButton;
+        }
+        Read();
+        KeepChosen();
+        ShowButtons();
+    }
+
+    /// <summary>Adventure Creator forgets the action while its pointer is on the inventory and after a pause: with a mouse the right
+    /// click chooses it again. Here the lit button is the one that counts. After an object in hand, walk, as with a mouse.</summary>
+    private void KeepChosen()
+    {
+        if (!InUse || !Playing)
+            return;
+        if (AC.InvInstance.IsValid(AC.KickStarter.runtimeInventory.SelectedInstance))
+            chosen = Walk;
+        else if (!OnInventory(pointer) && AC.KickStarter.playerCursor.GetSelectedCursorID() != chosen)
+        {
+            if (finger)
+                Choose(chosen);
+            else
+                chosen = AC.KickStarter.playerCursor.GetSelectedCursorID();   // a mouse chooses with its right click: the light follows
+        }
+    }
+
+    private static void Choose(int cursorID)
+    {
+        if (cursorID == Walk)
+        {
+            AC.KickStarter.runtimeInventory.SetNull();
+            AC.KickStarter.playerCursor.ResetSelectedCursor();
+        }
+        else
+            AC.KickStarter.playerCursor.SetCursorFromID(cursorID);   // lets go of the object in hand too
+    }
+
+    /// <summary>The point (screen pixels) is on the inventory's place at the top, open or not.</summary>
+    private static bool OnInventory(Vector2 point)
+    {
+        AC.Menu inventory = AC.PlayerMenus.GetMenuWithName("Inventory");
+        return inventory != null && inventory.GetRect().Contains(new Vector2(point.x, Screen.height - point.y));
+    }
+
+    // ── The finger as the game's mouse ────────────────────────────────────────────────────────
+
+    /// <summary>Once a frame, before Adventure Creator: what the finger does and what the game gets of it.</summary>
+    private void Read()
+    {
+        if (readFrame == Time.frameCount)
+            return;
+        readFrame = Time.frameCount;
+        down = false;
+        held = false;
+        if (!InUse)
+        {
+            finger = swallowed = waiting = false;
+            return;
+        }
+
+        if (Input.GetMouseButtonDown(0))   // Unity gives the first finger as the left button too
+        {
+            finger = Input.touchCount > 0;
+            swallowed = waiting = false;
+            if (finger)
+                FingerDown(Input.mousePosition);
+        }
+        else if (waiting)
+        {
+            waiting = false;
+            if (!ExamineInventory())
+                down = held = true;
+        }
+        else if (finger && Input.GetMouseButton(0))
+            held = !swallowed;
+        else if (Input.touchCount == 0 && (Vector2)Input.mousePosition != lastMouse)
+            finger = false;   // a screen that has a mouse too, and it moved
+
+        lastMouse = Input.mousePosition;
+        if (!finger || (held && !down && (lastMouse - start).sqrMagnitude > Slide * Slide * Screen.height * Screen.height))
+            pointer = lastMouse;   // a mouse, or a finger that slides
+    }
+
+    private void FingerDown(Vector2 point)
+    {
+        start = point;
+        if (PressButton(point))
+        {
+            swallowed = true;   // the game's pointer stays where it was
+            return;
+        }
+        pointer = point;
+        if (Playing && OnInventory(point))
+        {
+            swallowed = !AC.PlayerMenus.GetMenuWithName("Inventory").IsOn();   // it opens now; the next tap picks
+            if (swallowed)
+                return;
+        }
+        else if (Playing)
+            pointer = ToNearThing(point);
+        waiting = true;
+    }
+
+    /// <summary>With an action or an object in hand: the nearest thing within Finger Reach of the finger, or the same point.</summary>
+    private Vector2 ToNearThing(Vector2 point)
+    {
+        AC.PlayerCursor cursor = AC.KickStarter.playerCursor;
+        Camera view = AC.KickStarter.CameraMain;
+        if (fingerReach <= 0f || cursor.IsInWalkMode() || view == null || !view.orthographic)
+            return point;
+        int layer = LayerMask.GetMask(AC.KickStarter.settingsManager.hotspotLayer);
+        Vector2 at = view.ScreenToWorldPoint(point);
+        if (Physics2D.OverlapPoint(at, layer) != null)
+            return point;
+        float reach = fingerReach * Screen.height * view.orthographicSize * 2f / Mathf.Max(1f, view.pixelHeight);
+        float best = float.MaxValue;
+        Vector2 found = point;
+        foreach (Collider2D thing in Physics2D.OverlapCircleAll(at, reach, layer))
+        {
+            Vector2 edge = thing.ClosestPoint(at);
+            Vector2 inside = edge + (edge - at).normalized * reach * 0.1f;   // a little past its edge
+            float distance = (edge - at).sqrMagnitude;
+            if (distance >= best || !thing.OverlapPoint(inside))
+                continue;
+            best = distance;
+            found = view.WorldToScreenPoint(inside);
+        }
+        return found;
+    }
+
+    /// <summary>The eye is chosen and the tap is on something in the inventory: examine it (the right click of the mouse).</summary>
+    private bool ExamineInventory()
+    {
+        if (!Playing || chosen != examineCursorID || !OnInventory(pointer))
+            return false;
+        AC.InvInstance thing = AC.KickStarter.runtimeInventory.HoverInstance;
+        if (!AC.InvInstance.IsValid(thing) || AC.InvInstance.IsValid(AC.KickStarter.runtimeInventory.SelectedInstance))
+            return false;
+        swallowed = true;
+        thing.Examine();
+        return true;
+    }
+
+    private Vector2 MousePosition(bool cursorIsLocked)
+    {
+        Read();
+        return InUse ? pointer : (Vector2)Input.mousePosition;
+    }
+
+    private bool MouseButtonDown(int button)
+    {
+        Read();
+        return InUse && finger ? button == 0 && down : Input.GetMouseButtonDown(button);
+    }
+
+    private bool MouseButton(int button)
+    {
+        Read();
+        return InUse && finger ? button == 0 && held : Input.GetMouseButton(button);
+    }
+
+    // ── The buttons ───────────────────────────────────────────────────────────────────────────
+
+    /// <summary>Oki can be controlled, in a scene with things to touch (the main menu has an Oki too, off the screen).</summary>
+    private static bool Playing
+    {
+        get
+        {
+            AC.StateHandler handler = AC.KickStarter.stateHandler;
+            return handler != null && handler.IsInGameplay() && handler.Hotspots.Count > 0 && AC.KickStarter.player != null
+                && AC.KickStarter.playerCursor != null && AC.KickStarter.runtimeInventory != null && !OkiCheatPanel.BlocksGameInput;
+        }
+    }
+
+    /// <summary>A video that can be skipped is on the screen (Adventure Creator > Engine: Play movie clip).</summary>
+    private static bool VideoPlaying
+    {
+        get { return AC.KickStarter.playerInput != null && !string.IsNullOrEmpty(AC.KickStarter.playerInput.skipMovieKey) && !OkiCheatPanel.BlocksGameInput; }
+    }
+
+    private void ShowButtons()
+    {
+        bool show = InUse && Playing;
+        shown = Mathf.MoveTowards(shown, show ? 1f : 0f, Time.unscaledDeltaTime / FadeSeconds);
+        skipShown = Mathf.MoveTowards(skipShown, InUse && VideoPlaying ? 1f : 0f, Time.unscaledDeltaTime / FadeSeconds);
+        if (!show)
+            return;
+        bool carrying = AC.InvInstance.IsValid(AC.KickStarter.runtimeInventory.SelectedInstance);
+        for (int i = 0; i < actions.Length; i++)
+            actions[i].plate.color = !carrying && actions[i].cursorID == chosen ? chosenColor : plateColor;
+    }
+
+    /// <summary>Draws the canvas's pieces where they are. Adventure Creator paints the black bars at the sides of a long phone in
+    /// OnGUI, over any canvas, and that is where the buttons go: they have to be painted after them.</summary>
+    private void OnGUI()
+    {
+        GUI.depth = -2;   // after all of Adventure Creator. Needs useGUILayout on: without it Unity ignores the depth
+        if (Event.current.type != EventType.Repaint)
+            return;
+        Draw(pieces, shown);
+        Draw(skipPieces, skipShown);
+    }
+
+    private static void Draw(Graphic[] pieces, float shown)
+    {
+        for (int i = 0; shown > 0f && i < pieces.Length; i++)
+        {
+            pieces[i].rectTransform.GetWorldCorners(corners);   // of an overlay canvas: pixels of the screen
+            Rect place = new Rect(corners[0].x, Screen.height - corners[2].y, corners[2].x - corners[0].x, corners[2].y - corners[0].y);
+            Color color = pieces[i].color;
+            color.a *= shown;
+            RawImage drawing = pieces[i] as RawImage;
+            if (drawing != null)
+            {
+                GUI.color = color;
+                GUI.DrawTextureWithTexCoords(place, drawing.texture, drawing.uvRect);
+                GUI.color = Color.white;
+            }
+            else
+                GUI.DrawTexture(place, Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0f, color, 0f, place.height * 0.2f);
+        }
+    }
+
+    /// <summary>The finger came down on one of the buttons: does what it does.</summary>
+    private bool PressButton(Vector2 point)
+    {
+        if (VideoPlaying && RectTransformUtility.RectangleContainsScreenPoint(skipButton, point, null))
+        {
+            AC.KickStarter.playerInput.skipMovieKey = string.Empty;   // what Adventure Creator does when the key is pressed
+            return true;
+        }
+        if (!Playing || shown <= 0f)
+            return false;
+        if (RectTransformUtility.RectangleContainsScreenPoint(menuButton, point, null))
+        {
+            AC.Menu pause = AC.PlayerMenus.GetMenuWithName("Pause");
+            if (pause != null)
+                pause.TurnOn();
+            return true;
+        }
+        for (int i = 0; i < actions.Length; i++)
+        {
+            if (!RectTransformUtility.RectangleContainsScreenPoint(actions[i].area, point, null))
+                continue;
+            chosen = actions[i].cursorID;
+            Choose(chosen);
+            return true;
+        }
+        return false;
+    }
+
+    // ── The lines ─────────────────────────────────────────────────────────────────────────────
+
+    private void SayItForFingers(AC.Speech speech)
+    {
+        if (!InUse || speech == null || SetDisplayText == null)
+            return;
+        for (int i = 0; i < lines.Length; i++)
+        {
+            if (lines[i].lineID != speech.log.lineID)
+                continue;
+            string text = AC.Options.GetLanguage() > 0 ? lines[i].english : lines[i].spanish;
+            if (string.IsNullOrEmpty(text))
+                return;
+            speech.log.fullText = text;
+            speech.log.textWithRichTextTags = text;
+            SetDisplayText.Invoke(speech, new object[] { text });
+            return;
+        }
+    }
+}

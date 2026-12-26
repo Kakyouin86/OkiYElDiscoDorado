@@ -41,6 +41,13 @@ public class OkiSettings : ScriptableObject
         + "(Press Start, skipping a logo or a screen)." + " Live in Play.")]
     public KeyCode cheatPanelKey = KeyCode.F2;
 
+    // (2026-12-25 #TOUCH1) Leo: the web build on a phone, "para poder controlarlo con los dedos".
+    [Header("Touch (phone and tablet)")]
+    [Tooltip("On (default) = on a phone or tablet the game has buttons for walk, use, talk and look (a finger has no right click) and "
+        + "one for the pause, and the tutorial speaks of fingers. With a mouse nothing changes: it starts with the first finger on the "
+        + "screen. Off = only what a finger does as a left click. The buttons and the lines: Assets/Resources/Oki Touch Controls. Live in Play.")]
+    public OnOff touchControls = OnOff.On;
+
     [Header("Studio opening")]
     // (2026-12-12 #OKI-SKIP-OFF1) Leo: "Por defecto dijimos que NO se puede skippear". Was On.
     [Tooltip("The Los Manny Calavera opening (00 - Opening 01 / 01 - Opening 02, one of the two at random). Off (default) = it always "
@@ -101,6 +108,9 @@ public class OkiSettings : ScriptableObject
 
     /// <summary>The key that opens / closes the cheat panel (no asset: F2).</summary>
     public static KeyCode CheatPanelKey { get { return Current != null ? Current.cheatPanelKey : KeyCode.F2; } }
+
+    /// <summary>The buttons and lines for fingers (no asset: on).</summary>
+    public static bool TouchControlsOn { get { return Current == null || Current.touchControls == OnOff.On; } }
 
     /// <summary>A key, click or joystick button skips the studio opening (no asset: off, #OKI-SKIP-OFF1).</summary>
     public static bool OpeningSkips { get { return Current != null && Current.openingSkip == OnOff.On; } }

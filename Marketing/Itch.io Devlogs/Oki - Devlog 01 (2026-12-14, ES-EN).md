@@ -1,5 +1,7 @@
 # Oki & El Disco Dorado — Devlog 01 (2026-12-14, ES / EN)
 
+**Line corrected in this file on 2026-12-25, not yet on itch.io:** "Se adapta a pantallas 16:9 y 16:10 sin bordes" is now "La imagen 16:9 se ve entera en cualquier pantalla", and the same in English. Change it on the page the day the 2.01 builds go up.
+
 **POSTED 2026-12-14** on itch.io: https://osakastudios.itch.io/okiyeldiscodorado/devlog/1864523 . Leo first wanted it posted with the LinkedIn post; then, the same day, after the v2.0 upload email went out to followers: "hacelo dale."
 - Title: both halves in one line (Spanish / English). Body: Spanish first, a line, then English. Languages: English, Spanish (Latin America). Comments on. Published.
 
@@ -36,7 +38,7 @@ Navegador
 - Las partidas guardadas ya no se borran al empezar una partida nueva.
 
 Imagen
-- Se adapta a pantallas 16:9 y 16:10 sin bordes.
+- La imagen 16:9 se ve entera en cualquier pantalla.
 - Nueva apertura de Los Manny Calavera, en dos versiones que salen al azar.
 
 Se juega en el navegador o en Windows, Mac y Linux. ¡Gracias por jugar!
@@ -62,7 +64,7 @@ Browser
 - Saved games are no longer erased when you start a new game.
 
 Picture
-- Fits 16:9 and 16:10 screens with no borders.
+- The whole 16:9 picture shows on any screen.
 - A new Los Manny Calavera opening, in two versions picked at random.
 
 Play it in the browser or on Windows, Mac and Linux. Thanks for playing!

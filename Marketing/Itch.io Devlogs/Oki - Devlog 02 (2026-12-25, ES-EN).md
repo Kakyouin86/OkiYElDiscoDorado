@@ -1,0 +1,53 @@
+# Oki & El Disco Dorado — Devlog 02: v2.01 (2026-12-25, ES / EN)
+
+**NOT POSTED.** It goes up with the 2.01 builds. Leo: "anda actualizando los devlogs. A TODOS los juegos les ponemos xx.01 en su version".
+
+**Before posting:** nothing left on the phone (Leo has approved it on his iPhone); the devlog 01 on itch.io says "16:9 y 16:10 sin bordes" / "with no borders", which stops being true with these builds: correct that line the same day (the new line is already in the devlog 01 file, both languages). "Mobile friendly": **yes** (Leo, 2026-12-25). Tick it on the itch.io page when these builds go up, not before (the build that is there now has no finger controls), and take out the line that says it does not run on phones.
+
+**The page, the same day:** the text of `Marketing/Itch.io Page/Description (next build).html` with its "Last update" date in both languages, and the nine screenshots of `Marketing/Itch.io Screenshots`, 01 to 09.
+
+**Where every line comes from:** `Docs/`: Changelog-2026-12-24.md, Changelog-2026-12-25.md, Changelog-2026-12-25b.md. Left out on purpose (tools, not for players): the cheat panel, the settings and the editor tools.
+
+**Post type:** Update. **Tags:** pointandclick, adventure, update.
+
+## Text to paste
+
+```text
+TÍTULO: Versión 2.01: Ahora Se Juega Con Los Dedos
+
+Oki & El Disco Dorado ya se puede jugar en el celular, desde el navegador.
+
+En el celular
+- Cuatro botones para caminar, usar, hablar y mirar, y uno para la pausa.
+- Tocá arriba para abrir el inventario.
+- El tutorial te habla de dedos si jugás con dedos.
+- Las cinemáticas se saltean con un botón.
+- En iPhone, tocá la pantalla una vez al empezar para que haya sonido.
+
+En todos lados
+- Menús mucho más grandes: pausa, opciones, guardar, cargar y las respuestas de los diálogos.
+- En pantallas 16:10 se ve la imagen entera, con barras finas arriba y abajo.
+- Las plantas de adelante, afuera de la nave, ya no se ven cortadas.
+- Arreglado un click del menú que quedaba enganchado.
+- Arreglado el menú principal, que a veces salía en español aunque jugaras en inglés.
+
+--------
+
+TITLE: Version 2.01: Now Playable With Your Fingers
+
+Oki & El Disco Dorado can now be played on a phone, in the browser.
+
+On a phone
+- Four buttons to walk, use, talk and look, and one for the pause.
+- Tap the top of the screen to open the inventory.
+- The tutorial talks about fingers when you play with fingers.
+- A button skips the cutscenes.
+- On an iPhone, tap the screen once at the start to get the sound.
+
+Everywhere
+- Much bigger menus: pause, options, save, load and the dialogue answers.
+- 16:10 screens show the whole picture, with thin bars above and below.
+- The plants at the front, outside the ship, no longer look cut.
+- Fixed a menu click that got stuck.
+- Fixed the main menu, which could show in Spanish when you played in English.
+```

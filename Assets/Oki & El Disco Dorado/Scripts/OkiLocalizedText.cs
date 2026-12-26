@@ -27,6 +27,13 @@ public class OkiLocalizedText : MonoBehaviour
         Apply(AC.Options.GetLanguage());
     }
 
+    // Again here: in the first scene with Adventure Creator the options are not loaded yet when OnEnable runs, and it
+    // answered Spanish. An English player saw the main menu in Spanish from the second launch on. (2026-12-25 #MENU-LANG1)
+    void Start()
+    {
+        Apply(AC.Options.GetLanguage());
+    }
+
     void OnDisable()
     {
         AC.EventManager.OnChangeLanguage -= OnChangeLanguage;
