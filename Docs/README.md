@@ -37,6 +37,7 @@ Unity 2020.3.49f1 + Adventure Creator. The project is at the root of the repo. E
 | [Curation-2026-12-24.md](Curation-2026-12-24.md) | What was done in 2026, checked today, and what was missing |
 | [Revision-Oki-Audit-2026-12-01.md](Revision-Oki-Audit-2026-12-01.md) | Oki & El Disco Dorado: full audit before the itch.io build (2026-12-01) |
 | [Revision-Oki-Translations-2026-12-13.md](Revision-Oki-Translations-2026-12-13.md) | Oki & El Disco Dorado: translation fixes, Spanish and English (2026-12-13) |
+| [Rescaled-Assets-2026-12-26.md](Rescaled-Assets-2026-12-26.md) | Every picture drawn re-scaled (a scale that is not 1), one by one: its scale, its final PPU and where it is |
 | [Transform-Scale-Audit-2026-12-18.md](Transform-Scale-Audit-2026-12-18.md) | Every object drawn at a scale that is not 1, by kind (2026-12-18) |
 
 ## Marketing
