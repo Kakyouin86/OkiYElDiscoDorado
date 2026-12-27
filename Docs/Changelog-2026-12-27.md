@@ -8,6 +8,13 @@ From the first try on a real iPhone. The version is the same. Nothing was publis
 - **Now:** the page gives Unity a clean copy of the fingers each time.
 - **Where:** `Assets/WebGLTemplates/Itch Embed/index.html`. Nothing inside the game changed: it is played with one finger.
 
+## Options without the Voice bar (#NO-VOICE-OPTION1)
+
+- **Why:** the game has no voices: the bar moved no sound. The same case as the Subtitles line.
+- **Now:** pause > Opciones: Música, SFX, Idioma, VSync (only on a computer build) and Volver.
+- **Where:** Adventure Creator > Menus > Options > SpeechSlider, Is Visible off. The bar is kept there, hidden.
+- **To undo:** Is Visible on.
+
 ## Less work for the phone, the same in every game (#DIAG-PHONE1, #STUTTER-CAP1)
 
 - **Diagnostics:** the [Diag] lines are no longer written in the browser of a phone, where nobody can read them and each one costs time. The Editor, the PC, the Mac and the web page on a computer keep them all. Errors are written everywhere.
