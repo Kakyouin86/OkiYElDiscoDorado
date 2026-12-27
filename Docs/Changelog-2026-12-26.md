@@ -56,3 +56,19 @@ Leo wants the game closed. It was checked again from the files and played in web
 1. On the phone, walk with Oki and go to another app. Come back: the pause is open and Oki is where it was. Touch **Continuar**: time and music go on.
 2. **Nueva partida**, and in the first video lock the phone and unlock it: the video goes on.
 3. On the computer, press F2 and click at the far right: the panel closes. F2 and Esc: the panel closes and the pause does not open.
+
+## No sound on an iPhone: a line under TAP TO PLAY (#WEB-SILENT1)
+
+- **Why:** Leo heard nothing on his iPhone. It was in silent mode, which mutes web games without saying so. With it off, the game sounds.
+- **Now:** on an iPhone or iPad, under TAP TO PLAY: "No sound? Turn off silent mode.", "¿No suena? Sacá el modo silencio." in Spanish. On Android and on a computer it does not show.
+- **Why not force the sound:** it could stop the player's own music, or play aloud where it should not.
+- **File:** `Assets/WebGLTemplates/Itch Embed/index.html`. Nothing inside the game changed.
+- **Checked:** in the web build of 2026-12-27.
+
+## Options without the Subtitles line (#NO-SUBS-OPTION1)
+
+- **Why:** Leo: "NO TIENE SENTIDO la opcion subtitulos On/off. Por lo que veo SIEMRPE esta el texto y ESTA BIEN que sea asi". The game has no voices, and with no voice the text always shows: the line changed nothing.
+- **Now:** pause > Opciones: Voz, Música, SFX, Idioma, VSync (only on a computer build) and Volver. The text of the game is as before, also for a player who had it on "No".
+- **Where:** Adventure Creator > Menus > Options > SubtitlesToggle, Is Visible off. The line is kept there, hidden.
+- **Checked:** in the web build of 2026-12-27: Options shows Voice, Music, SFX, Language and Back.
+- **To undo:** Is Visible on.
