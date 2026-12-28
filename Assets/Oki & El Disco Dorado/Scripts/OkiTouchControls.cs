@@ -129,11 +129,38 @@ public class OkiTouchControls : MonoBehaviour
         pieces = System.Array.FindAll(buttons.GetComponentsInChildren<Graphic>(true), piece => !piece.transform.IsChildOf(skipButton));
         buttons.alpha = 0f;   // the canvas gives the places only, OnGUI draws
         AC.EventManager.OnStartSpeech_Alt += SayItForFingers;
+        UnityEngine.SceneManagement.SceneManager.sceneLoaded += FindHoverSounds;
+        FindHoverSounds(default, default);
     }
 
     private void OnDestroy()
     {
         AC.EventManager.OnStartSpeech_Alt -= SayItForFingers;
+        UnityEngine.SceneManagement.SceneManager.sceneLoaded -= FindHoverSounds;
+    }
+
+    // (2026-12-28 #FINGER-HOVER1) The main menu's buttons play "Audio On Hover" from their Event Trigger (Pointer Enter). A finger that
+    // slides or taps enters them again and again: with fingers those sources are silent. The click sound stays.
+    private readonly System.Collections.Generic.List<AudioSource> hoverSounds = new System.Collections.Generic.List<AudioSource>();
+
+    private void FindHoverSounds(UnityEngine.SceneManagement.Scene scene, UnityEngine.SceneManagement.LoadSceneMode mode)
+    {
+        hoverSounds.Clear();
+        foreach (UnityEngine.EventSystems.EventTrigger button in FindObjectsOfType<UnityEngine.EventSystems.EventTrigger>(true))
+            foreach (UnityEngine.EventSystems.EventTrigger.Entry entry in button.triggers)
+                for (int i = 0; entry.eventID == UnityEngine.EventSystems.EventTriggerType.PointerEnter && i < entry.callback.GetPersistentEventCount(); i++)
+                {
+                    AudioSource sound = entry.callback.GetPersistentTarget(i) as AudioSource;
+                    if (sound != null)
+                        hoverSounds.Add(sound);
+                }
+    }
+
+    private void QuietHover()
+    {
+        for (int i = 0; i < hoverSounds.Count; i++)
+            if (hoverSounds[i] != null && hoverSounds[i].mute != GameFingerHover.Quiet)
+                hoverSounds[i].mute = GameFingerHover.Quiet;
     }
 
     private void Update()
@@ -149,9 +176,48 @@ public class OkiTouchControls : MonoBehaviour
             input.InputGetMouseButtonDownDelegate = MouseButtonDown;
             input.InputGetMouseButtonDelegate = MouseButton;
         }
+        QuietHover();
+        PlaceButtons();
         Read();
         KeepChosen();
         ShowButtons();
+    }
+
+    // (2026-12-28 #TOUCH-UPRIGHT1) A phone held upright: the picture is a strip in the middle and the four actions were drawn over it.
+    // There they go in one row on the black below, with the menu button at the end.
+    private RectTransform[] row;
+    private Vector2[] rowPlaces;
+    private Vector2 placedFor;
+
+    private void PlaceButtons()
+    {
+        var screen = new Vector2(Screen.width, Screen.height);
+        RectTransform canvas = (RectTransform)menuButton.GetComponentInParent<Canvas>().rootCanvas.transform;
+        if (screen == placedFor || canvas.rect.width < 1f)
+            return;
+        placedFor = screen;
+        if (row == null)
+        {
+            row = new RectTransform[actions.Length + 2];
+            for (int i = 0; i < actions.Length; i++)
+                row[i] = actions[i].area;
+            row[actions.Length] = menuButton;
+            row[actions.Length + 1] = skipButton;   // at the menu button's place, only during a video
+            rowPlaces = System.Array.ConvertAll(row, area => area.anchoredPosition);
+        }
+        float unit = canvas.lossyScale.x, width = screen.x / unit, height = screen.y / unit;
+        bool upright = height > width;
+        const float margin = 0.02f;   // of the width, between the buttons
+        float size = width * (1f - margin * (actions.Length + 2)) / (actions.Length + 1);
+        float middle = (height - width * 9f / 16f) * 0.25f;   // of the black below
+        for (int i = 0; i < row.Length; i++)
+        {
+            float scale = upright ? size / row[i].rect.width : 1f;
+            row[i].localScale = new Vector3(scale, scale, 1f);
+            int place = Mathf.Min(i, actions.Length);
+            row[i].anchoredPosition = !upright ? rowPlaces[i]
+                : new Vector2(place == actions.Length ? -width * margin : width * margin + place * (size + width * margin), middle - size * 0.5f);
+        }
     }
 
     /// <summary>Adventure Creator forgets the action while its pointer is on the inventory and after a pause: with a mouse the right
@@ -286,7 +352,7 @@ public class OkiTouchControls : MonoBehaviour
         Vector2 at = view.ScreenToWorldPoint(point);
         if (Physics2D.OverlapPoint(at, layer) != null)
             return point;
-        float reach = fingerReach * Screen.height * view.orthographicSize * 2f / Mathf.Max(1f, view.pixelHeight);
+        float reach = fingerReach * Mathf.Min(Screen.width, Screen.height) * view.orthographicSize * 2f / Mathf.Max(1f, view.pixelHeight);
         float best = float.MaxValue;
         Vector2 found = point;
         foreach (Collider2D thing in Physics2D.OverlapCircleAll(at, reach, layer))

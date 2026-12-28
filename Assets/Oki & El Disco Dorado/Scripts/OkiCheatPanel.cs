@@ -196,6 +196,7 @@ public class OkiCheatPanel : MonoBehaviour
 
     private void LateUpdate()
     {
+        GameOpenPanel.Keep(ref _drawer, this, open, DrawPanel);
         // After AC's Update, which may hide the hardware cursor: the panel needs the pointer.
         if (open)
         {
@@ -385,7 +386,10 @@ public class OkiCheatPanel : MonoBehaviour
         Debug.Log("[Cheats] Panel closed with " + how + ".");
     }
 
-    private void OnGUI()
+    // (2026-12-28 #GUI-OPEN1) Drawn by a component that is on only while the panel is open: closed, it costs nothing.
+    private GameOpenPanel _drawer;
+
+    private void DrawPanel()
     {
         if (!open)
             return;
@@ -415,11 +419,11 @@ public class OkiCheatPanel : MonoBehaviour
         // OnGUI, so a fade drawn with OnGUI would cover the panel. Dark box, title, no scroll bar, as tall as the content.
         GUILayout.BeginArea(new Rect(window.x, window.y, WindowWidth * 2f + 8f, VirtualHeight - window.y));
         GUILayout.BeginHorizontal();
-        DrawPanelBox(string.Format(T("CHEATS  ({0} / Esc / click outside)"), CheatKeyName), DrawWindow);
+        DrawPanelBox(string.Format(T("Cheats  ({0} / Esc / click outside)"), CheatKeyName), DrawWindow);
         if (showScenes)
         {
             GUILayout.Space(8f);
-            DrawPanelBox(T("GO TO SCENE"), DrawScenesWindow);
+            DrawPanelBox(T("Go to scene"), DrawScenesWindow);
         }
         GUILayout.EndHorizontal();
         GUILayout.EndArea();
@@ -635,8 +639,8 @@ public class OkiCheatPanel : MonoBehaviour
         switch (cheat)
         {
             case Cheat.GiveAllItems: return "Give all items";
-            case Cheat.AutoSkipCutscenes: return IsOn(cheat) ? "Auto-skip cutscenes: ON" : "Auto-skip cutscenes: off";
-            case Cheat.HideUi: return IsOn(cheat) ? "UI: HIDDEN" : "UI: shown";
+            case Cheat.AutoSkipCutscenes: return IsOn(cheat) ? "Auto-skip cutscenes: On" : "Auto-skip cutscenes: off";
+            case Cheat.HideUi: return IsOn(cheat) ? "UI: hidden" : "UI: shown";
             default: return cheat.ToString();
         }
     }
@@ -674,7 +678,7 @@ public class OkiCheatPanel : MonoBehaviour
             case Cheat.AutoSkipCutscenes:
                 autoSkip = !autoSkip;
                 p.Say(autoSkip
-                    ? "Auto-skip ON: skippable cutscenes are skipped at once (choices and dialogues stay). This Play only."
+                    ? "Auto-skip On: skippable cutscenes are skipped at once (choices and dialogues stay). This Play only."
                     : "Auto-skip cutscenes off.");
                 break;
             case Cheat.HideUi:
@@ -840,7 +844,7 @@ public class OkiCheatPanel : MonoBehaviour
         switch (cheat)
         {
             case Cheat.GiveAllItems: return "Gives Oki one of every item he does not carry yet.";
-            case Cheat.AutoSkipCutscenes: return "ON: skippable cutscenes are skipped at once (dialogues and choices stay). This Play only.";
+            case Cheat.AutoSkipCutscenes: return "On: skippable cutscenes are skipped at once (dialogues and choices stay). This Play only.";
             case Cheat.HideUi: return "Hides the game's UI for clean shots. Click again to show it.";
         }
         return "";
@@ -1002,7 +1006,7 @@ public class OkiCheatPanel : MonoBehaviour
         }
         if (!firstHeader) GUILayout.Space(8);
         firstHeader = false;
-        GUILayout.Label(T(label).ToUpperInvariant(), headerStyle); // (#CHEAT-LANG1)
+        GUILayout.Label(T(label), headerStyle); // (#CHEAT-LANG1)
     }
 
     /// <summary>The status line. (#CHEAT-LANG1) <paramref name="template"/> is the English text with {0}...; the log and
@@ -1047,8 +1051,7 @@ public class OkiCheatPanel : MonoBehaviour
     static readonly Dictionary<string, string[]> Translations = new Dictionary<string, string[]>
     {
         // Titles and section headers (headers are drawn in capitals)
-        { "CHEATS  ({0} / Esc / click outside)", new[] { "TRUCOS  ({0} / Esc / clic afuera)" } },
-        { "GO TO SCENE", new[] { "IR A ESCENA" } },
+        { "Cheats  ({0} / Esc / click outside)", new[] { "Trucos  ({0} / Esc / clic afuera)" } },
         { "QA", new[] { "QA" } },
         { "Speed", new[] { "Velocidad" } },
         { "Walk", new[] { "Caminar" } },
@@ -1057,9 +1060,9 @@ public class OkiCheatPanel : MonoBehaviour
         { "Go to scene", new[] { "Ir a escena" } },
         // Buttons
         { "Give all items", new[] { "Dar todos los objetos" } },
-        { "Auto-skip cutscenes: ON", new[] { "Saltar cinemáticas: SÍ" } },
+        { "Auto-skip cutscenes: On", new[] { "Saltar cinemáticas: Sí" } },
         { "Auto-skip cutscenes: off", new[] { "Saltar cinemáticas: no" } },
-        { "UI: HIDDEN", new[] { "Interfaz: OCULTA" } },
+        { "UI: hidden", new[] { "Interfaz: oculta" } },
         { "UI: shown", new[] { "Interfaz: visible" } },
         { "Hide the list", new[] { "Ocultar la lista" } },
         { "Show the list  (opens on the right)", new[] { "Mostrar la lista  (se abre a la derecha)" } },
@@ -1070,16 +1073,16 @@ public class OkiCheatPanel : MonoBehaviour
         { SceneTip, new[] { "Carga esta escena ahora." } },
         { LanguageTip, new[] { "Cambia el idioma de todo el juego ahora, igual que en Opciones." } },
         { "Gives Oki one of every item he does not carry yet.", new[] { "Le da a Oki uno de cada objeto que todavía no tiene." } },
-        { "ON: skippable cutscenes are skipped at once (dialogues and choices stay). This Play only.",
-            new[] { "SÍ: las cinemáticas que se pueden saltar se saltan al instante (diálogos y elecciones quedan). Solo en este Play." } },
+        { "On: skippable cutscenes are skipped at once (dialogues and choices stay). This Play only.",
+            new[] { "Sí: las cinemáticas que se pueden saltar se saltan al instante (diálogos y elecciones quedan). Solo en este Play." } },
         { "Hides the game's UI for clean shots. Click again to show it.",
             new[] { "Oculta la interfaz del juego para capturas limpias. Otro clic la muestra." } },
         // Status line
         { "No AC inventory here.", new[] { "No hay inventario de AC acá." } },
         { "Gave {0} item(s).", new[] { "Se dieron {0} objeto(s)." } },
         { "Oki already carries every item.", new[] { "Oki ya tiene todos los objetos." } },
-        { "Auto-skip ON: skippable cutscenes are skipped at once (choices and dialogues stay). This Play only.",
-            new[] { "Saltar cinemáticas SÍ: las que se pueden saltar se saltan al instante (elecciones y diálogos quedan). Solo en este Play." } },
+        { "Auto-skip On: skippable cutscenes are skipped at once (choices and dialogues stay). This Play only.",
+            new[] { "Saltar cinemáticas Sí: las que se pueden saltar se saltan al instante (elecciones y diálogos quedan). Solo en este Play." } },
         { "Auto-skip cutscenes off.", new[] { "Saltar cinemáticas: no." } },
         { "UI hidden. Close the panel with {0} for a clean shot.",
             new[] { "Interfaz oculta. Cerrar el panel con {0} para una captura limpia." } },
