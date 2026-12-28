@@ -187,13 +187,14 @@ public class OkiTouchControls : MonoBehaviour
     // There they go in one row on the black below, with the menu button at the end.
     private RectTransform[] row;
     private Vector2[] rowPlaces;
-    private Vector2 placedFor;
+    private Vector3 placedFor;   // the screen and the canvas scale, which follows the screen one frame later
 
     private void PlaceButtons()
     {
-        var screen = new Vector2(Screen.width, Screen.height);
         RectTransform canvas = (RectTransform)menuButton.GetComponentInParent<Canvas>().rootCanvas.transform;
-        if (screen == placedFor || canvas.rect.width < 1f)
+        float unit = canvas.lossyScale.x;
+        var screen = new Vector3(Screen.width, Screen.height, unit);
+        if (screen.Equals(placedFor) || unit <= 0f)
             return;
         placedFor = screen;
         if (row == null)
@@ -205,7 +206,7 @@ public class OkiTouchControls : MonoBehaviour
             row[actions.Length + 1] = skipButton;   // at the menu button's place, only during a video
             rowPlaces = System.Array.ConvertAll(row, area => area.anchoredPosition);
         }
-        float unit = canvas.lossyScale.x, width = screen.x / unit, height = screen.y / unit;
+        float width = screen.x / unit, height = screen.y / unit;
         bool upright = height > width;
         const float margin = 0.02f;   // of the width, between the buttons
         float size = width * (1f - margin * (actions.Length + 2)) / (actions.Length + 1);

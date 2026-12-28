@@ -639,7 +639,7 @@ public class OkiCheatPanel : MonoBehaviour
         switch (cheat)
         {
             case Cheat.GiveAllItems: return "Give all items";
-            case Cheat.AutoSkipCutscenes: return IsOn(cheat) ? "Auto-skip cutscenes: On" : "Auto-skip cutscenes: off";
+            case Cheat.AutoSkipCutscenes: return IsOn(cheat) ? "Auto-skip cutscenes: On" : "Auto-skip cutscenes: Off";
             case Cheat.HideUi: return IsOn(cheat) ? "UI: hidden" : "UI: shown";
             default: return cheat.ToString();
         }
@@ -1061,7 +1061,7 @@ public class OkiCheatPanel : MonoBehaviour
         // Buttons
         { "Give all items", new[] { "Dar todos los objetos" } },
         { "Auto-skip cutscenes: On", new[] { "Saltar cinemáticas: Sí" } },
-        { "Auto-skip cutscenes: off", new[] { "Saltar cinemáticas: no" } },
+        { "Auto-skip cutscenes: Off", new[] { "Saltar cinemáticas: no" } },
         { "UI: hidden", new[] { "Interfaz: oculta" } },
         { "UI: shown", new[] { "Interfaz: visible" } },
         { "Hide the list", new[] { "Ocultar la lista" } },
