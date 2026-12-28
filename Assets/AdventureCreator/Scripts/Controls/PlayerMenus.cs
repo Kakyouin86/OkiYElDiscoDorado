@@ -2326,7 +2326,8 @@ namespace AC
 
 			if (_mouseState != MouseState.Normal)
 			{
-				_element.ProcessClick (_menu, _slot, _mouseState);
+				if (MenuElement.BeforeClick == null || !MenuElement.BeforeClick (_menu, _element, _slot, _mouseState))   // OKI PATCH (2026-12-28 #MENU-PRESS1)
+					_element.ProcessClick (_menu, _slot, _mouseState);
 				KickStarter.playerInput.ResetMouseClick ();
 				ResetInventoryBoxes ();
 			}

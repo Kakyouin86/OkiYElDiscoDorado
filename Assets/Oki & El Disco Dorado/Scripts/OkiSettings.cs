@@ -88,6 +88,11 @@ public class OkiSettings : ScriptableObject
     [Range(0f, 1f)] public float menuSoundsVolume = 1f;
     [Tooltip("The menus that sound, by their name in Adventure Creator's Menu Manager.")]
     public string[] menusWithSounds = { "InGame", "Pause", "Options", "Save", "Load", "Profiles", "Cargar Partida", "Cargar Partida Guardada" };
+    // (2026-12-28 #PAUSE-SOUND1)
+    [Tooltip("Played when the pause opens, at the volume of the other menu sounds. Empty = silent. Live in Play.")]
+    public AudioClip pauseOpenSound;
+    [Tooltip("Played when the pause closes with its key (the button Resume has its own sound). Empty = silent. Live in Play.")]
+    public AudioClip pauseCloseSound;
 
     /// <summary>The black fade screens while you edit. (2026-12-24 #EDIT-BLACK1)</summary>
     public enum BlackScreensMode

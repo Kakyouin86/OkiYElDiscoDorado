@@ -254,9 +254,15 @@ namespace AC
 		}
 
 
+		// OKI PATCH (2026-12-28 #MENU-PRESS1): asked before a click of the player does its action. True = the click is taken: OkiMenuSounds
+		// shows the button pressed first and then calls ProcessClick itself.
+		public static System.Func<AC.Menu, MenuElement, int, MouseState, bool> BeforeClick;
+
+
 		protected virtual void ProcessClickUI (AC.Menu _menu, int _slot, MouseState _mouseState)
 		{
 			KickStarter.playerInput.ResetClick ();
+			if (BeforeClick != null && BeforeClick (_menu, this, _slot, _mouseState)) return;   // OKI PATCH (2026-12-28 #MENU-PRESS1)
 			ProcessClick (_menu, _slot, _mouseState);
 		}
 

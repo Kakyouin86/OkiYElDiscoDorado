@@ -39,6 +39,12 @@ public class MainMenu : MonoBehaviour
             }
         }
 #endif
+        // (2026-12-28 #MENU-PRESS1, #MENU-BLINK1) A button that goes to another scene, or closes the game, blinks while its sound lasts, and
+        // then it goes. After the lines above, which read what each button does.
+        AudioClip clip = OkiSettings.Current.menuPressSound;
+        foreach (var button in FindObjectsOfType<UnityEngine.UI.Button>(true))
+            if (button.onClick.GetPersistentEventCount() > 0 && button.onClick.GetPersistentTarget(0) == this)
+                GameButtonPress.Hold(button, clip != null ? clip.length : 0f, nameof(StartGame), nameof(LoadGame), nameof(Credits), nameof(QuitGame));
     }
 
     void Update()
