@@ -76,6 +76,19 @@ public class OkiSettings : ScriptableObject
         new SocialIconEntry(SocialIcon.Twitter),
         new SocialIconEntry(SocialIcon.Steam));
 
+    // (2026-12-28 #MENU-PRESS-SOUND1) The menus of Adventure Creator were silent; only the main menu had sounds, set on its buttons.
+    [Tooltip("On (default) = the pause, Options, save and load sound when a button is pressed or the mouse goes over it (not a finger), "
+        + "with the two sounds below. Off = silent, as before. The main menu has its own sounds. Live in Play.")]
+    public OnOff menuSounds = OnOff.On;
+    [Tooltip("Played when a button is pressed: the one of the main menu. Empty = none.")]
+    public AudioClip menuPressSound;
+    [Tooltip("Played when the mouse goes over a button: the one of the main menu. Empty = none.")]
+    public AudioClip menuHoverSound;
+    [Tooltip("Volume of the two, 0 to 1, times the player's SFX volume.")]
+    [Range(0f, 1f)] public float menuSoundsVolume = 1f;
+    [Tooltip("The menus that sound, by their name in Adventure Creator's Menu Manager.")]
+    public string[] menusWithSounds = { "InGame", "Pause", "Options", "Save", "Load", "Profiles", "Cargar Partida", "Cargar Partida Guardada" };
+
     /// <summary>The black fade screens while you edit. (2026-12-24 #EDIT-BLACK1)</summary>
     public enum BlackScreensMode
     {

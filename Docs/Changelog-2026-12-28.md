@@ -37,3 +37,18 @@ The version is the same. Nothing was published.
 - **Before:** the titles were turned into capitals by the code, and some switches were typed in capitals to stand out.
 - **Now:** titles and switches are written like the rest of the game: "No damage: On".
 - **Checked:** only the texts changed in the code. The names of the keys stay as they are.
+
+## The pause, Options, save and load have sounds (#MENU-PRESS-SOUND1)
+
+- **Before:** only the main menu sounded. These menus were silent, with the mouse over a button and with a press.
+- **Now:** they use the two sounds of the main menu, at the SFX volume of the player. A finger hears only the press. The inventory and the conversations are as they were.
+- **Settings:** Oki Settings > Main menu: On or Off, the two sounds, their volume and the list of menus.
+- **Where:** `OkiMenuSounds.cs` (new), `OkiSettings.cs` and `OkiSettingsEditor.cs`.
+- **Checked:** by a script in a copy, button by button, with a mouse and with a finger. Not heard by ear.
+
+## A new player starts with every volume at 100% (#VOLUME-FULL1)
+
+- **Before:** the music started at 60% and the effects at 90%.
+- **Now:** all at 100%. Who already played keeps the volumes saved on that computer.
+- **Where:** the default volumes of the Settings Manager.
+- **Checked:** in a copy with nothing saved.

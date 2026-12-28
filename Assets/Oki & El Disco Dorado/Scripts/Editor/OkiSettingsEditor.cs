@@ -62,6 +62,11 @@ public class OkiSettingsEditor : Editor
                 return s.cheatPanel == OkiSettings.OnOff.Off;
             case nameof(OkiSettings.socialIconRow):
                 return s.socialIcons == OkiSettings.SocialIconsMode.Hidden;
+            case nameof(OkiSettings.menuPressSound):
+            case nameof(OkiSettings.menuHoverSound):
+            case nameof(OkiSettings.menuSoundsVolume):
+            case nameof(OkiSettings.menusWithSounds):
+                return s.menuSounds == OkiSettings.OnOff.Off;
             default:
                 return false;
         }

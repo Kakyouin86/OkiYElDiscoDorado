@@ -42,3 +42,16 @@ MonoBehaviour:
     spacing: 31.7
     size: 1
   editModeBlackScreens: 0
+  menuSounds: 1
+  menuPressSound: {fileID: 8300000, guid: d7d76606b0aa0aa43b36ebf6abd100d4, type: 3}
+  menuHoverSound: {fileID: 8300000, guid: 1e4ab18b9fac9094ba82ea2cce82c212, type: 3}
+  menuSoundsVolume: 1
+  menusWithSounds:
+  - InGame
+  - Pause
+  - Options
+  - Save
+  - Load
+  - Profiles
+  - Cargar Partida
+  - Cargar Partida Guardada

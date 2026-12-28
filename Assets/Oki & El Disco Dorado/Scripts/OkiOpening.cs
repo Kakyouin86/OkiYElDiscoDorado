@@ -143,7 +143,7 @@ public class OkiOpening : MonoBehaviour
         }
     }
 
-    /// <summary>The player's Music volume from Adventure Creator's saved options (default 0.6 on a first launch).
+    /// <summary>The player's Music volume from Adventure Creator's saved options (100% on a first launch, #VOLUME-FULL1).
     /// Read straight from the options store: this scene has no Adventure Creator engine of its own.</summary>
     private static float ReadMusicVolume()
     {
