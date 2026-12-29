@@ -110,3 +110,12 @@ The version is the same. Nothing was published.
 - **Now:** `Pipes Forest - 01`, `Rivers Of Jewels - 01`, `Rubi's Dodecahedron - 01` and `SFX - Creaks Y Pájaros` are OGG, with the exact length and the same sound. The game finds a song by the same number (GUID), so no scene changed.
 - **The old ones** are kept with (Not Used) in the name. The other songs stay as MP3: they end in silence, so a cut would not be heard.
 - **Checked:** the length, sample by sample, and the sound against the old file. In a web build Pipes Forest - 01 starts and repeats; the others were not reached.
+
+## An iPhone in silent mode muted the game (#WEB-RINGER1, 2026-12-29)
+
+- **Reported by Leo, on his iPhone:** some games had no sound at all, or none until the first song.
+- **Why:** Safari mutes the sound of a page while the phone is in silent mode, unless the page says that it plays, as a video does. A long song said it by itself when it started; short sounds never do.
+- **Now:** the page says it from the start, so the game sounds in silent mode too. The line "No sound? Turn off silent mode" shows only on an iPhone too old to be told (before iOS 17). Music of another app may stop while the game is open.
+- **Only on an iPhone or iPad:** nothing changes on a computer, nor on Android.
+- **Where:** `Assets/WebGLTemplates/Itch Embed/index.html`. Nothing inside the game changed. The test build got the same page.
+- **Checked:** in a computer's browser that says it is an iPhone, the page asks for it and the line is gone; as a computer, it asks for nothing. Not heard on a real iPhone yet.
