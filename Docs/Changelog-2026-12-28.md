@@ -72,3 +72,11 @@ The version is the same. Nothing was published.
 - **On a phone** the same button, bigger, is seen for 3 seconds, and a touch anywhere brings it back. Before, it was there during the whole video.
 - **Where:** `OkiTouchControls.cs`. The times are above `WatchSkip`.
 - **Checked:** the first video in the web build, in Chrome. With a mouse: the button at the start, gone after a second, back with the pointer when the mouse moves, a click elsewhere does not skip, a click on the button does. At phone size with a simulated finger: the first touch only shows it, the second one, on the button, skips. **Not checked:** Enter and Space again, the other two videos, a real phone.
+
+## Every button of the menus blinks, always (#MENU-BLINK2)
+
+- **Asked by Leo:** some buttons blinked and others only looked pressed. If it blinks, it always blinks.
+- **Now:** every button of the main menu, the pause, Options, Save and Load. The switches of Options change at once, and blink too. The ones that stay in the menu blink for 0.35 seconds and then act. The ones that leave go on while their sound lasts, as before.
+- **To change it:** the times are at the top of `GameButtonPress.cs`.
+- **Where:** `GameButtonPress.cs`, `OkiMenuSounds.cs`.
+- **Checked:** by a script in a copy, with the keys and with a click held for 1 second: the menus, their buttons and switches. Not on a real phone.

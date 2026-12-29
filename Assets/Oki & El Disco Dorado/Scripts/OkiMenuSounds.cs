@@ -79,27 +79,38 @@ public class OkiMenuSounds : MonoBehaviour
     private static bool Busy { get { return showing || GameButtonPress.Busy; } }
 
     // The menus that Adventure Creator draws by itself have no Button of Unity: here the text and the picture of the chosen button change.
-    private const float PressedSeconds = 0.12f, ShortestBlink = 0.35f, LongestBlink = 0.66f, BlinkHalf = 0.06f;
+    private const float ShortestBlink = 0.35f, LongestBlink = 0.66f, BlinkHalf = 0.06f;
 
     private IEnumerator ShowPressed(Menu menu, MenuButton button, bool leaves, float soundSeconds, System.Action action)
     {
         showing = true;
-        Color over = button.fontHighlightColor, rest = button.fontColor;
-        Texture2D picture = button.highlightTexture;
-        float seconds = leaves ? Mathf.Clamp(soundSeconds, ShortestBlink, LongestBlink) : PressedSeconds, start = Time.unscaledTime;
-        while (Time.unscaledTime - start < seconds && menu.IsOn())
-        {
-            bool dark = !leaves || (int)((Time.unscaledTime - start) / BlinkHalf) % 2 == 1;
-            button.fontHighlightColor = button.fontColor = dark ? new Color(over.r * 0.5f, over.g * 0.5f, over.b * 0.5f, leaves ? 0.15f : over.a) : over;
-            button.highlightTexture = dark ? null : picture;
-            yield return null;
-        }
-        button.fontHighlightColor = over;
-        button.fontColor = rest;
-        button.highlightTexture = picture;
+        yield return Blink(menu, button, leaves ? Mathf.Clamp(soundSeconds, ShortestBlink, LongestBlink) : ShortestBlink);
         showing = false;
         if (menu.IsOn())   // closed in the middle: the action is not done
             action();
+    }
+
+    private MenuElement blinking;   // a switch pressed again while it blinks goes on with the same blink
+
+    private IEnumerator Blink(Menu menu, MenuElement element, float seconds)
+    {
+        if (blinking == element)
+            yield break;
+        blinking = element;
+        Color over = element.fontHighlightColor, rest = element.fontColor;
+        Texture2D picture = element.highlightTexture;
+        float start = Time.unscaledTime;
+        while (Time.unscaledTime - start < seconds && menu.IsOn())
+        {
+            bool dark = (int)((Time.unscaledTime - start) / BlinkHalf) % 2 == 1;
+            element.fontHighlightColor = element.fontColor = dark ? new Color(over.r * 0.5f, over.g * 0.5f, over.b * 0.5f, 0.15f) : over;
+            element.highlightTexture = dark ? null : picture;
+            yield return null;
+        }
+        element.fontHighlightColor = over;
+        element.fontColor = rest;
+        element.highlightTexture = picture;
+        blinking = null;
     }
 
     private static bool IsOurs(Menu menu)
@@ -123,6 +134,16 @@ public class OkiMenuSounds : MonoBehaviour
         {
             pressedAt = Time.unscaledTime;
             heard = element;
+            return false;
+        }
+        if ((element is MenuToggle || element is MenuCycle) && menu.IsClickable())   // (#MENU-BLINK2) it changes at once, and blinks
+        {
+            GameObject row = element.GetObjectToSelect(slot);
+            Selectable shown = row != null ? row.GetComponent<Selectable>() : null;
+            if (shown != null)
+                GameButtonPress.Blink(shown);
+            else if (mouse == MouseState.SingleClick)
+                StartCoroutine(Blink(menu, element, ShortestBlink));
             return false;
         }
         MenuButton button = element as MenuButton;
