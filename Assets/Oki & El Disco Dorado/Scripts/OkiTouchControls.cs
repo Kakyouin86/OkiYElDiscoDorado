@@ -19,7 +19,9 @@ using UnityEngine.UI;
 /// under the last one. With an action or an object in hand, a tap just beside a thing counts as on it (Finger Reach).</para>
 /// <para>- The lines of the tutorial that say "click" or "mouse" say what a finger does (Lines).</para>
 /// <para>- (2026-12-26 #AUTO-PAUSE1) On a phone or tablet the pause opens by itself when the web page is hidden.</para>
-/// With a mouse nothing here does anything: a finger has to touch the screen first. Settings > Touch Controls turns it off.
+/// <para>- (2026-12-28 #MOVIE-SKIP1) A video shows the skip button for a moment, on a computer too. The mouse, or a touch,
+/// brings it back. Only the button skips (and Enter or Space, as always).</para>
+/// With a mouse nothing else here does anything: a finger has to touch the screen first. Settings > Touch Controls turns it off.
 /// The buttons, their places, colours and the lines are in Assets/Resources/Oki Touch Controls (prefab); it is made once, by itself.
 /// No file of Adventure Creator is changed: it asks PlayerInput's own delegates for the mouse.
 /// </summary>
@@ -59,7 +61,8 @@ public class OkiTouchControls : MonoBehaviour
     public ActionButton[] actions;
     [Tooltip("The button that opens the pause (there is no keyboard on a phone).")]
     public RectTransform menuButton;
-    [Tooltip("The button that skips a video (with a keyboard: Enter or Space). Seen only while a video plays.")]
+    [Tooltip("The button that skips a video. Seen for a moment when a video starts and when the mouse moves or a finger "
+        + "touches the screen. With a keyboard, Enter or Space skip it too.")]
     public RectTransform skipButton;
     [Tooltip("The ID of Mirar in Adventure Creator > Cursor: with it chosen, a tap on something in the inventory examines it.")]
     public int examineCursorID = 2;
@@ -179,6 +182,7 @@ public class OkiTouchControls : MonoBehaviour
         QuietHover();
         PlaceButtons();
         Read();
+        WatchSkip();
         KeepChosen();
         ShowButtons();
     }
@@ -188,15 +192,17 @@ public class OkiTouchControls : MonoBehaviour
     private RectTransform[] row;
     private Vector2[] rowPlaces;
     private Vector3 placedFor;   // the screen and the canvas scale, which follows the screen one frame later
+    private bool placedForFingers;
 
     private void PlaceButtons()
     {
         RectTransform canvas = (RectTransform)menuButton.GetComponentInParent<Canvas>().rootCanvas.transform;
         float unit = canvas.lossyScale.x;
         var screen = new Vector3(Screen.width, Screen.height, unit);
-        if (screen.Equals(placedFor) || unit <= 0f)
+        if ((screen.Equals(placedFor) && placedForFingers == InUse) || unit <= 0f)
             return;
         placedFor = screen;
+        placedForFingers = InUse;
         if (row == null)
         {
             row = new RectTransform[actions.Length + 2];
@@ -214,6 +220,8 @@ public class OkiTouchControls : MonoBehaviour
         for (int i = 0; i < row.Length; i++)
         {
             float scale = upright ? size / row[i].rect.width : 1f;
+            if (row[i] == skipButton && !InUse)
+                scale *= SkipSizeOnComputer;
             row[i].localScale = new Vector3(scale, scale, 1f);
             int place = Mathf.Min(i, actions.Length);
             row[i].anchoredPosition = !upright ? rowPlaces[i]
@@ -426,11 +434,58 @@ public class OkiTouchControls : MonoBehaviour
         get { return AC.KickStarter.playerInput != null && !string.IsNullOrEmpty(AC.KickStarter.playerInput.skipMovieKey) && !OkiCheatPanel.BlocksGameInput; }
     }
 
+    // (2026-12-28 #MOVIE-SKIP1) On a computer only Enter and Space skipped a video, and nothing said so. The button is seen for a moment
+    // when the video starts, and again when the mouse moves or a finger touches the screen. A click elsewhere does nothing: the video is
+    // not lost by accident.
+    private const float SkipSizeOnComputer = 0.6f;   // of its size for a finger
+    private const float SkipSecondsMouse = 1f, SkipSecondsFinger = 3f;   // seen after the last move, or touch
+    private bool videoWasPlaying;
+    private bool overSkip;       // the mouse is on the button
+    private float skipSeconds;   // what is left of it
+    private Vector2 skipMouse;
+
+    private bool SkipIsSeen { get { return VideoPlaying && skipSeconds > 0f; } }
+
+    private void WatchSkip()
+    {
+        bool playing = VideoPlaying;
+        bool starts = playing && !videoWasPlaying;
+        videoWasPlaying = playing;
+        overSkip = false;
+        if (!playing)
+        {
+            skipSeconds = 0f;
+            return;
+        }
+        Vector2 mouse = Input.mousePosition;
+        bool touch = Input.touchCount > 0;
+        bool moved = (mouse - skipMouse).sqrMagnitude > 4f;   // pixels: more than a table that shakes
+        if (moved || starts)
+            skipMouse = mouse;
+        overSkip = !touch && !(InUse && finger) && RectTransformUtility.RectangleContainsScreenPoint(skipButton, mouse, null);
+        if (overSkip && SkipIsSeen && Input.GetMouseButtonDown(0))
+        {
+            SkipVideo();
+            return;
+        }
+        skipSeconds -= Time.unscaledDeltaTime;
+        if (touch || (starts && InUse))
+            skipSeconds = SkipSecondsFinger;
+        else if (starts || moved || (overSkip && skipSeconds > 0f))
+            skipSeconds = Mathf.Max(skipSeconds, SkipSecondsMouse);
+        skipPieces[0].color = overSkip ? chosenColor : plateColor;
+    }
+
+    private static void SkipVideo()
+    {
+        AC.KickStarter.playerInput.skipMovieKey = string.Empty;   // what Adventure Creator does when the key is pressed
+    }
+
     private void ShowButtons()
     {
         bool show = InUse && Playing;
         shown = Mathf.MoveTowards(shown, show ? 1f : 0f, Time.unscaledDeltaTime / FadeSeconds);
-        skipShown = Mathf.MoveTowards(skipShown, InUse && VideoPlaying ? 1f : 0f, Time.unscaledDeltaTime / FadeSeconds);
+        skipShown = Mathf.MoveTowards(skipShown, SkipIsSeen ? 1f : 0f, Time.unscaledDeltaTime / FadeSeconds);
         if (!show)
             return;
         bool carrying = AC.InvInstance.IsValid(AC.KickStarter.runtimeInventory.SelectedInstance);
@@ -447,6 +502,9 @@ public class OkiTouchControls : MonoBehaviour
             return;
         Draw(pieces, shown);
         Draw(skipPieces, skipShown);
+        // The game hides its pointer during a video: with a mouse it is seen together with the button.
+        if (SkipIsSeen && Input.touchCount == 0 && !(InUse && finger) && AC.KickStarter.cursorManager != null && AC.KickStarter.cursorManager.pointerIcon.texture != null)
+            AC.KickStarter.cursorManager.pointerIcon.Draw(Input.mousePosition);
     }
 
     private static void Draw(Graphic[] pieces, float shown)
@@ -472,9 +530,9 @@ public class OkiTouchControls : MonoBehaviour
     /// <summary>The finger came down on one of the buttons: does what it does.</summary>
     private bool PressButton(Vector2 point)
     {
-        if (VideoPlaying && RectTransformUtility.RectangleContainsScreenPoint(skipButton, point, null))
+        if (SkipIsSeen && RectTransformUtility.RectangleContainsScreenPoint(skipButton, point, null))
         {
-            AC.KickStarter.playerInput.skipMovieKey = string.Empty;   // what Adventure Creator does when the key is pressed
+            SkipVideo();
             return true;
         }
         if (!Playing || shown <= 0f)

@@ -63,3 +63,12 @@ The version is the same. Nothing was published.
 - **To change it:** the times are at the top of `GameButtonPress.cs`.
 - **Where:** `GameButtonPress.cs` (new), `OkiMenuSounds.cs`, `MainMenu.cs`, `OkiSettings.cs`; in Adventure Creator, `MenuElement.cs` and `PlayerMenus.cs` (`BeforeClick`, marked OKI PATCH: put it back after an update).
 - **Checked:** by a script in a copy, every button of the main menu, the pause, Options, save and load: the sound at the press, the look, the time and the scene it goes to. Not on a real phone.
+
+## The videos show how to skip them (#MOVIE-SKIP1)
+
+- **Asked by Leo:** there was no way to know how to go past the three videos (40, 67 and 82 seconds). Not a button that is always there, and not any click: a video would be lost by accident.
+- **Before, on a computer:** only Enter and Space skipped them, and nothing said so. The notes of #OKI-SUBMIT1 (2026-12-25) said that a click still did it, and it did not.
+- **Now, on a computer:** the skip button is seen at the bottom right for 1 second when the video starts. It goes away, and comes back with the pointer when the mouse moves. Only a click on the button skips. Enter and Space go on as before.
+- **On a phone** the same button, bigger, is seen for 3 seconds, and a touch anywhere brings it back. Before, it was there during the whole video.
+- **Where:** `OkiTouchControls.cs`. The times are above `WatchSkip`.
+- **Checked:** the first video in the web build, in Chrome. With a mouse: the button at the start, gone after a second, back with the pointer when the mouse moves, a click elsewhere does not skip, a click on the button does. At phone size with a simulated finger: the first touch only shows it, the second one, on the button, skips. **Not checked:** Enter and Space again, the other two videos, a real phone.
