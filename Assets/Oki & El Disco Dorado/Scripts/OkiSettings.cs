@@ -45,7 +45,7 @@ public class OkiSettings : ScriptableObject
     [Header("Touch (phone and tablet)")]
     [Tooltip("On (default) = on a phone or tablet the game has buttons for walk, use, talk and look (a finger has no right click) and "
         + "one for the pause, and the tutorial speaks of fingers. With a mouse nothing changes: it starts with the first finger on the "
-        + "screen. Off = only what a finger does as a left click. The buttons and the lines: Assets/Resources/Oki Touch Controls. Live in Play.")]
+        + "screen. Off = only what a finger does as a left click. The button that skips a video is always there, on a computer too. The buttons and the lines: Assets/Resources/Oki Touch Controls. Live in Play.")]
     public OnOff touchControls = OnOff.On;
     [Tooltip("(2026-12-26 #AUTO-PAUSE1) On (default) = on a phone or tablet the game pauses by itself when its page is hidden: a "
         + "call, another app or tab, a locked screen. The pause is open when the player comes back. A click outside the game does not "
@@ -78,13 +78,13 @@ public class OkiSettings : ScriptableObject
 
     // (2026-12-28 #MENU-PRESS-SOUND1) The menus of Adventure Creator were silent; only the main menu had sounds, set on its buttons.
     [Tooltip("On (default) = the pause, Options, save and load sound when a button is pressed or the mouse goes over it (not a finger), "
-        + "with the two sounds below. Off = silent, as before. The main menu has its own sounds. Live in Play.")]
+        + "with the four sounds below, and a pressed button blinks. Off = silent and with no blink, as before. The main menu has its own sounds. Live in Play.")]
     public OnOff menuSounds = OnOff.On;
     [Tooltip("Played when a button is pressed: the one of the main menu. Empty = none.")]
     public AudioClip menuPressSound;
     [Tooltip("Played when the mouse goes over a button: the one of the main menu. Empty = none.")]
     public AudioClip menuHoverSound;
-    [Tooltip("Volume of the two, 0 to 1, times the player's SFX volume.")]
+    [Tooltip("Volume of the four, 0 to 1, times the player's SFX volume.")]
     [Range(0f, 1f)] public float menuSoundsVolume = 1f;
     [Tooltip("The menus that sound, by their name in Adventure Creator's Menu Manager.")]
     public string[] menusWithSounds = { "InGame", "Pause", "Options", "Save", "Load", "Profiles", "Cargar Partida", "Cargar Partida Guardada" };

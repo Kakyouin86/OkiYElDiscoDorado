@@ -51,7 +51,9 @@ public class OkiTouchControls : MonoBehaviour
     {
         [Tooltip("The line's ID in Adventure Creator > Speech.")]
         public int lineID;
+        [Tooltip("What the line says in Spanish on a phone or tablet.")]
         [TextArea(1, 4)] public string spanish;
+        [Tooltip("What the line says in English on a phone or tablet.")]
         [TextArea(1, 4)] public string english;
     }
 
@@ -439,18 +441,23 @@ public class OkiTouchControls : MonoBehaviour
     // not lost by accident.
     private const float SkipSizeOnComputer = 0.6f;   // of its size for a finger
     private const float SkipSecondsMouse = 1f, SkipSecondsFinger = 3f;   // seen after the last move, or touch
+    // (2026-12-29 #MOVIE-SKIP2) On a phone the first moment of a video is slow, and the button jumped in at once, a flash on black: it
+    // waits for the video and comes in slowly. A slow frame counts as a short one.
+    private const float SkipWaitPhone = 0.6f, SkipFadePhone = 0.35f, LongestFrame = 1f / 30f;
+    private float videoSeconds;  // since the video started
     private bool videoWasPlaying;
     private bool overSkip;       // the mouse is on the button
     private float skipSeconds;   // what is left of it
     private Vector2 skipMouse;
 
-    private bool SkipIsSeen { get { return VideoPlaying && skipSeconds > 0f; } }
+    private bool SkipIsSeen { get { return VideoPlaying && skipSeconds > 0f && (!OnPhoneOrTablet || videoSeconds >= SkipWaitPhone); } }
 
     private void WatchSkip()
     {
         bool playing = VideoPlaying;
         bool starts = playing && !videoWasPlaying;
         videoWasPlaying = playing;
+        videoSeconds = starts ? 0f : videoSeconds + Mathf.Min(Time.unscaledDeltaTime, LongestFrame);
         overSkip = false;
         if (!playing)
         {
@@ -468,9 +475,9 @@ public class OkiTouchControls : MonoBehaviour
             SkipVideo();
             return;
         }
-        skipSeconds -= Time.unscaledDeltaTime;
+        skipSeconds -= OnPhoneOrTablet ? Mathf.Min(Time.unscaledDeltaTime, LongestFrame) : Time.unscaledDeltaTime;
         if (touch || (starts && InUse))
-            skipSeconds = SkipSecondsFinger;
+            skipSeconds = SkipSecondsFinger + (OnPhoneOrTablet ? Mathf.Max(0f, SkipWaitPhone - videoSeconds) : 0f);
         else if (starts || moved || (overSkip && skipSeconds > 0f))
             skipSeconds = Mathf.Max(skipSeconds, SkipSecondsMouse);
         skipPieces[0].color = overSkip ? chosenColor : plateColor;
@@ -485,7 +492,8 @@ public class OkiTouchControls : MonoBehaviour
     {
         bool show = InUse && Playing;
         shown = Mathf.MoveTowards(shown, show ? 1f : 0f, Time.unscaledDeltaTime / FadeSeconds);
-        skipShown = Mathf.MoveTowards(skipShown, SkipIsSeen ? 1f : 0f, Time.unscaledDeltaTime / FadeSeconds);
+        float skipStep = OnPhoneOrTablet ? Mathf.Min(Time.unscaledDeltaTime, LongestFrame) / SkipFadePhone : Time.unscaledDeltaTime / FadeSeconds;
+        skipShown = Mathf.MoveTowards(skipShown, SkipIsSeen ? 1f : 0f, skipStep);
         if (!show)
             return;
         bool carrying = AC.InvInstance.IsValid(AC.KickStarter.runtimeInventory.SelectedInstance);

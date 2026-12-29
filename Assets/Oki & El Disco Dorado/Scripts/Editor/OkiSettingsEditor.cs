@@ -66,6 +66,8 @@ public class OkiSettingsEditor : Editor
             case nameof(OkiSettings.menuHoverSound):
             case nameof(OkiSettings.menuSoundsVolume):
             case nameof(OkiSettings.menusWithSounds):
+            case nameof(OkiSettings.pauseOpenSound):
+            case nameof(OkiSettings.pauseCloseSound):
                 return s.menuSounds == OkiSettings.OnOff.Off;
             default:
                 return false;

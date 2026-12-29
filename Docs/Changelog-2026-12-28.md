@@ -56,7 +56,7 @@ The version is the same. Nothing was published.
 ## A pressed button is seen, and a button that changes the scene waits for its sound (#MENU-PRESS1, #MENU-BLINK1, #PAUSE-SOUND1)
 
 - **Before:** the action came in the same frame as the press. The menu went away before the press was seen, and the sound was lost under the change of scene.
-- **A press:** the button looks pressed for 0.12 seconds and then does its action. The sound is heard at once.
+- **A press:** the button looks pressed for 0.12 seconds and then does its action (since #MENU-BLINK2, below, it blinks for 0.35). The sound is heard at once.
 - **A button that goes to another scene, or closes the game** (Start Game, Load Game, Credits and Quit in the main menu; the buttons of the pause that leave the level): it blinks while its sound is heard, between 0.35 and 0.66 seconds, and then it goes. Closing the menu in that moment stops it.
 - **Meanwhile** the other buttons take no press.
 - **The pause:** it opened and closed in silence. It has a sound for each now. Settings > Main menu: Pause Open Sound and Pause Close Sound. Empty = silent. The button Resume keeps its own sound.
@@ -76,7 +76,7 @@ The version is the same. Nothing was published.
 ## Every button of the menus blinks, always (#MENU-BLINK2)
 
 - **Asked by Leo:** some buttons blinked and others only looked pressed. If it blinks, it always blinks.
-- **Now:** every button of the main menu, the pause, Options, Save and Load. The switches of Options change at once, and blink too. The ones that stay in the menu blink for 0.35 seconds and then act. The ones that leave go on while their sound lasts, as before.
+- **Now:** every button of the main menu, the pause, Options, Save and Load. The switches of Options change at once, and blink too. The ones that stay in the menu blink for 0.35 seconds and then act. The ones that leave go on while their sound lasts, as before. Not the slots of a saved game.
 - **To change it:** the times are at the top of `GameButtonPress.cs`.
 - **Where:** `GameButtonPress.cs`, `OkiMenuSounds.cs`.
 - **Checked:** by a script in a copy, with the keys and with a click held for 1 second: the menus, their buttons and switches. Not on a real phone.
@@ -119,3 +119,32 @@ The version is the same. Nothing was published.
 - **Only on an iPhone or iPad:** nothing changes on a computer, nor on Android.
 - **Where:** `Assets/WebGLTemplates/Itch Embed/index.html`. Nothing inside the game changed. The test build got the same page.
 - **Checked:** in a computer's browser that says it is an iPhone, the page asks for it and the line is gone; as a computer, it asks for nothing. Not heard on a real iPhone yet.
+
+## The skip button of the videos comes in slowly on a phone (#MOVIE-SKIP2, 2026-12-29)
+
+- **Seen by Leo:** the button that skips a video blinks as soon as it appears.
+- **Why:** it had to come in over 0.12 seconds, but the first moment of a video is slow (the scene and the video load) and one slow frame took all of that time: it jumped in at once, on black. Measured in the web build: from a third to all of it in one frame.
+- **Now, on a phone or tablet:** it waits 0.6 seconds for the video, comes in over 0.35 seconds, and a slow frame counts as a short one. It is still seen for 3 seconds, and a touch brings it back.
+- **On a computer:** nothing changes.
+- **Where:** `OkiTouchControls.cs`.
+- **Checked:** the web build at phone size, frame by frame: it comes in little by little over a third of a second, with no jump, is seen for 3 seconds, a touch brings it back and a press skips the video. At the size of a computer the first video plays as before. **To be seen:** the iPhone.
+
+## The infotips, up to date (#INFOTIPS2, 2026-12-29)
+
+- **Asked by Leo:** every field of the Inspector with its infotip, in every game.
+- **Now:** `SocialIconsRow.cs` (the network, shown or hidden, its page, the row); `OkiTouchControls.cs` (the two languages of a line).
+- **Only texts:** the game plays the same.
+- **Checked:** every field that the Inspector shows, in the scripts of the game (not in the packages it uses).
+
+## Everything looked at once more (#REVIEW-ALL1, 2026-12-29)
+
+- **Asked by Leo:** look again at everything done in these days, and nothing for phones may touch the game on a computer.
+- **After a stutter (#STUTTER-CAP2):** the limit of 0.1 s is only for phones now (`GamePhonePace.cs`). Project Settings > Time > Maximum Allowed Timestep is 0.33 s again, so a computer plays as always.
+- **The full screen button of the web page** never shows on an iPhone, where it cannot work.
+- **The keys after a press:** if the menu gave the keys back while a button blinked, they stayed off. They come back with the end of the blink (`GameButtonPress.cs`).
+- **The F2 panel:** it made a little garbage in every frame, also closed. No more.
+- **The button that skips a video:** on a slow phone it is seen its whole three seconds.
+- **Two switches of the menu pressed one right after the other** keep their own colours when they stop blinking.
+- The Settings hide the two sounds of the pause while Menu Sounds is off.
+- **Infotips and notes** that no longer said the truth: corrected.
+- **Checked:** in the final web build, at the size of a phone and of a computer: the menu, New Game, the two videos skipped with the button (on the phone a tap brings it back after its three seconds and another one skips), the talk, the first room, the pause and Options: no errors. Not on a real phone.

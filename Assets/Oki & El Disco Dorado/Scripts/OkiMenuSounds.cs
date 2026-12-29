@@ -90,13 +90,12 @@ public class OkiMenuSounds : MonoBehaviour
             action();
     }
 
-    private MenuElement blinking;   // a switch pressed again while it blinks goes on with the same blink
+    private readonly System.Collections.Generic.HashSet<MenuElement> blinking = new System.Collections.Generic.HashSet<MenuElement>();   // a switch pressed again while it blinks goes on with the same blink
 
     private IEnumerator Blink(Menu menu, MenuElement element, float seconds)
     {
-        if (blinking == element)
+        if (!blinking.Add(element))
             yield break;
-        blinking = element;
         Color over = element.fontHighlightColor, rest = element.fontColor;
         Texture2D picture = element.highlightTexture;
         float start = Time.unscaledTime;
@@ -110,7 +109,7 @@ public class OkiMenuSounds : MonoBehaviour
         element.fontHighlightColor = over;
         element.fontColor = rest;
         element.highlightTexture = picture;
-        blinking = null;
+        blinking.Remove(element);
     }
 
     private static bool IsOurs(Menu menu)
