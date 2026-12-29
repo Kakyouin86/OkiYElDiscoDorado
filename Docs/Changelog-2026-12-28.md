@@ -95,3 +95,11 @@ The version is the same. Nothing was published.
 - **Now:** Safari leaves them alone, and all of them are a little bigger (17, they were 15). Only on phones: a computer has no such screen.
 - **Where:** `Assets/WebGLTemplates/Itch Embed/index.html`.
 - **Checked** in a computer's browser with the size of a phone. Not on a real phone.
+
+## The short sounds, whole on an iPhone (#WEB-SHORTSFX1)
+
+- **Reported by Leo** on his iPhone: the confirm sound of the menus is hardly heard, as if a second of it came out in a tenth; the effects in general are weak.
+- **Why:** Unity's sound files do not say how much silence was put before each sound. Safari takes the usual number of Apple and cuts the first 0.05 seconds. A short sound has almost everything there. Chrome cuts nothing, so it was never heard on a computer.
+- **Now:** on an iPhone or iPad the page measures the cut with a test click, opens every sound of up to 20 seconds with some silence before it, and takes that silence off. Songs are left alone. If nothing is cut, nothing is done. A computer and the other phones do not enter here.
+- **Where:** `Assets/WebGLTemplates/Itch Embed/index.html`.
+- **Checked:** in a Chrome made to cut the sounds in the same way: five sounds of two web builds of the studio come out as in the file, in time and in loudness. The sounds of this game were not listened to one by one. **To be heard:** a real iPhone.
