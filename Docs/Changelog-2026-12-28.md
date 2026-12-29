@@ -156,3 +156,13 @@ The version is the same. Nothing was published.
 - The Settings hide the two sounds of the pause while Menu Sounds is off.
 - **Infotips and notes** that no longer said the truth: corrected.
 - **Checked:** in the final web build, at the size of a phone and of a computer: the menu, New Game, the two videos skipped with the button (on the phone a tap brings it back after its three seconds and another one skips), the talk, the first room, the pause and Options: no errors. Not on a real phone.
+
+## What a phone needs is in the project (#WEB-FOR-PHONES1, 2026-12-29)
+
+- **Asked by Leo:** everything inside each project, the same in every game.
+- **What:** when Web is built (Tools > Build, or File > Build), the files named in `Web Build For Phones.txt` go in lighter, for the memory of a phone. When the build ends every file is put back as it was.
+- **Windows, Mac and Linux** never pass through it: those builds are as always.
+- **To know:** there is one Web build, so a browser on a computer gets the same lighter files.
+- **If Unity closes in the middle of a Web build,** the files are put back when the project is opened again.
+- **Where:** `WebBuildForPhones.cs` and `Web Build For Phones.txt`, beside `BuildAllPlatformsTools.cs`.
+- **In this game:** the list is empty: it fits as it is.
