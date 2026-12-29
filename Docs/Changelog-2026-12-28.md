@@ -109,4 +109,4 @@ The version is the same. Nothing was published.
 - **Before:** MP3. That format carries a little silence at both ends, and Unity keeps it: a short cut at every turn of the song, on a computer too.
 - **Now:** `Pipes Forest - 01`, `Rivers Of Jewels - 01`, `Rubi's Dodecahedron - 01` and `SFX - Creaks Y Pájaros` are OGG, with the exact length and the same sound. The game finds a song by the same number (GUID), so no scene changed.
 - **The old ones** are kept with (Not Used) in the name. The other songs stay as MP3: they end in silence, so a cut would not be heard.
-- **Checked:** the length, sample by sample, and the sound against the old file. Not heard in a build yet.
+- **Checked:** the length, sample by sample, and the sound against the old file. In a web build Pipes Forest - 01 starts and repeats; the others were not reached.
