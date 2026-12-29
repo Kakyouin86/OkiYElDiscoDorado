@@ -103,3 +103,10 @@ The version is the same. Nothing was published.
 - **Now:** on an iPhone or iPad the page measures the cut with a test click, opens every sound of up to 20 seconds with some silence before it, and takes that silence off. Songs are left alone. If nothing is cut, nothing is done. A computer and the other phones do not enter here.
 - **Where:** `Assets/WebGLTemplates/Itch Embed/index.html`.
 - **Checked:** in a Chrome made to cut the sounds in the same way: five sounds of two web builds of the studio come out as in the file, in time and in loudness. The sounds of this game were not listened to one by one. **To be heard:** a real iPhone.
+
+## A song that repeats, without a cut (#MUSIC-LOOP1)
+
+- **Before:** MP3. That format carries a little silence at both ends, and Unity keeps it: a short cut at every turn of the song, on a computer too.
+- **Now:** `Pipes Forest - 01`, `Rivers Of Jewels - 01`, `Rubi's Dodecahedron - 01` and `SFX - Creaks Y Pájaros` are OGG, with the exact length and the same sound. The game finds a song by the same number (GUID), so no scene changed.
+- **The old ones** are kept with (Not Used) in the name. The other songs stay as MP3: they end in silence, so a cut would not be heard.
+- **Checked:** the length, sample by sample, and the sound against the old file. Not heard in a build yet.

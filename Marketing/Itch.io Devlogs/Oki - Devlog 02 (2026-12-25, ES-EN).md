@@ -28,6 +28,7 @@ En el celular
 En todos lados
 - Menús mucho más grandes: pausa, opciones, guardar, cargar y las respuestas de los diálogos.
 - La pausa, opciones, guardar y cargar tienen sonidos, y sus botones titilan al apretarlos.
+- La música se repite sin cortes.
 - En la compu, mové el mouse durante una cinemática y aparece el botón para saltearla.
 - En pantallas 16:10 se ve la imagen entera, con barras finas arriba y abajo.
 - Las plantas de adelante, afuera de la nave, ya no se ven cortadas.
@@ -51,6 +52,7 @@ On a phone
 Everywhere
 - Much bigger menus: pause, options, save, load and the dialogue answers.
 - Pause, options, save and load have sounds, and their buttons blink when you press them.
+- The music repeats without a cut.
 - On a computer, move the mouse during a cutscene and the button to skip it shows up.
 - 16:10 screens show the whole picture, with thin bars above and below.
 - The plants at the front, outside the ship, no longer look cut.
