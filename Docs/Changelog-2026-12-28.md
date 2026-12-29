@@ -87,3 +87,11 @@ The version is the same. Nothing was published.
 - **Now they tell:** the button that skips the videos on a computer, the sounds of the menus and the buttons that blink.
 - **Where:** `Marketing/`.
 - **Checked:** each line against the sections of this file. The texts wait for the next builds.
+
+## The notes of the first screen, all of one size (#WEB-TEXTSIZE1)
+
+- **Reported by Leo:** on his iPhone "No sound? Turn off silent mode" was smaller than the other lines.
+- **Why:** Safari makes long lines of text bigger by itself, and leaves the short ones.
+- **Now:** Safari leaves them alone, and all of them are a little bigger (17, they were 15). Only on phones: a computer has no such screen.
+- **Where:** `Assets/WebGLTemplates/Itch Embed/index.html`.
+- **Checked** in a computer's browser with the size of a phone. Not on a real phone.
