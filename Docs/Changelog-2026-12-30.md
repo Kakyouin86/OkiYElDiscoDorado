@@ -58,3 +58,7 @@ Leo, 2026-12-30: Chrome on Android with "Desktop site" ticked. "Arreglá si hay 
 3. **Phone upright, Android:** the full-screen button of the page touches the pause button (0 to 5 px over it).
 4. The finger script draws (OnGUI) every picture on a computer too, where it shows nothing; in the openings and endings it looks for the adventure engine several times a picture.
 5. Notes that later notes replaced: `Changelog-2026-12-26.md` #WEB-SILENT1 "why not force the sound" (#WEB-RINGER1 does it now); `Changelog-2026-12-25.md` #TOUCH-SKIP1 "only with fingers" (#MOVIE-SKIP1: on a computer too). Not written before: the full-screen button also locks the screen lying down.
+
+## The itch page says today as its last update (#ITCH-LASTUPDATE-1230)
+
+Leo: "Hoy vamos a actualizar todos los itch asi que documenta hoy como last update en todos". In `Marketing/Itch.io Page/Description (next build).html`, the text to paste on itch: "Última actualización: 30 de diciembre de 2026." and "Last update: December 30, 2026." (both languages). The copy/paste page for the upload was made again with it.
