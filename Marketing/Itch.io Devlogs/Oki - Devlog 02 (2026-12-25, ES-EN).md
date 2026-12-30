@@ -20,7 +20,7 @@ TÍTULO: Versión 2.01: Ahora Se Juega Con Los Dedos
 Oki & El Disco Dorado ya se puede jugar en el celular, desde el navegador.
 
 En el celular
-- Cuatro botones para caminar, usar, hablar y mirar, y uno para la pausa.
+- Cuatro botones para caminar, usar, hablar y mirar y uno para la pausa.
 - Tocá arriba para abrir el inventario.
 - El tutorial te habla de dedos si jugás con dedos.
 - Las cinemáticas se saltean con un botón.
@@ -32,7 +32,7 @@ En el celular
 
 En todos lados
 - Menús mucho más grandes: pausa, opciones, guardar, cargar y las respuestas de los diálogos.
-- La pausa, opciones, guardar y cargar tienen sonidos, y sus botones titilan al apretarlos.
+- La pausa, opciones, guardar y cargar tienen sonidos y sus botones titilan al apretarlos.
 - La música se repite sin cortes.
 - En la compu, mové el mouse durante una cinemática y aparece el botón para saltearla.
 - En pantallas 16:10 se ve la imagen entera, con barras finas arriba y abajo.
@@ -47,7 +47,7 @@ TITLE: Version 2.01: Now Playable With Your Fingers
 Oki & El Disco Dorado can now be played on a phone, in the browser.
 
 On a phone
-- Four buttons to walk, use, talk and look, and one for the pause.
+- Four buttons to walk, use, talk and look and one for the pause.
 - Tap the top of the screen to open the inventory.
 - The tutorial talks about fingers when you play with fingers.
 - A button skips the cutscenes.
@@ -59,7 +59,7 @@ On a phone
 
 Everywhere
 - Much bigger menus: pause, options, save, load and the dialogue answers.
-- Pause, options, save and load have sounds, and their buttons blink when you press them.
+- Pause, options, save and load have sounds and their buttons blink when you press them.
 - The music repeats without a cut.
 - On a computer, move the mouse during a cutscene and the button to skip it shows up.
 - 16:10 screens show the whole picture, with thin bars above and below.
