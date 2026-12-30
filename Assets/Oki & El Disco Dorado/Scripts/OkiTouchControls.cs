@@ -21,6 +21,8 @@ using UnityEngine.UI;
 /// <para>- (2026-12-26 #AUTO-PAUSE1) On a phone or tablet the pause opens by itself when the web page is hidden.</para>
 /// <para>- (2026-12-28 #MOVIE-SKIP1) A video shows the skip button for a moment, on a computer too. The mouse, or a touch,
 /// brings it back. Only the button skips (and Enter or Space, as always).</para>
+/// <para>- (2026-12-30 #RESUME-CD1) During the count after the pause (OkiResumeCountdown, off by default) the buttons are seen, in
+/// their places; only the pause button answers.</para>
 /// With a mouse nothing else here does anything: a finger has to touch the screen first. Settings > Touch Controls turns it off.
 /// The buttons, their places, colours and the lines are in Assets/Resources/Oki Touch Controls (prefab); it is made once, by itself.
 /// No file of Adventure Creator is changed: it asks PlayerInput's own delegates for the mouse.
@@ -306,7 +308,11 @@ public class OkiTouchControls : MonoBehaviour
             finger = false;   // a screen that has a mouse too, and it moved
 
         lastMouse = Input.mousePosition;
-        if (!finger || (held && !down && (lastMouse - start).sqrMagnitude > Slide * Slide * Screen.height * Screen.height))
+        // (2026-12-30 #REVIEW-PHONE1) Once it slides, it slides until it lifts: asked again every picture, a finger that came back
+        // near where it landed stopped moving the pointer, and a volume knob could not be left close to where it was taken.
+        if (finger && held && !down && (lastMouse - start).sqrMagnitude > Slide * Slide * Screen.height * Screen.height)
+            sliding = true;
+        if (!finger || (held && !down && sliding))
             pointer = lastMouse;   // a mouse, or a finger that slides
     }
 
@@ -332,9 +338,12 @@ public class OkiTouchControls : MonoBehaviour
         return still;
     }
 
+    private bool sliding;   // this finger moved away from where it landed
+
     private void FingerDown(Vector2 point)
     {
         start = point;
+        sliding = false;
         if (PressButton(point))
         {
             swallowed = true;   // the game's pointer stays where it was
@@ -424,6 +433,19 @@ public class OkiTouchControls : MonoBehaviour
         }
     }
 
+    /// <summary>(2026-12-30 #RESUME-CD1) The count after the pause runs and at zero Oki can be controlled. The buttons are hidden
+    /// while the game is paused; the count is the exception, "sino no saben dónde apretar" (Leo). Only the pause button answers:
+    /// it opens the pause again. Never true with Settings > Resume Countdown at 0.</summary>
+    private static bool CountingToPlay
+    {
+        get
+        {
+            AC.StateHandler handler = AC.KickStarter.stateHandler;
+            return OkiResumeCountdown.CountingToGameplay && handler != null && HasEngine && handler.Hotspots.Count > 0 && AC.KickStarter.player != null
+                && AC.KickStarter.playerCursor != null && AC.KickStarter.runtimeInventory != null;
+        }
+    }
+
     /// <summary>This scene has Adventure Creator's engine (the openings and the endings do not).</summary>
     private static bool HasEngine
     {
@@ -469,7 +491,8 @@ public class OkiTouchControls : MonoBehaviour
         bool moved = (mouse - skipMouse).sqrMagnitude > 4f;   // pixels: more than a table that shakes
         if (moved || starts)
             skipMouse = mouse;
-        overSkip = !touch && !(InUse && finger) && RectTransformUtility.RectangleContainsScreenPoint(skipButton, mouse, null);
+        // (2026-12-30 #REVIEW-PHONE1) With Touch Controls off a finger is the mouse: its tap on the button skips. It did nothing.
+        overSkip = !(InUse && (touch || finger)) && RectTransformUtility.RectangleContainsScreenPoint(skipButton, mouse, null);
         if (overSkip && SkipIsSeen && Input.GetMouseButtonDown(0))
         {
             SkipVideo();
@@ -490,7 +513,7 @@ public class OkiTouchControls : MonoBehaviour
 
     private void ShowButtons()
     {
-        bool show = InUse && Playing;
+        bool show = InUse && (Playing || CountingToPlay);   // (2026-12-30 #RESUME-CD1) seen during the count too
         shown = Mathf.MoveTowards(shown, show ? 1f : 0f, Time.unscaledDeltaTime / FadeSeconds);
         float skipStep = OnPhoneOrTablet ? Mathf.Min(Time.unscaledDeltaTime, LongestFrame) / SkipFadePhone : Time.unscaledDeltaTime / FadeSeconds;
         skipShown = Mathf.MoveTowards(skipShown, SkipIsSeen ? 1f : 0f, skipStep);
@@ -543,6 +566,14 @@ public class OkiTouchControls : MonoBehaviour
             SkipVideo();
             return true;
         }
+        // (2026-12-30 #RESUME-CD1) During the count the buttons are seen and the game is frozen: the pause button opens the pause
+        // again, and no other touch gets to the game.
+        if (CountingToPlay)
+        {
+            if (shown > 0f && RectTransformUtility.RectangleContainsScreenPoint(menuButton, point, null))
+                OpenPause();
+            return true;
+        }
         if (!Playing || shown <= 0f)
             return false;
         if (RectTransformUtility.RectangleContainsScreenPoint(menuButton, point, null))
@@ -593,8 +624,8 @@ public class OkiTouchControls : MonoBehaviour
         GoOnWithMovie();
         AC.StateHandler handler = AC.KickStarter.stateHandler;
         if (!OnPhoneOrTablet || !OkiSettings.PauseWhenHiddenOn || handler == null || !HasEngine
-            || AC.KickStarter.sceneChanger.IsLoading() || handler.gameState == AC.GameState.Paused)
-            return;
+            || AC.KickStarter.sceneChanger.IsLoading() || (handler.gameState == AC.GameState.Paused && !OkiResumeCountdown.Counting))
+            return;   // (2026-12-30 #RESUME-CD1) hidden during the count after the pause: the pause opens again, as from the game
         OpenPause();
         if (handler.gameState != AC.GameState.Paused)
             return;

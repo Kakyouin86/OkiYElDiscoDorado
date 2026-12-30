@@ -94,6 +94,11 @@ public class OkiSettings : ScriptableObject
     [Tooltip("Played when the pause closes with its key (the button Resume has its own sound). Empty = silent. Live in Play.")]
     public AudioClip pauseCloseSound;
 
+    // (2026-12-30 #RESUME-CD1) Leo: "la cuenta regresiva después de la pausa VA EN TODOS LOS JUEGOS. Solo que el float queda en 0."
+    [Header("Pause")]
+    [Tooltip("Seconds counted down, with decimals, after the pause is closed. The game stays frozen until it reaches zero. 0 = no countdown.")]
+    [Range(0f, 5f)] public float resumeCountdown = 0f;
+
     /// <summary>The black fade screens while you edit. (2026-12-24 #EDIT-BLACK1)</summary>
     public enum BlackScreensMode
     {
@@ -139,6 +144,9 @@ public class OkiSettings : ScriptableObject
 
     /// <summary>A key, click or joystick button skips the studio opening (no asset: off, #OKI-SKIP-OFF1).</summary>
     public static bool OpeningSkips { get { return Current != null && Current.openingSkip == OnOff.On; } }
+
+    /// <summary>(2026-12-30 #RESUME-CD1) Seconds counted down after the pause is closed (no asset: 0 = no countdown).</summary>
+    public static float ResumeCountdown { get { return Current != null ? Current.resumeCountdown : 0f; } }
 
     private static OkiSettings loaded;
     private static OkiSettings defaults;

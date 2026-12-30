@@ -57,3 +57,4 @@ MonoBehaviour:
   - Cargar Partida Guardada
   pauseOpenSound: {fileID: 8300000, guid: 67adc7404710cd0c2c6dd2fbcf725df5, type: 3}
   pauseCloseSound: {fileID: 8300000, guid: 4cdf65625747f100a4ea84d23388fb0b, type: 3}
+  resumeCountdown: 0

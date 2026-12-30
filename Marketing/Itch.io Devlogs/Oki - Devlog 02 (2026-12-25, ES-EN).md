@@ -8,6 +8,8 @@
 
 **Where every line comes from:** `Docs/`: Changelog-2026-12-24.md, Changelog-2026-12-25.md, Changelog-2026-12-25b.md, Changelog-2026-12-26.md, Changelog-2026-12-27.md, Changelog-2026-12-28.md. Left out on purpose (tools, not for players): the cheat panel, the settings and the editor tools.
 
+**Added 2026-12-30:** the player-visible lines of `Docs/Changelog-2026-12-30.md` (the phone work read again). Checked by reading and compiling; not played on a phone yet.
+
 **Post type:** Update. **Tags:** pointandclick, adventure, update.
 
 ## Text to paste
@@ -24,6 +26,9 @@ En el celular
 - Las cinemáticas se saltean con un botón.
 - Si te llaman o cambiás de app, el juego queda en pausa y en silencio.
 - En iPhone, tocá la pantalla una vez al empezar para que haya sonido.
+- El volumen se ajusta fino con el dedo: la perilla lo sigue hasta que lo levantás.
+- Los celulares que piden el sitio para computadoras también tienen los botones en pantalla.
+- Si el navegador no da sonido, el juego carga igual.
 
 En todos lados
 - Menús mucho más grandes: pausa, opciones, guardar, cargar y las respuestas de los diálogos.
@@ -48,6 +53,9 @@ On a phone
 - A button skips the cutscenes.
 - If you get a call or switch apps, the game waits on pause, in silence.
 - On an iPhone, tap the screen once at the start to get the sound.
+- The volume can be set finely with a finger: the knob follows it until you lift it.
+- Phones that ask for the desktop site also get the on-screen buttons.
+- If the browser refuses the sound, the game still loads.
 
 Everywhere
 - Much bigger menus: pause, options, save, load and the dialogue answers.

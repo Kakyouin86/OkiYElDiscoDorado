@@ -1,0 +1,60 @@
+# Changelog 2026-12-30: the phone work read again, line by line
+
+The version is the same. Nothing was published. Asked by Leo: "revisa todo lo que hicimos en mobile... sin bugs, ni escapes, todo bien documentado".
+
+## What was read (#REVIEW-PHONE1)
+
+Every line of the finger buttons, the skip button of the videos, the pause when the page is hidden, the page of the web build and its browser file, and every note about them. Nothing in this game vibrates: checked. No crash, no button that stays pressed and no screen without a way out for a player with only fingers was found. What was found is below.
+
+## A finger that slides goes on sliding
+
+- **Before:** the pointer followed a held finger only while it was more than 4 % of the screen's height from where it landed, asked again every picture. A volume knob taken with a finger could not be left near the place it was taken from: it stayed at the last value outside that zone.
+- **Now:** once the finger has left the zone it is followed until it lifts. A tap that shakes a little still does not move the pointer.
+- **Where:** `OkiTouchControls.cs` (`Read`, `FingerDown`).
+- **Checked:** by reading and by compiling. Not on a phone.
+
+## Touch Controls off: the tap on the skip button skips
+
+- **Before:** with Settings > Touch Controls off, a finger made the skip button of a video show, and tapping it did nothing: the video had to be seen whole. The tooltip says the button is always there.
+- **Now:** with the setting off a finger is the mouse, and its tap on the button skips.
+- **Only** with the setting changed; with it on (the default) nothing changes.
+- **Where:** `OkiTouchControls.cs` (`WatchSkip`).
+
+## A browser that refuses the sound still loads the game
+
+- **Before:** on a phone the page makes the sound output before anything else. If the browser refused it, the page stopped there: black, no TAP TO PLAY, no game.
+- **Now:** the refusal is caught and the game loads (without sound, as that browser wants).
+- **Where:** `Assets/WebGLTemplates/Itch Embed/index.html`.
+- **Checked:** the script of the page has no syntax error. A browser that refuses was not at hand.
+
+## A count after the pause, off by default (#RESUME-CD1)
+
+Asked by Leo: "la cuenta regresiva después de la pausa VA EN TODOS LOS JUEGOS. Solo que el float queda en 0."
+
+- **Before:** the game went on the moment the pause closed.
+- **Now:** Settings > Pause > **Resume Countdown** (0 to 5 seconds, with decimals). **0 is the default: no count, and the game does exactly what it did.** Above 0: when the pause closes to go back to the game (Continuar, the pause key, a finger), the menu goes away, the game stays frozen (time, sound, clicks) and a big number counts down in the middle of the screen, with one decimal, in the font of the pause's buttons. At zero the game goes on. A slow frame counts as 0.1 s at most.
+- **On a phone** the finger buttons are seen during the count, in their places, so the player knows where to press ("sino no saben dónde apretar"). Only the pause button answers; no other touch gets to the game.
+- **Pause again during the count** (the key, the finger button, or the page hidden on a phone) opens the pause menu again. Closing it starts the count from the top.
+- **No count** when the pause goes to Options, save or load, when "Salir al menú" is pressed, when a save is loaded or the scene changes. Any of those during the count ends it and puts time and sound back.
+- If the pause was opened in the middle of a cutscene, the count runs too, without the finger buttons (they are not there in a cutscene).
+- **How it hooks:** `OkiResumeCountdown.cs` listens to Adventure Creator's own events (menu turned on / off, before a scene change, before a load, restart). When the menu "Pause" is gone and no other pausing menu is on, it turns on Adventure Creator's switch for a pause without a menu (`StateHandler.EnforcePauseMode`) in that same frame, before Adventure Creator looks at its state, so the pause never ends for it. At zero it turns the switch off, and Adventure Creator resumes by itself in its usual way. **No file of Adventure Creator was changed.** With 0 the script sleeps: no Update, no drawing.
+- **Where:** `OkiResumeCountdown.cs` (new; Unity will make its .meta the first time it opens), `OkiSettings.cs` (`resumeCountdown`, `ResumeCountdown`), `Assets/Resources/OkiSettings.asset` (`resumeCountdown: 0`), `OkiTouchControls.cs` (`CountingToPlay`, `ShowButtons`, `PressButton`, `AskPage`).
+- **Checked:** by reading only, not compiled, not played. To see it: set Resume Countdown to 3, open and close the pause.
+- **Not sure until it is played:** that the pause key during the count opens the menu (read in Adventure Creator's code: it does, by its own "crossfade" path); that the number sits well over the picture on a phone held upright; that the sound stays silent during the count (it should: nothing un-pauses it).
+
+## A phone that says it is a computer is still a phone (#DESKTOP-SITE1)
+
+Leo, 2026-12-30: Chrome on Android with "Desktop site" ticked. "Arreglá si hay que arreglar", the same in every game.
+
+- **Before:** with "Desktop site" ticked, Chrome on Android says it is a computer (an iPad says so always). The page had two answers: the tap to play and the full screen button asked the touch screen and came; the phone picture, the loading bar and the sound care asked the browser's name and did not. The game (`Application.isMobilePlatform`) only heard the browser's name: no buttons on the screen until a finger touched the game, and everything else for phones (pause when the page hides, the phone pace, the texts for fingers) stayed off, on an iPad only half on.
+- **Now:** one answer, asked once in the page (`fingerDevice`): the browser says phone or tablet, or it is an iPad, or it has a touch screen and its main pointer is a finger (`pointer: coarse`). Every part of the page reads it, and before the game starts it is handed to Unity, so `Application.isMobilePlatform` says the same in every script: such a phone or tablet plays as the same one without the tick. A computer with mouse and keys sees no change, a laptop with a touch screen and a mouse is still a computer. The rules for the iPhone alone (no full screen button, the silent mode line) are as they were.
+- **Where:** `Assets/WebGLTemplates/Itch Embed/index.html` (`fingerDevice`, `window.gameFingerDevice`), `Assets/Plugins/WebGL/GamePageHidden.jslib` (`GamePageWasHidden__postset`, `phone`). No C# changed.
+- **Checked:** by reading (the page's script parses; Unity's own `SystemInfo.js` and loader of this version read to see where `isMobilePlatform` comes from). Not built, not on a phone: to try on Android with "Desktop site" ticked and on an iPad.
+
+## Known, left as it is (for Leo to decide)
+
+1. **No pause button during a cutscene or while the answers of a conversation show:** the button is there only in normal play (written as design on 2026-12-25). Esc opens the pause in those moments on a computer. The answers can always be chosen, so nobody is stuck.
+2. **The endings and the credits go on with "any key":** a tap counts as one because the game gets the first finger as the left mouse button, as the menus prove. The whole game was never played to the end with fingers.
+3. **Phone upright, Android:** the full-screen button of the page touches the pause button (0 to 5 px over it).
+4. The finger script draws (OnGUI) every picture on a computer too, where it shows nothing; in the openings and endings it looks for the adventure engine several times a picture.
+5. Notes that later notes replaced: `Changelog-2026-12-26.md` #WEB-SILENT1 "why not force the sound" (#WEB-RINGER1 does it now); `Changelog-2026-12-25.md` #TOUCH-SKIP1 "only with fingers" (#MOVIE-SKIP1: on a computer too). Not written before: the full-screen button also locks the screen lying down.
