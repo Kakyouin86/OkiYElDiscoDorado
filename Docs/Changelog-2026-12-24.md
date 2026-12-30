@@ -29,7 +29,7 @@ Now all of it goes back to normal while the save is written, and comes back afte
 
 **Shared tools (#TOOLS-FIX24, #BUILD-ALL12).** Nine files updated: Asset Renamer, Asset Usage Finder, Build, Trailer Tools, Hierarchy Color, Missing Reference, Scene Defaults and Sprite Settings checkers, Unused Asset Analyzer. The copies here had nothing of their own.
 
-**Fonts (#FONTS-EVEN1).** Nintendo NES Font v2, Racer X Arcade, Racer X Big v2 and Racer X Upright, as "(Not Used)", with the shared GUIDs.
+**Fonts (#FONTS-EVEN1).** Nintendo NES Font v2, display font Arcade, display font Big v2 and display font Upright, as "(Not Used)", with the shared GUIDs.
 
 **Not Used (#OKI-NOTUSED1).** What no build scene, setting or `Resources` file reaches is renamed "(Not Used)", with its `.meta` and its GUID: 100 files and the folders `Brain` (233 files) and `Bird` (2 files). Nothing deleted.
 
