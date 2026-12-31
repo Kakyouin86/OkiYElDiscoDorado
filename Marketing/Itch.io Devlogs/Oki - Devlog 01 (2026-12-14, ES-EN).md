@@ -1,8 +1,8 @@
 # Oki & El Disco Dorado — Devlog 01 (2026-12-14, ES / EN)
 
-**Line corrected in this file on 2026-12-25, not yet on itch.io:** "Se adapta a pantallas 16:9 y 16:10 sin bordes" is now "La imagen 16:9 se ve entera en cualquier pantalla", and the same in English. Change it on the page the day the 2.01 builds go up.
+**Line corrected in this file on 2026-12-25 and on itch.io on 2026-12-31 (#ITCH-FIX1):** "Se adapta a pantallas 16:9 y 16:10 sin bordes" is now "La imagen 16:9 se ve entera en cualquier pantalla", and the same in English. Read again on the public page after saving.
 
-**POSTED 2026-12-14** on itch.io: https://osakastudios.itch.io/okiyeldiscodorado/devlog/1864523 . Leo first wanted it posted with the LinkedIn post; then, the same day, after the v2.0 upload email went out to followers: "hacelo dale."
+**POSTED 2026-12-14** on itch.io: https://osakastudios.itch.io/okiyeldiscodorado/devlog/1864523/versin-20-ahora-en-ingls-y-ms-pulido-version-20-now-in-english-and-more-polished . Leo first wanted it posted with the LinkedIn post; then, the same day, after the v2.0 upload email went out to followers: "hacelo dale."
 - Title: both halves in one line (Spanish / English). Body: Spanish first, a line, then English. Languages: English, Spanish (Latin America). Comments on. Published.
 
 **What it covers:** the v2.0 builds on itch.io (December 2026), from these docs:

@@ -88,7 +88,7 @@ Done after midnight, on 2026-12-31, so the page says that date.
 - **Files:** the four `Oki Y El Disco Dorado v2.01` zips (Windows 228938091, Mac 238774961, Linux 243429485, Web 197094916 bytes); sizes on itch equal `Builds/`. Built 20:55–21:41, after the last commit (21:10, the `OkiResumeCountdown.cs.meta`). Windows, Mac and Linux visible with their platform; Web played in the browser at **960x540**, **Mobile friendly** on, fullscreen button on. The four v2.0 rows deleted.
 - **Description:** the new one, Last update: December 31, 2026 / 31 de diciembre de 2026. Cover, banner, background and section headers on itch were already the current files (checked by md5), left as they were.
 - **Screenshots:** the seven on itch were already in `Not Used`; deleted, 01–09 uploaded one by one, in order.
-- **Devlog 02** posted: https://osakastudios.itch.io/okiyeldiscodorado/devlog/1942667 (Update; tags pointandclick, adventure, update).
+- **Devlog 02** posted: https://osakastudios.itch.io/okiyeldiscodorado/devlog/1942667/versin-201-ahora-se-juega-con-los-dedos-now-playable-with-your-fingers (Update; tags pointandclick, adventure, update).
 - **Project Files & Misc/Oki & El Disco Dorado:** `Oki & El Disco Dorado - Build v2.01 (Windows, 2026-12-30).zip` (copy of the Windows zip that went to itch) and `Oki & El Disco Dorado - Project v2.01 (GitHub, 2026-12-31).zip` (`git archive` of HEAD after the commit above); both open without errors. The old Build v2.0 / Project v2.0 (2026-12-19) went to the Recycle Bin.
 
 ## Screenshot names: `<Game> - Screenshot - NN` (#SHOT-NAMES1, 2026-12-31)
@@ -133,3 +133,10 @@ Done after midnight, on 2026-12-31, so the page says that date.
 - **Now:** in `Marketing/Itch.io Page`, the text live on itch.io has the plain name (`Description (itch).html`, or `Racer X - Itch Description.html`) and is byte-for-byte the one on itch. The texts before it moved to `Not Used`, with the next ladder number and " (Not Used)" (`- 01 (Older Text)`, `- 02 (Live Until 2026-12-30)`). Devlog notes that named the `(next build)` file now name the live one.
 - **Checked on itch.io, the same day:** only the three new zips, the nine pictures 01-09 in order, the new devlog first, the "Last update" date, Mobile friendly on, 960 x 540.
 - **How to undo:** `git revert` of this commit (renames only).
+
+## Devlog notes put right (#ITCH-FIX1, 2026-12-31)
+
+- **What (Leo, 2026-12-31: "Sí, corregilos"):** itch.io answers 404 to a devlog link without the title at the end. The devlog links of these notes are complete now.
+- **The note of the last devlog** still read as a list of things to do before posting: it says it is done.
+- **On itch.io:** devlog 01 (v2.0) still said "Se adapta a pantallas 16:9 y 16:10 sin bordes" / "Fits 16:9 and 16:10 screens with no borders", not true since 2.01. Now "La imagen 16:9 se ve entera en cualquier pantalla." / "The whole 16:9 picture shows on any screen." Only that line changed; read again on the public page. To undo: edit the post and put the old line back.
+- **How to undo:** `git revert` of this commit (text only; nothing of the game changed).
