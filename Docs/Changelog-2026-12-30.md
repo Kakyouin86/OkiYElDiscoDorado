@@ -102,3 +102,8 @@ Done after midnight, on 2026-12-31, so the page says that date.
 
 - **What:** `Marketing/Itch.io Page/Itch Short Description.txt`: the short description (the line under the title on the studio profile and in itch's search), the genre, the release status, the page and the itch id, copied from Edit project. It was saved nowhere before. The same file is in the studio's folder (`Osaka Studios (All Games)/Marketing/Itch.io Pages/<game>/`).
 - **How to undo:** delete the file.
+
+## itch.io genre: Adventure, with the point-and-click tag (#PROFILE-ANSWERS1, 2026-12-31)
+
+- **What:** Leo: "Es point And Click". Edit project ▸ Genre: **Adventure** (was Interactive Fiction); Tags: **point-and-click** added (comedy, graphic-adventure, science-fiction, spanish were already there). itch has no point & click genre; the tag is how it is searched. Checked on the public page. `Marketing/Itch.io Page/Itch Short Description.txt` says so.
+- **How to undo:** Genre back to Interactive Fiction, remove the tag.
