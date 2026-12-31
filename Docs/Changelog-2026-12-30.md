@@ -107,3 +107,10 @@ Done after midnight, on 2026-12-31, so the page says that date.
 
 - **What:** Leo: "Es point And Click". Edit project ▸ Genre: **Adventure** (was Interactive Fiction); Tags: **point-and-click** added (comedy, graphic-adventure, science-fiction, spanish were already there). itch has no point & click genre; the tag is how it is searched. Checked on the public page. `Marketing/Itch.io Page/Itch Short Description.txt` says so.
 - **How to undo:** Genre back to Interactive Fiction, remove the tag.
+
+## The page text here is byte-for-byte the one on itch.io (#ITCH-EQUAL1, 2026-12-31)
+
+- **Checked:** the description stored on itch (Edit project) against every HTML file of `Marketing/Itch.io Page`, by SHA-256. One file must be identical.
+- **Found and fixed:** `Description (next build).html` said "Last update: December 30" / "30 de diciembre"; itch says 31. Fixed here and in the studio's folder.
+- **Now:** `Description (next build).html` is identical to the live page.
+- **How to undo:** `git revert` of this commit.
