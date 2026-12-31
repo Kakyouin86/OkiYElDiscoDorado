@@ -80,3 +80,12 @@ Leo: "Todos con fecha. Mantengamos UN formato para repo y ejecutable". The copie
 |---|---|
 | `Oki & El Disco Dorado - Project v2.0 (GitHub, 2026-12-19).zip` | `Oki & El Disco Dorado - Project v2.0 (GitHub).zip` |
 | `Oki & El Disco Dorado - Build v2.0 (Windows, 2026-12-19).zip` | unchanged |
+
+## itch.io: v2.01 up, devlog 02 posted (#ITCH-UP-301)
+
+Done after midnight, on 2026-12-31, so the page says that date.
+
+- **Files:** the four `Oki Y El Disco Dorado v2.01` zips (Windows 228938091, Mac 238774961, Linux 243429485, Web 197094916 bytes); sizes on itch equal `Builds/`. Built 20:55–21:41, after the last commit (21:10, the `OkiResumeCountdown.cs.meta`). Windows, Mac and Linux visible with their platform; Web played in the browser at **960x540**, **Mobile friendly** on, fullscreen button on. The four v2.0 rows deleted.
+- **Description:** the new one, Last update: December 31, 2026 / 31 de diciembre de 2026. Cover, banner, background and section headers on itch were already the current files (checked by md5), left as they were.
+- **Screenshots:** the seven on itch were already in `Not Used`; deleted, 01–09 uploaded one by one, in order.
+- **Devlog 02** posted: https://osakastudios.itch.io/okiyeldiscodorado/devlog/1942667 (Update; tags pointandclick, adventure, update).

@@ -1,6 +1,6 @@
 # Oki & El Disco Dorado — Devlog 02: v2.01 (2026-12-25, ES / EN)
 
-**NOT POSTED.** It goes up with the 2.01 builds. Leo: "anda actualizando los devlogs. A TODOS los juegos les ponemos xx.01 en su version".
+**Posted 2026-12-31** with the 2.01 builds: https://osakastudios.itch.io/okiyeldiscodorado/devlog/1942667 (Update; tags pointandclick, adventure, update). Written as: It goes up with the 2.01 builds. Leo: "anda actualizando los devlogs. A TODOS los juegos les ponemos xx.01 en su version".
 
 **Before posting:** the changes of 2026-12-28 played by hand and heard; Leo approved the finger controls on his iPhone; the automatic pause and the sharper picture of 2026-12-26 are still to be seen on a phone; the devlog 01 on itch.io says "16:9 y 16:10 sin bordes" / "with no borders", which stops being true with these builds: correct that line the same day (the new line is already in the devlog 01 file, both languages). "Mobile friendly": **yes** (Leo, 2026-12-25). Tick it on the itch.io page when these builds go up, not before (the build that is there now has no finger controls), and take out the line that says it does not run on phones.
 
