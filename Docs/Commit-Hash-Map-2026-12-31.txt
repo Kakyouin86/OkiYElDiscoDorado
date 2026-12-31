@@ -1,0 +1,231 @@
+9e68263a15  797286bb78  The itch.io page text here is byte-for-byte the live one (#ITCH-EQUAL1, 2026-12-31)
+3eec1a767a  b53deeae9f  itch.io genre Adventure with the point-and-click tag (#PROFILE-ANSWERS1, 2026-12-31)
+a157166260  a281128e28  The itch.io short description saved in the repository (#PROFILE-ORDER1, 2026-12-31)
+96b11b53a6  f1500444fd  Screenshots named '<Game> - Screenshot - NN', as in every repository (2026-12-31)
+4de7fc0704  85e0abcb14  Project Files: new Windows build and project archive (#ITCH-UP-301)
+76c73c1b41  98472e64a0  itch.io: v2.01 up, devlog 02 posted (#ITCH-UP-301)
+bd3b3fb220  597fb1d66a  Add the missing .meta of OkiResumeCountdown.cs (#RESUME-CD1; made by code, no scene uses its GUID)
+d0490ea848  d96e2a9702  Docs: archive copies in Project Files & Misc named with version and date (#ARCHIVE-NAMES1)
+c561523292  cc0e401472  Devlogs: no comma before y / and (Leo, 2026-12-30)
+9f8b004a46  0bc21cab70  Build window: version always from Project Settings (#BUILD-VER1, 2026-12-30)
+5c8727facc  0cfb2eb64c  Itch page: last update 2026-12-30
+9f1536a3f4  09d6d9f20c  Phone review: fixes, finger buttons in the resume count, resume countdown setting, fingers on desktop-site phones, page texts (2026-12-30)
+43d5080503  9ec61bbb86  Notes: only this game in its notes and its Marketing (2026-12-30)
+ba360cac2a  cce9679c0c  Editor: the first Play after a change no longer opens every prefab (2026-12-30)
+1bd06a2837  e6e731710c  Web step for phones: every sound of the list takes its change (2026-12-29)
+4a3845eab1  dec8f42747  What a phone needs goes into the Web build from inside the project (2026-12-29)
+0d9b4c8dd9  22568f21a4  Web page: on a phone the loading bar gets to the end before it goes (2026-12-29)
+4238499ee7  060b83b416  Phone: the skip button does not blink; reviewed, notes and infotips up to date (2026-12-29)
+c3b11c7287  e8d3e92eb0  Web page: on an iPhone the game sounds in silent mode too (2026-12-29)
+a0d85377f8  3fd4694592  Notes: what was seen in the new web build (2026-12-28)
+5693c58ce9  6f930c75f7  The songs that repeat without a silence at the end are OGG: no cut at the turn (2026-12-28)
+059418f1a5  2702e27772  Phone: the short sounds are whole on an iPhone (2026-12-28) (2026-12-28)
+978653ab40  18f56c80db  Web page: the notes of the first screen of one size (2026-12-28)
+0187ed885f  62fd2d010a  Devlog and page texts up to date, not posted (2026-12-28)
+4bc0814bcb  37ef75018c  Every button of the menus blinks, always (2026-12-28)
+0227427adc  78359fe0b1  The skip button of the videos on a computer too, seen for a moment; only the button skips (2026-12-28)
+86a8c4a2c1  4fa8d55383  A pressed button is seen, and one that changes the scene blinks while its sound is heard; the pause has its sounds (2026-12-28)
+0864a0a2f6  abecd31e29  The pause, Options, save and load have sounds; volumes start at 100 % (2026-12-28)
+01011fbb60  e0f149c23b  Phone upright: the buttons take their size after the screen has turned; notes of the day (2026-12-28)
+6d8a9bbc06  42f1073284  Phone: upright buttons in a row, no hover sound with fingers, loading bar; the F2 panel no longer writes in capitals (2026-12-28)
+732a1dcad2  e75602309f  One file, one name: files renamed so the same file has the same name everywhere (2026-12-27)
+1550e0dcf4  60576856ba  Options without the Voice bar: the game has no voices (2026-12-27)
+e55b735e88  530e6791f1  Options without Subtitles, less work for the phone and the page in seven languages (2026-12-27)
+f1d2208307  c7bd6db994  List: every picture the game draws re-scaled (2026-12-26)
+d18cef8c74  0a065082c4  Marketing: no number twice in the page pictures (2026-12-26)
+629a4b393d  f800738d1c  Last full pass: automatic pause on phones, a call no longer skips a video, sharp picture, F2 panel (2026-12-26)
+c0d47f2548  3ba1e6bd13  The game with fingers, VSync in the options, menu and picture fixes, version 2.01 (2026-12-25 and 26)
+e774800caf  38ffdabfc5  Menu click fixed, F2 keeps its clicks, changes the language and stays out of the saves; one line of Spanish, tools, fonts, unused files marked (2026-12-24 and 25)
+ee1ca734b9  f4de265ec4  itch.io: Last update December 19, 2026 on the page and its copies (#ITCH-UP9)
+faf1791804  0565f8faf0  itch.io: tonight's builds uploaded in place, no devlog (#ITCH-UP9)
+84362041f9  1b3b06a40c  Arcade Tall 6x11 marked "(Not Used)" (Atlas + Bitmap, same GUIDs; not used in this game); generator keeps that name (#ARCADE-TALL-NOTUSED1)
+68bc06cd3e  f05c4ca7bc  Bitmap Colored shader compiles in Unity 2019 / 2020: UIGammaToLinear (2022+ only) carried in the shader (#ARCADE-TALL-FONT2)
+db1bacf4e1  8a6176fb30  Arcade Tall 6x11: original arcade bitmap font + its generator Tools/arcade_tall_font.py (#ARCADE-TALL-FONT1)
+80acfc3213  5d3eb78d5a  Transform scale audit doc (2026-12-18): pixel-art objects drawn through a scaled Transform, by category, with prefab usage
+f33c47ea40  855bb0b7a7  itch.io: today's v2.0 builds uploaded, frame 960 x 540, Last update December 18 (#ITCH-UP5)
+655a823b7e  5f4718f069  Notes name no other game: generic wording in today's changelogs and docs (#NO-CROSS-NAMES1)
+78a23fc173  a06c76bc5d  Identifier com.LosMannyCalavera.OkiYElDiscoDorado (#OKI-APP-ID1); Docs/README.md with the Marketing section like every game (#MARKETING-README1)
+b2c7516d90  40ca1ea635  Opening canvases on 1920 x 1080 + Expand (#UI-EXPAND2); web size 960 x 540 (#WEB-SIZE1); cheat key comments say F2 (#CHEAT-KEY3)
+9a010a000a  9ce1cf0573  Shared audit tools in Tools/, the same files as the other games: animators, animation bindings, dead guids, scene data (#TOOLS-SHARED-OKI1)
+0ca761e46a  589958bb2a  itch.io: today's v2.0 builds uploaded, Last update December 17 (#OKI-ITCH8)
+01a6e68c69  68471afb07  Credits: the surname is Mastrandrea, with R, in the game, the itch.io page and the docs (#CREDITS-NAME1)
+dc7189f30d  8642b0a7c6  itch.io: v2.0 uploaded again with Leo's second build of the night (#OKI-ITCH7)
+475c586085  3aeedea899  itch.io page: Iván's and Leo's credits as in the game (#OKI-ITCH7)
+33a2618a80  4272376339  itch.io: tonight's v2.0 builds uploaded, Last update December 16 (#OKI-ITCH7)
+8389d5a2c3  05a47cdee4  Menu icons chosen in the settings (#SOCIAL-ROW1); wider save and load boxes (#OKI-SAVEBOX1); product and save names (#OKI-SAVES1)
+fb816b6b72  1dc543c11b  Fonts: five more in the shared set, as "(Not Used)" (#FONTS-SYNC3)
+35fb826e05  02e5be0567  Fonts: three new ones of the shared set (#FONTS-SYNC2); marketing up to date
+b77af2f886  de7939ad86  Docs: Leo's OK on the build tool window (#BUILD-ALL10)
+7817941872  3f89320af1  Build tool: a build set can be a tick box in the Build window (#BUILD-ALL10)
+27f49d0ee9  6688e1b3b6  itch.io: Windows, Mac, Linux and Web replaced with the December 15 builds (#OKI-ITCH7)
+f2ebefeab4  f3317c43df  Force Single Instance on (a second copy closes, the first comes to the front); Nintendo NES font updated to the accented version (#OKI-SINGLE1)
+3138195fc8  6c5a63d2e8  itch.io: Devlog 01 (version 2.0) posted; the page now says "Play it in English or Spanish."
+5bebbb9a0c  9758e0c591  Cheat panel key F2 by default (F1 opened the browser's help on the web build); itch builds v2.0 rebuilt and uploaded (#CHEAT-KEY2)
+49d24ef518  4635258f30  Tools > Build: All Platforms with a Build window, Windows / Mac / Linux / Web in one click; Windows build no longer fails after the last build folder is deleted; unused fonts no longer warn when switching to Web (#BUILD-ALL1-9 #TOOLS-PORT19 #FONT-WARN1)
+6364593ddd  bb05202511  Translations: Argentine Spanish, English fixes, save names and subtitles toggle follow the language (#OKI-LANG1)
+4bdbde62a8  6ec14557cd  Cheat panel: a scroll bar when a box is taller than the screen (#CHEAT-SCROLL1)
+61b3262789  920954f689  Stop tracking UserSettings (per-user editor settings, local only); .gitignore covers it
+7a59fe4fae  b94cba581d  Fonts and shared tools equal (#FONTS-SYNC1 #TOOLS-SYNC2); cheat panel: Esc / click outside, key in Settings (F1), hover hints, live language (#CHEAT-CLOSE1 #CHEAT-KEY1 #CHEAT-HINT1 #CHEAT-LANG1); OkiSettings menu and opening skip Off (#OKI-SETTINGS2 #OKI-SKIP-OFF1); scenes numbered from 00 (#SCENE-NAMES1)
+670df60cb7  e87e0a803b  Main menu: version and social icons; new OkiSettings asset with "Social Icons" (#OKI-VERSION1, #OKI-SOCIAL1, #OKI-SOCIAL2, #OKI-SETTINGS1)
+9f7f55e6e1  58ec518f04  itch.io (#OKI-ITCH6, #OKI-MKT1): final builds, Los Manny Calavera cover and byline; marketing moved into the repo
+64bed064ec  7ad7239ac7  Studio opening "Los Manny Calavera": two versions, one drawn at random each launch (#OKI-OPEN1, #OKI-OPEN2); Company Name = "Los Manny Calavera" (#OKI-COMPANY2)
+b857df735f  84dc023fde  Company Name = "Osaka Studios" (#OKI-COMPANY1); start language left as it comes
+5c32823947  d79d2f001f  WebGL template "Itch Embed" and first web build made with it on itch (#OKI-WEB3, #OKI-ITCH5); Last update = December 5, 2026
+6777c94d91  83ad627d6e  itch.io: v2.0 builds replace every old upload, with Leo's file names; Last update line (#OKI-ITCH3, #OKI-ITCH4)
+0cce1b1f99  dea05dadfb  Faster scene changes, dialogue fixes, F10 cheats, clean console, editor tools (#OKI-PERF1/2, #OKI-TEXT2)
+9e3086d45f  87d809ef9e  Just notes...
+c5907e7a8a  adc9363d7c  Web: Adventure Creator's Play movie no longer overwrites the video URL with "http://" (#OKI-WEB2); diagnostics, itch v2.0 notes
+27f28bfe4f  69db814720  Full audit before the itch.io build, English translation, web build ready (#OKI-AUDIT)
+a1150daa70  a03a307ae7  v2.0
+4639df3301  8b75571c97  Wrong again?
+65bc29d94d  338e83799e  Revert "Again modified dir"
+8fbb0a5644  6e36dd6d4a  Again modified dir
+87a20d79b9  983715d507  Removed the v1.0
+00e0652aa0  d534abe21e  Edited the videos since they were broken
+946426c9ec  43b7429f4b  1
+9ac4f8bf52  b100ae0951  1
+162d0a4e46  003443f3bc  1
+fa0888c4a2  4f04b4698e  Final 2
+65d50fdb3b  a34f754869  Super Final!
+3a4d395b22  675cd31bc9  Revert "1"
+d8c4e53712  f60a557d97  1
+9a3be0996d  f384d0f7e3  1
+73b897beb7  9944ec8aec  1
+4111f70c32  84be625c86  Final
+8e5d418665  a1cf439bbe  1
+6671b03e22  09cb8ec468  Cambio de mastil
+9cf3b5a46d  defed99220  1
+37d59deaab  93037b1765  1
+2a7cd5afdb  ed4b914018  1
+c11e219ecd  1c9ce46d37  1
+8f85097983  6ea42233f5  Cinemática1
+a47a00c939  2ec8f5f8fa  1
+393b8642c3  4006a8c462  Tobby
+cbb0144c8e  c2752f1715  1
+ce9e5c9ec1  6171cf29ad  Video!
+b592a80943  ac707e7878  SFX & Disco
+6f5ca52f2e  2ec93b1b6e  1
+7901d75977  41831621e2  1
+3f9acbe706  ba548d314a  1
+5891a94dc8  621c721cf7  1
+44b880fa9a  f3fbcc2b85  1
+9a6a663499  9cdfebe221  1
+f5e361423d  2937f7fe2c  Bugs 01
+e3a460424b  20a63a5a5a  1
+fa6e3d13f6  a49d7d0659  1
+b33cc7a3e2  99874f1785  1
+a31b569ac9  467ab3d45c  1
+91c87d68e8  336960e535  Final Bien
+e0d0fd75a6  161dd5be2d  Final
+bf314cc1ee  64d622d507  1
+e4a8ea1934  3bf7df3f6b  1
+22785b8ef1  9fbb09fea2  1
+41c81393e5  a51b67555a  1
+72eff1f832  ec66d97398  1
+1b67754348  14ed039db9  1
+756dc7793c  9d487aaacb  1
+f8b491c676  e9a92881fe  1
+89a6190a99  4603d084fb  1
+08bf2dda44  4b17425835  1
+6eba2bad61  0a15fa8b0f  1
+10f6c34621  fafedacf7c  1
+21d46c8ec7  ec4ffeaecc  1
+47de5fe449  bb83fb388b  1
+2278a7f421  4cbb1db82e  1
+45521c290d  01fe5f1095  1
+8a17ed4fa4  eed951bbf0  1
+677a8dcfe8  86a8b5c411  1
+4474b3626d  8fb5a6a144  1
+a1802ba856  e0ddc83e3a  1
+7cca3c15bf  348922fa24  1
+2a57a2ffd2  e7535b638a  1
+b90eef72a7  a7085dcb4b  1
+a6b1a89854  3ae613e60a  1
+f43ae52aa9  00890bc688  1
+c9b02aa07b  e1c1193435  1
+effd0a36e4  dc295d162d  1
+ab6d8f90e5  179f4fb97d  1
+26ad8f7c9f  3fd1df681a  1
+de4f415e64  d7592c9c65  1
+daeca619f4  5014321334  1
+58aaabdf91  685cd8238d  1
+52e3c68b1f  1e6a0b40a7  1
+4326720914  361ab38cd2  1
+5ce6ece22d  5dbd732a77  1
+b095983855  e995699e1e  1
+c52bc1f277  1b3ce3bb6c  1
+683239937b  25316b8f65  1
+91ca10b8ba  22b30b8703  1
+9b39a3cb4c  bde7123aca  1
+e0916cbf5a  122b55cf19  1
+ca644860ec  3166f3e408  1
+cd0a862877  c89c5ecc0c  1
+cf2874921c  a35c61508b  1
+ba518fe7d6  5fd95a4a9f  1
+76861fc212  a6899689e9  1
+f85d4255d9  8b63f2e29a  1
+6a9ba87a50  a3a1f0d31a  1
+7b442e8c12  501638a339  1
+41d563527c  706e5ac746  1
+9bb79cd238  21c3547345  1
+e58b3ffed6  25f38c775d  1
+2423f4babe  a45b7ead00  1
+3dd1314d20  09ad06ac34  1
+fc22bc5b2a  4e87c4fd3a  1
+7fc03f6394  83ea6f8104  1
+542b64aa44  46f5fbd508  Revert "1"
+fd90e8556e  e11eaed7c2  1
+027a3796a7  5986376d9a  1
+cd2fee5379  d6fbe73d57  1
+684cf61497  fc4debbea3  1
+d5a8cb8dbc  1fd161d1c6  1
+e89f9e0984  d99fc22a3a  1
+67e3de8885  4857b745f4  1
+702fe59752  97b97db7d5  1
+2677aad98f  8ac6098441  1
+b4c3914bc2  c3985f2277  1
+6bac927dd6  fd7364dc81  1
+3e8ce626b8  e669bdbe13  1
+fd716dd967  87d16894ef  1
+268a21809b  3d48b11ad9  1
+ff010e031c  74f3bd224a  1
+88881ea07a  85052175dc  1
+90d8b80e5f  cbb1be6505  1
+a875385f6e  518646e8d9  1
+5cfb49a6d5  785de098ae  1
+183aafa4e1  9aae9d72a5  1
+e1d5e64e87  14e95cfaf6  1
+4a99eaec55  0278a290c9  1
+d6573ab644  86ac98a9d8  1
+d427dda400  1b7a9d6f45  1
+73b1ad8273  2a1561c566  1
+e2a6ad4b25  c65dab7f7c  1
+c6ae663b69  2b029e7268  1
+2c55071107  956f499ffd  1
+0a5ffbf76e  f313dd4a74  1
+843fcdf63f  deafcc7c58  1
+72cd05371c  b9615fc8eb  1
+69bafd460b  fef08cfcab  1
+d046fbee4b  848d5366f8  1
+201d0dd325  1df76e9a8a  1
+b085754bad  c7eb424e62  1
+2155868a38  3116fb9370  1
+343c0a836a  27704a9e64  Update EditorUserSettings.asset
+6f2b911f4e  9047f02ac1  1
+5a75b94730  15687a2209  1
+6e6f8ce1e2  0d7c5b6c56  1
+7642585166  2a2a27a547  1
+ec2601e4ed  9ea0136c19  1
+bca04ef89f  d53d999d4d  1
+0ff088b07e  cb21b98eb0  1
+094451bd2c  6d29ab20cd  1
+fcddd7f910  6d4617d6fc  1
+56b718fe87  3ad686508c  1
+470b96a443  33ced693be  1
+4724e3ca7b  190b8ffdd4  1
+abc10ee668  573b99a23b  1
+08ea352111  04218a814f  1
+02085b72a6  26786d930b  1
+e9133f59d2  6d1337f0a2  1
+6d5d363bc5  791f4f6737  1
+7ce7cd301a  f57e130bfc  Initial commit

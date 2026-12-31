@@ -1,0 +1,8 @@
+GitHub repository: https://github.com/Kakyouin86/OkiYElDiscoDorado
+Visibility: public
+
+About (the description under the repository name):
+Oki & El Disco Dorado: a point & click sci-fi graphic adventure in the LucasArts spirit. Vertical slice made for Image Campus by Osaka Studios with Diskeletton Studios, Marti.Ver and Monsterdroid. Released in 2021, in English and Spanish. Unity 2020.3.
+
+Website, topics: none.
+Saved on 2026-12-31 (#GITHUB-ABOUT1). Change it here and on GitHub together; the studio's folder (AkumaNoYoru/Osaka Studios (All Games)/Marketing/GitHub/) has every repository in one file.
