@@ -89,3 +89,4 @@ Done after midnight, on 2026-12-31, so the page says that date.
 - **Description:** the new one, Last update: December 31, 2026 / 31 de diciembre de 2026. Cover, banner, background and section headers on itch were already the current files (checked by md5), left as they were.
 - **Screenshots:** the seven on itch were already in `Not Used`; deleted, 01–09 uploaded one by one, in order.
 - **Devlog 02** posted: https://osakastudios.itch.io/okiyeldiscodorado/devlog/1942667 (Update; tags pointandclick, adventure, update).
+- **Project Files & Misc/Oki & El Disco Dorado:** `Oki & El Disco Dorado - Build v2.01 (Windows, 2026-12-30).zip` (copy of the Windows zip that went to itch) and `Oki & El Disco Dorado - Project v2.01 (GitHub, 2026-12-31).zip` (`git archive` of HEAD after the commit above); both open without errors. The old Build v2.0 / Project v2.0 (2026-12-19) went to the Recycle Bin.
